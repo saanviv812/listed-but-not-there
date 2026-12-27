@@ -1,0 +1,17 @@
+name: listed-but-not-there
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: listed-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: catalogue
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports: ["127.0.0.1:5437:5432"]
+    volumes: ["listed-db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d catalogue"]
+      interval: 3s
+      retries: 20
+volumes:
+  listed-db:

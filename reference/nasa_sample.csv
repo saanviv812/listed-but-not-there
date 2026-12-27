@@ -1,0 +1,1013 @@
+query,topic,rank,collection_id,short_name,version,claims_from,claims_to,files_for_request
+all_listed,land surface temperature,1,C3324212563-FEDEO,urn:eop:VITO:TERRASCOPE_S3_LST_3_S10_V1,V1,2020-07-01,2027-12-31,0
+all_listed,land surface temperature,2,C3324213481-FEDEO,urn:eop:VITO:TERRASCOPE_S3_LST_3_S1_V1,V1,2020-07-01,2025-12-31,0
+all_listed,land surface temperature,3,C1748058432-LPCLOUD,MOD11A1,061,2000-02-24,2026-12-01,61
+all_listed,land surface temperature,4,C1748046084-LPCLOUD,MYD11A1,061,2002-07-04,,61
+all_listed,land surface temperature,5,C2076090826-LPCLOUD,ECO_L2T_LSTE,002,2018-07-09,,48
+all_listed,land surface temperature,6,C2269056084-LPCLOUD,MOD11A2,061,2000-02-18,,8
+all_listed,land surface temperature,7,C2269057787-LPCLOUD,MYD11A2,061,2002-07-04,,8
+all_listed,land surface temperature,8,C2545314555-LPCLOUD,VNP21A1D,002,2012-01-17,2026-11-02,59
+all_listed,land surface temperature,9,C2545310887-LPCLOUD,VJ121A1D,002,2018-01-01,,61
+all_listed,land surface temperature,10,C3998139651-LPCLOUD,ECO_L2T_LSTE,003,2018-07-09,,0
+all_listed,land surface temperature,11,C2565791036-LPCLOUD,MOD21,061,2000-02-24,2026-12-01,123
+all_listed,land surface temperature,12,C2545314559-LPCLOUD,VNP21A1N,002,2012-01-17,2026-11-02,58
+all_listed,land surface temperature,13,C2545310892-LPCLOUD,VJ121A1N,002,2018-01-01,,61
+all_listed,land surface temperature,14,C2076114664-LPCLOUD,ECO_L2_LSTE,002,2018-07-09,,25
+all_listed,land surface temperature,15,C2565788897-LPCLOUD,MOD11C3,061,2000-02-01,,2
+all_listed,land surface temperature,16,C2565805789-LPCLOUD,MYD21A1N,061,2002-07-04,,61
+all_listed,land surface temperature,17,C2343115255-LPCLOUD,MOD11_L2,061,2000-02-24,2026-12-01,122
+all_listed,land surface temperature,18,C2565805783-LPCLOUD,MYD21A1D,061,2002-07-04,,61
+all_listed,land surface temperature,19,C2831628020-LPCLOUD,VJ221A1D,002,2023-02-10,,61
+all_listed,land surface temperature,20,C2831648565-LPCLOUD,VJ221A1N,002,2023-02-10,,61
+all_listed,land surface temperature,21,C2565788888-LPCLOUD,MOD11C1,061,2000-02-27,2026-12-01,61
+all_listed,land surface temperature,22,C2545303088-LPCLOUD,MOD21A1D,061,2000-02-24,2026-12-01,59
+all_listed,land surface temperature,23,C2545303093-LPCLOUD,MOD21A1N,061,2000-02-24,2026-12-01,61
+all_listed,land surface temperature,24,C2343114808-LPCLOUD,MYD11_L2,061,2002-07-04,,125
+all_listed,land surface temperature,25,C2545314550-LPCLOUD,VNP21,002,2012-01-17,2026-11-02,159
+all_listed,land surface temperature,26,C2565794044-LPCLOUD,MYD11C3,061,2002-07-01,,2
+all_listed,land surface temperature,27,C2545314562-LPCLOUD,VNP21A2,002,2012-01-17,,8
+all_listed,land surface temperature,28,C2565805776-LPCLOUD,MYD21,061,2002-07-04,,126
+all_listed,land surface temperature,29,C2565788893-LPCLOUD,MOD11C2,061,2000-02-24,,8
+all_listed,land surface temperature,30,C2565791040-LPCLOUD,MOD21A2,061,2000-02-18,,8
+all_listed,land surface temperature,31,C2565794038-LPCLOUD,MYD11C1,061,2002-07-04,,61
+all_listed,land surface temperature,32,C2565805799-LPCLOUD,MYD21A2,061,2002-07-04,,8
+all_listed,land surface temperature,33,C2545310897-LPCLOUD,VJ121A2,002,2018-01-01,,8
+all_listed,land surface temperature,34,C2076113037-LPCLOUD,ECO_L2G_LSTE,002,2018-07-09,,19
+all_listed,land surface temperature,35,C2545310883-LPCLOUD,VJ121,002,2018-01-01,,159
+all_listed,land surface temperature,36,C2524245159-LPCLOUD,MOD11B1,061,2000-02-24,2026-12-01,61
+all_listed,land surface temperature,37,C2831655321-LPCLOUD,VJ221A2,002,2023-02-10,,8
+all_listed,land surface temperature,38,C2565788881-LPCLOUD,MOD11B2,061,2000-02-18,,8
+all_listed,land surface temperature,39,C3998139648-LPCLOUD,ECO_L2G_LSTE,003,2018-07-09,,0
+all_listed,land surface temperature,40,C2565791044-LPCLOUD,MOD21C1,061,2000-02-24,2026-12-01,61
+all_listed,land surface temperature,41,C2565791050-LPCLOUD,MOD21C3,061,2000-02-01,,2
+all_listed,land surface temperature,42,C2565794007-LPCLOUD,MYD11B1,061,2002-07-04,,61
+all_listed,land surface temperature,43,C2565805805-LPCLOUD,MYD21C1,061,2002-07-04,,61
+all_listed,land surface temperature,44,C2545314573-LPCLOUD,VNP21C3,002,2012-01-17,,2
+all_listed,land surface temperature,45,C2831627430-LPCLOUD,VJ221,002,2023-02-10,,150
+all_listed,land surface temperature,46,C2565788885-LPCLOUD,MOD11B3,061,2000-02-01,,2
+all_listed,land surface temperature,47,C2565791047-LPCLOUD,MOD21C2,061,2000-02-18,,8
+all_listed,land surface temperature,48,C2565794042-LPCLOUD,MYD11C2,061,2002-07-04,,8
+all_listed,land surface temperature,49,C2565805807-LPCLOUD,MYD21C2,061,2002-07-04,,8
+all_listed,land surface temperature,50,C2565794018-LPCLOUD,MYD11B2,061,2002-07-04,,8
+all_listed,land surface temperature,51,C2565794030-LPCLOUD,MYD11B3,061,2002-07-01,,2
+all_listed,land surface temperature,52,C2565805812-LPCLOUD,MYD21C3,061,2002-07-01,,2
+all_listed,land surface temperature,53,C2545310901-LPCLOUD,VJ121C1,002,2018-01-01,,61
+all_listed,land surface temperature,54,C2545310905-LPCLOUD,VJ121C2,002,2018-01-01,,8
+all_listed,land surface temperature,55,C2545310909-LPCLOUD,VJ121C3,002,2018-01-01,,2
+all_listed,land surface temperature,56,C2831732284-LPCLOUD,VJ221C1,002,2023-02-10,,61
+all_listed,land surface temperature,57,C2545314570-LPCLOUD,VNP21C2,002,2012-01-17,,8
+all_listed,land surface temperature,58,C4092063695-ORNL_CLOUD,MASTER_L2_Emiss_LST_2489,1,1998-12-02,,0
+all_listed,land surface temperature,59,C2545314566-LPCLOUD,VNP21C1,002,2012-01-17,2026-11-02,59
+all_listed,land surface temperature,60,C2832144235-LPCLOUD,VJ221C2,002,2023-02-10,,8
+all_listed,land surface temperature,61,C2832144803-LPCLOUD,VJ221C3,002,2023-02-01,,2
+all_listed,land surface temperature,62,C3442506077-USGS_EROS,Landsat Level-2 Surface Temperature Collection 2,Collection 2,1982-08-22,,0
+all_listed,land surface temperature,63,C4090332228-ORNL_CLOUD,MASTER_L2_Emiss_LST_Overlays_2487,1,1998-12-02,,0
+all_listed,land surface temperature,64,C4090349081-ORNL_CLOUD,MASTER_L2_Emiss_LST_Quicklooks_2488,1,1998-12-02,,0
+all_listed,land surface temperature,65,C2007658455-LANCEMODIS,MOD11_L2,6.1NRT,2021-02-07,,0
+all_listed,land surface temperature,66,C2070234343-LANCEMODIS,MOD21,6.1NRT,2021-06-01,,0
+all_listed,land surface temperature,67,C2007631072-LANCEMODIS,MYD11_L2,6.1NRT,2021-02-07,,0
+all_listed,land surface temperature,68,C2073479587-LANCEMODIS,MYD21,6.1NRT,2021-06-01,,0
+all_listed,land surface temperature,69,C2788958149-LANCEMODIS,VJ121IMG_NRT,2,2023-10-10,,0
+all_listed,land surface temperature,70,C2781382411-LANCEMODIS,VJ121_NRT,2,2023-10-10,,0
+all_listed,land surface temperature,71,C1214597677-SCIOPS,FY3A_VIRR_LST_Day_L2,Not provided,2008-05-29,,0
+all_listed,land surface temperature,72,C1214597686-SCIOPS,FY3A_VIRR_LST_Night_L2,Not provided,2008-05-29,,0
+all_listed,land surface temperature,73,C2698128821-JAXA,GCOM-C_SGLI_L2_LST,NA,2018-01-01,,0
+all_listed,land surface temperature,74,C2698129394-JAXA,GCOM-C_SGLI_L2_statistics-LST_1month_250m,NA,2018-01-01,,0
+all_listed,land surface temperature,75,C2698129791-JAXA,GCOM-C_SGLI_L2_statistics-LST_8days_250m,NA,2018-01-01,,0
+all_listed,land surface temperature,76,C2698130566-JAXA,GCOM-C_SGLI_L3B_LST_1day_1-24deg,NA,2018-01-01,,0
+all_listed,land surface temperature,77,C2698129188-JAXA,GCOM-C_SGLI_L3B_LST_1month_1-24deg,NA,2018-01-01,,0
+all_listed,land surface temperature,78,C2698128802-JAXA,GCOM-C_SGLI_L3B_LST_8days_1-24deg,NA,2018-01-01,,0
+all_listed,land surface temperature,79,C2698130573-JAXA,GCOM-C_SGLI_L3M_LST_1day_1-24deg,NA,2018-01-01,,0
+all_listed,land surface temperature,80,C2698131927-JAXA,GCOM-C_SGLI_L3M_LST_1month_1-24deg,NA,2018-01-01,,0
+all_listed,land surface temperature,81,C2698129422-JAXA,GCOM-C_SGLI_L3M_LST_8days_1-24deg,NA,2018-01-01,,0
+all_listed,land surface temperature,82,C2107093751-NOAA_NCEI,NCEI DSI 9151_01,v1,1800-01-01,,0
+all_listed,land surface temperature,83,C2107093758-NOAA_NCEI,NCEI DSI 9152_01,v1,1800-01-01,,0
+all_listed,land surface temperature,84,C2107093763-NOAA_NCEI,doi:10.7289/V5PK0D3G,v1.1.0,1800-01-01,,0
+all_listed,land surface temperature,85,C2107093394-NOAA_NCEI,doi:10.7289/V5Q23X5V,Version 3.5,1880-01-01,,0
+all_listed,land surface temperature,86,C1701805652-GES_DISC,AIRS3STD,7.0,2002-08-31,,62
+all_listed,land surface temperature,87,C1238517289-GES_DISC,AIRS3STD,006,2002-08-31,,62
+all_listed,land surface temperature,88,C3824916369-NSIDC_CPRD,VJ230P1D,2,2023-02-10,,61
+all_listed,land surface temperature,89,C1701805630-GES_DISC,AIRS2SUP,7.0,2002-08-30,,122
+all_listed,land surface temperature,90,C1214470488-ASF,SENTINEL-1A_SLC,1,2014-04-03,,15
+all_listed,land surface temperature,91,C2723754847-GES_DISC,GPM_3IMERGHH,07,1998-01-01,2025-09-30,2881
+all_listed,land surface temperature,92,C1243477382-GES_DISC,AIRS2SUP,006,2002-08-30,,120
+all_listed,land surface temperature,93,C2723758340-GES_DISC,GPM_3IMERGHHE,07,1998-01-01,,2881
+all_listed,land surface temperature,94,C2723754845-GES_DISC,GPM_3IMERGHHL,07,1998-01-01,,2881
+all_listed,land surface temperature,95,C1701805657-GES_DISC,AIRS3SPD,7.0,2002-08-31,,62
+all_listed,land surface temperature,96,C1690022329-GES_DISC,GLDAS_VIC10_3H,2.1,2000-01-01,,481
+all_listed,land surface temperature,97,C1238517272-GES_DISC,AIRS3SPD,006,2002-08-31,,62
+all_listed,land surface temperature,98,C1692982070-GES_DISC,SNDRSNIML2CCPRETN,2,2012-01-20,,0
+all_listed,land surface temperature,99,C3173448265-NSIDC_CPRD,VNP30P1N,2,2012-01-19,2026-11-02,58
+all_listed,land surface temperature,100,C3824915723-NSIDC_CPRD,VJ229P1D,2,2023-02-10,,0
+all_listed,aerosol,1,C4212794150-LARC_CLOUD,GloSSAC,2.24,1978-12-31,,1
+all_listed,aerosol,2,C3880704189-LARC_CLOUD,GloSSAC,2.23,1979-01-01,2024-12-31,1
+all_listed,aerosol,3,C4126580712-OB_CLOUD,PACE_HARP2_L2_MAPOL_OCEAN,4.0,2024-02-05,,22
+all_listed,aerosol,4,C4126558424-OB_CLOUD,PACE_HARP2_L2_MAPOL_LAND,4.0,2024-02-05,,22
+all_listed,aerosol,5,C3620139465-OB_CLOUD,PACE_OCI_L2_AER_UAA,3.1,2024-03-05,,39
+all_listed,aerosol,6,C4126558490-OB_CLOUD,PACE_HARP2_L3M_MAPOL_LAND,4.0,2024-02-05,,72
+all_listed,aerosol,7,C4126583208-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_OCEAN,4.0,2024-02-05,,2
+all_listed,aerosol,8,C4126553056-OB_CLOUD,PACE_HARP2_L3M_MAPOL_OCEAN,4.0,2024-02-05,,72
+all_listed,aerosol,9,C3620140222-OB_CLOUD,PACE_OCI_L3M_AER_UAA_NRT,3.1,2024-03-05,,0
+all_listed,aerosol,10,C3620140231-OB_CLOUD,PACE_OCI_L3M_AER_UAA,3.1,2024-03-05,,86
+all_listed,aerosol,11,C4126554833-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP,4.0,2024-02-05,,72
+all_listed,aerosol,12,C3620139979-OB_CLOUD,PACE_OCI_L2_UVAI_UAA,3.1,2024-03-05,,39
+all_listed,aerosol,13,C4126554853-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_OCEAN,4.0,2024-02-05,,72
+all_listed,aerosol,14,C4414922704-OB_CLOUD,PACE_HARP2_L3M_MAPOL_LAND,5.0,2024-02-05,,0
+all_listed,aerosol,15,C4409595493-OB_CLOUD,PACE_HARP2_L3M_MAPOL_LAND_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,16,C4126558480-OB_CLOUD,PACE_HARP2_L3M_MAPOL_LAND_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,17,C4414921916-OB_CLOUD,PACE_HARP2_L3M_MAPOL_OCEAN,5.0,2024-02-05,,0
+all_listed,aerosol,18,C4409596124-OB_CLOUD,PACE_HARP2_L3M_MAPOL_OCEAN_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,19,C4126553027-OB_CLOUD,PACE_HARP2_L3M_MAPOL_OCEAN_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,20,C3620140516-OB_CLOUD,PACE_OCI_L3M_UVAI_UAA,3.1,2024-03-05,,0
+all_listed,aerosol,21,C3620140485-OB_CLOUD,PACE_OCI_L3M_UVAI_UAA_NRT,3.1,2024-03-05,,0
+all_listed,aerosol,22,C4416176514-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP,5.0,2024-02-05,,72
+all_listed,aerosol,23,C4409612514-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,24,C4126554792-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,25,C4126610167-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_LAND,4.0,2024-02-05,,0
+all_listed,aerosol,26,C4409613069-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_LAND_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,27,C4126610160-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_LAND_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,28,C4416175319-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_OCEAN,5.0,2024-02-05,,0
+all_listed,aerosol,29,C4409613339-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_OCEAN_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,30,C4126554847-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_OCEAN_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,31,C4414921791-OB_CLOUD,PACE_HARP2_L2_MAPOL_LAND,5.0,2024-02-05,,0
+all_listed,aerosol,32,C4409591183-OB_CLOUD,PACE_HARP2_L2_MAPOL_LAND_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,33,C4126558421-OB_CLOUD,PACE_HARP2_L2_MAPOL_LAND_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,34,C4414922606-OB_CLOUD,PACE_HARP2_L2_MAPOL_OCEAN,5.0,2024-02-05,,0
+all_listed,aerosol,35,C4409591896-OB_CLOUD,PACE_HARP2_L2_MAPOL_OCEAN_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,36,C4126576758-OB_CLOUD,PACE_HARP2_L2_MAPOL_OCEAN_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,37,C3620139326-OB_CLOUD,PACE_OCI_L2_AER_UAA_NRT,3.1,2024-03-05,,0
+all_listed,aerosol,38,C3620139932-OB_CLOUD,PACE_OCI_L2_UVAI_UAA_NRT,3.1,2024-03-05,,0
+all_listed,aerosol,39,C4416175754-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_LAND,5.0,2024-02-05,,0
+all_listed,aerosol,40,C4126583126-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_LAND,4.0,2024-02-05,,0
+all_listed,aerosol,41,C4409614183-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_LAND_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,42,C4126583006-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_LAND_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,43,C4416178897-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_OCEAN,5.0,2024-02-05,,0
+all_listed,aerosol,44,C4409614896-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_OCEAN_NRT,5.0,2024-02-05,,0
+all_listed,aerosol,45,C4126583180-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_OCEAN_NRT,4.0,2024-02-05,,0
+all_listed,aerosol,46,C3870690246-JAXA,EarthCARE_ATLID_L2A_ATL_CLA,NA,2024-08-10,,0
+all_listed,aerosol,47,C3417498339-LARC_CLOUD,g3baer,11,2017-06-01,2024-12-01,0
+all_listed,aerosol,48,C2152047233-GES_DISC,TROPOMAER,1,2018-04-30,,36
+all_listed,aerosol,49,C1276812830-GES_DISC,M2T1NXAER,5.12.4,1980-01-01,,30
+all_listed,aerosol,50,C1564538427-GES_DISC,OMPS_NPP_NMMIEAI_L2,2,2011-11-07,,38
+all_listed,aerosol,51,C1239966755-GES_DISC,OMAERO,003,2004-10-01,,38
+all_listed,aerosol,52,C1239966768-GES_DISC,OMAERUV,003,2004-10-01,,38
+all_listed,aerosol,53,C3185856256-GES_DISC,OMAERUV,004,2004-10-01,,38
+all_listed,aerosol,54,C4181303860-OMINRT,OMAERUV,004,2004-07-15,,0
+all_listed,aerosol,55,C1276812866-GES_DISC,M2TMNXAER,5.12.4,1980-01-01,,1
+all_listed,aerosol,56,C2324689816-LPCLOUD,MCD19A2,061,2000-02-24,,30
+all_listed,aerosol,57,C1276812882-GES_DISC,M2I3NVAER,5.12.4,1980-01-01,,30
+all_listed,aerosol,58,C1276812829-GES_DISC,M2T1NXADG,5.12.4,1980-01-01,,30
+all_listed,aerosol,59,C2087131083-GES_DISC,S5P_L2__AER_AI_HiR,2,2018-04-30,,36
+all_listed,aerosol,60,C1276812865-GES_DISC,M2TMNXADG,5.12.4,1980-01-01,,1
+all_listed,aerosol,61,C1266136096-GES_DISC,OMAERUVd,003,2004-10-01,,30
+all_listed,aerosol,62,C3623516487-GES_DISC,OMPS_NPP_LP_L2_AER_DAILY,2.5,2012-02-07,,27
+all_listed,aerosol,63,C3454342619-GES_DISC,OMAERO,004,2004-10-01,,38
+all_listed,aerosol,64,C1276812759-GES_DISC,M2I3NXGAS,5.12.4,1980-01-01,,30
+all_listed,aerosol,65,C3377057241-GES_DISC,OMTO3d,004,2004-10-01,,30
+all_listed,aerosol,66,C2885054290-LPCLOUD,VJ119A2,002,2018-01-05,,30
+all_listed,aerosol,67,C2087216100-GES_DISC,S5P_L2__AER_LH_HiR,2,2018-04-30,,36
+all_listed,aerosol,68,C2872634741-LPCLOUD,VNP19A2,002,2012-01-19,2026-11-02,26
+all_listed,aerosol,69,C1266136070-GES_DISC,OMTO3d,003,2004-10-01,,30
+all_listed,aerosol,70,C3618500076-GES_DISC,AER_DBDT_D10KM_L3_MODIS_TERRA,001,2000-02-24,,30
+all_listed,aerosol,71,C1266136062-GES_DISC,OMAEROe,003,2004-10-01,,30
+all_listed,aerosol,72,C3848500626-GES_DISC,OMPS_NPP_LP_L3_AER_MONTHLY,1.1,2012-02-01,,2
+all_listed,aerosol,73,C1443533683-LAADS,MYD04_L2,6.1,2002-07-04,,33
+all_listed,aerosol,74,C1278770864-GES_DISC,OMMYDAGEO,003,2004-10-01,,0
+all_listed,aerosol,75,C1276812824-GES_DISC,M2IMNXGAS,5.12.4,1980-01-01,,1
+all_listed,aerosol,76,C3618504061-GES_DISC,AER_DBDT_D10KM_L3_MODIS_AQUA,001,2002-07-04,,30
+all_listed,aerosol,77,C3616854935-GES_DISC,AER_DBDT_D10KM_L3_VIIRS_SNPP,001,2012-03-04,,30
+all_listed,aerosol,78,C3618492375-GES_DISC,AER_DBDT_M10KM_L3_MODIS_TERRA,001,2000-02-01,,1
+all_listed,aerosol,79,C3588456797-LPCLOUD,VCD19A2CMG,002,2012-01-19,,30
+all_listed,aerosol,80,C2885060488-LPCLOUD,VJ219A2,002,2023-02-10,,30
+all_listed,aerosol,81,C1443533440-LAADS,MOD04_L2,6.1,2000-02-24,,32
+all_listed,aerosol,82,C1898401389-GES_DISC,OMPS_NPP_LP_L2_AER_DAILY,2,2012-02-07,,27
+all_listed,aerosol,83,C1276812869-GES_DISC,M2TUNXAER,5.12.4,1980-01-01,,1
+all_listed,aerosol,84,C3618498508-GES_DISC,AER_DBDT_D10KM_L3_VIIRS_NOAA20,001,2018-02-17,,30
+all_listed,aerosol,85,C3618495995-GES_DISC,AER_DBDT_M10KM_L3_MODIS_AQUA,001,2002-07-01,,1
+all_listed,aerosol,86,C1443766359-LAADS,MOD08_M3,6.1,2000-02-01,,2
+all_listed,aerosol,87,C1266136097-GES_DISC,OMAERUVG,003,2004-10-01,,30
+all_listed,aerosol,88,C2567921544-GES_DISC,OMPS_NPP_LP_L3_AER_MONTHLY,1,2012-02-07,,2
+all_listed,aerosol,89,C2600303218-LAADS,AERDB_L2_VIIRS_SNPP,2,2012-03-01,,35
+all_listed,aerosol,90,C4398145724-GES_DISC,OMPS_N21_LP_L2_AER_DAILY,1.5,2022-11-10,,30
+all_listed,aerosol,91,C3262950749-GES_DISC,OMPS_N21_LP_L2_AER_DAILY,1.0,2022-11-10,,30
+all_listed,aerosol,92,C1685849802-LAADS,S3B_SY_2_SYN,1,2019-12-17,,19
+all_listed,aerosol,93,C4392195679-GES_DISC,S5P_L2__AER_LH_HiR,3,2018-04-30,,0
+all_listed,aerosol,94,C1276812883-GES_DISC,M2I3NVGAS,5.12.4,1980-01-01,,30
+all_listed,aerosol,95,C1276812826-GES_DISC,M2IUNXGAS,5.12.4,1980-01-01,,1
+all_listed,aerosol,96,C1276812880-GES_DISC,M2TUNXADG,5.12.4,1980-01-01,,1
+all_listed,aerosol,97,C3616941450-GES_DISC,AER_DBDT_M10KM_L3_VIIRS_SNPP,001,2012-03-01,,1
+all_listed,aerosol,98,C3181056140-LARC_CLOUD,CER_SYN1deg-1Hour_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,30
+all_listed,aerosol,99,C2873769854-LARC_CLOUD,MIL3DAEN,004,1999-12-18,,0
+all_listed,aerosol,100,C2873771604-LARC_CLOUD,MIL3MAEN,004,1999-12-18,,0
+all_listed,flood,1,C2019295250-LANCEMODIS,MCDWD_L3_F1C_NRT,6.1,2021-03-15,,0
+all_listed,flood,2,C2018623526-LANCEMODIS,MCDWD_L3_F1_NRT,6.1,2021-03-15,,0
+all_listed,flood,3,C2018695846-LANCEMODIS,MCDWD_L3_F2_NRT,6.1,2021-03-15,,0
+all_listed,flood,4,C2019424090-LANCEMODIS,MCDWD_L3_F3_NRT,6.1,2021-03-15,,0
+all_listed,flood,5,C2018599131-LANCEMODIS,MCDWD_L3_NRT,6.1,2021-03-01,,0
+all_listed,flood,6,C2232847571-CEOS_EXTRA,43f81a9f-f903-43d4-8333-dcda52b2bc63,Not provided,1970-01-01,,0
+all_listed,flood,7,C2232848552-CEOS_EXTRA,5fc22275-7f8d-4af0-82cc-7964849aa878,Not provided,1970-01-01,,0
+all_listed,flood,8,C2232848956-CEOS_EXTRA,c5064da0-ce61-47fc-b17f-c837bd2847be,Not provided,1970-01-01,,0
+all_listed,flood,9,C3233944986-POCLOUD,SWOT_L2_HR_PIXC_D,D,2022-12-16,,315
+all_listed,flood,10,C3168830666-POCLOUD,CYGNSS_L3_UC_BERKELEY_WATERMASK_DAILY_V3.2,3.2,2018-08-01,,92
+all_listed,flood,11,C1214614443-SCIOPS,Dartmouth_Wetlands,Not provided,1970-01-01,,0
+all_listed,flood,12,C1214598134-SCIOPS,FY2E_VISSR_L1,Not provided,2008-05-29,,0
+all_listed,flood,13,C1214610836-SCIOPS,GEOROC,Not provided,1970-01-01,,0
+all_listed,flood,14,C1214621397-SCIOPS,LSU_ESL_OCEANSAT,Not provided,1970-01-01,,0
+all_listed,flood,15,C1214591063-SCIOPS,NRSC_IRS_LISS_PRODUCT,Not provided,1970-01-01,,0
+files_exist_somewhere,aerosol,1,C4212794150-LARC_CLOUD,GloSSAC,2.24,1978-12-31,,1
+files_exist_somewhere,aerosol,2,C3880704189-LARC_CLOUD,GloSSAC,2.23,1979-01-01,2024-12-31,1
+files_exist_somewhere,aerosol,3,C4126580712-OB_CLOUD,PACE_HARP2_L2_MAPOL_OCEAN,4.0,2024-02-05,,22
+files_exist_somewhere,aerosol,4,C4126558424-OB_CLOUD,PACE_HARP2_L2_MAPOL_LAND,4.0,2024-02-05,,22
+files_exist_somewhere,aerosol,5,C3620139465-OB_CLOUD,PACE_OCI_L2_AER_UAA,3.1,2024-03-05,,39
+files_exist_somewhere,aerosol,6,C4126558490-OB_CLOUD,PACE_HARP2_L3M_MAPOL_LAND,4.0,2024-02-05,,72
+files_exist_somewhere,aerosol,7,C4126583208-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_OCEAN,4.0,2024-02-05,,2
+files_exist_somewhere,aerosol,8,C4126553056-OB_CLOUD,PACE_HARP2_L3M_MAPOL_OCEAN,4.0,2024-02-05,,72
+files_exist_somewhere,aerosol,9,C3620140222-OB_CLOUD,PACE_OCI_L3M_AER_UAA_NRT,3.1,2024-03-05,,0
+files_exist_somewhere,aerosol,10,C3620140231-OB_CLOUD,PACE_OCI_L3M_AER_UAA,3.1,2024-03-05,,86
+files_exist_somewhere,aerosol,11,C4126554833-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP,4.0,2024-02-05,,72
+files_exist_somewhere,aerosol,12,C3620139979-OB_CLOUD,PACE_OCI_L2_UVAI_UAA,3.1,2024-03-05,,39
+files_exist_somewhere,aerosol,13,C4126554853-OB_CLOUD,PACE_SPEXONE_L3M_MAPOL_OCEAN,4.0,2024-02-05,,72
+files_exist_somewhere,aerosol,14,C4126558480-OB_CLOUD,PACE_HARP2_L3M_MAPOL_LAND_NRT,4.0,2024-02-05,,0
+files_exist_somewhere,aerosol,15,C4126553027-OB_CLOUD,PACE_HARP2_L3M_MAPOL_OCEAN_NRT,4.0,2024-02-05,,0
+files_exist_somewhere,aerosol,16,C4416176514-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP,5.0,2024-02-05,,72
+files_exist_somewhere,aerosol,17,C4409612514-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP_NRT,5.0,2024-02-05,,0
+files_exist_somewhere,aerosol,18,C4126554792-OB_CLOUD,PACE_SPEXONE_L3M_AER_RTAP_NRT,4.0,2024-02-05,,0
+files_exist_somewhere,aerosol,19,C4126558421-OB_CLOUD,PACE_HARP2_L2_MAPOL_LAND_NRT,4.0,2024-02-05,,0
+files_exist_somewhere,aerosol,20,C4126576758-OB_CLOUD,PACE_HARP2_L2_MAPOL_OCEAN_NRT,4.0,2024-02-05,,0
+files_exist_somewhere,aerosol,21,C3620139326-OB_CLOUD,PACE_OCI_L2_AER_UAA_NRT,3.1,2024-03-05,,0
+files_exist_somewhere,aerosol,22,C3620139932-OB_CLOUD,PACE_OCI_L2_UVAI_UAA_NRT,3.1,2024-03-05,,0
+files_exist_somewhere,aerosol,23,C4409614896-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_OCEAN_NRT,5.0,2024-02-05,,0
+files_exist_somewhere,aerosol,24,C4126583180-OB_CLOUD,PACE_SPEXONE_L2_MAPOL_OCEAN_NRT,4.0,2024-02-05,,0
+files_exist_somewhere,aerosol,25,C3417498339-LARC_CLOUD,g3baer,11,2017-06-01,2024-12-01,0
+files_exist_somewhere,aerosol,26,C2152047233-GES_DISC,TROPOMAER,1,2018-04-30,,36
+files_exist_somewhere,aerosol,27,C1276812830-GES_DISC,M2T1NXAER,5.12.4,1980-01-01,,30
+files_exist_somewhere,aerosol,28,C1564538427-GES_DISC,OMPS_NPP_NMMIEAI_L2,2,2011-11-07,,38
+files_exist_somewhere,aerosol,29,C1239966755-GES_DISC,OMAERO,003,2004-10-01,,38
+files_exist_somewhere,aerosol,30,C1239966768-GES_DISC,OMAERUV,003,2004-10-01,,38
+files_exist_somewhere,aerosol,31,C3185856256-GES_DISC,OMAERUV,004,2004-10-01,,38
+files_exist_somewhere,aerosol,32,C4181303860-OMINRT,OMAERUV,004,2004-07-15,,0
+files_exist_somewhere,aerosol,33,C1276812866-GES_DISC,M2TMNXAER,5.12.4,1980-01-01,,1
+files_exist_somewhere,aerosol,34,C2324689816-LPCLOUD,MCD19A2,061,2000-02-24,,30
+files_exist_somewhere,aerosol,35,C1276812882-GES_DISC,M2I3NVAER,5.12.4,1980-01-01,,30
+files_exist_somewhere,aerosol,36,C1276812829-GES_DISC,M2T1NXADG,5.12.4,1980-01-01,,30
+files_exist_somewhere,aerosol,37,C2087131083-GES_DISC,S5P_L2__AER_AI_HiR,2,2018-04-30,,36
+files_exist_somewhere,aerosol,38,C1276812865-GES_DISC,M2TMNXADG,5.12.4,1980-01-01,,1
+files_exist_somewhere,aerosol,39,C1266136096-GES_DISC,OMAERUVd,003,2004-10-01,,30
+files_exist_somewhere,aerosol,40,C3623516487-GES_DISC,OMPS_NPP_LP_L2_AER_DAILY,2.5,2012-02-07,,27
+files_exist_somewhere,aerosol,41,C3454342619-GES_DISC,OMAERO,004,2004-10-01,,38
+files_exist_somewhere,aerosol,42,C1276812759-GES_DISC,M2I3NXGAS,5.12.4,1980-01-01,,30
+files_exist_somewhere,aerosol,43,C3377057241-GES_DISC,OMTO3d,004,2004-10-01,,30
+files_exist_somewhere,aerosol,44,C2885054290-LPCLOUD,VJ119A2,002,2018-01-05,,30
+files_exist_somewhere,aerosol,45,C2087216100-GES_DISC,S5P_L2__AER_LH_HiR,2,2018-04-30,,36
+files_exist_somewhere,aerosol,46,C2872634741-LPCLOUD,VNP19A2,002,2012-01-19,2026-11-02,26
+files_exist_somewhere,aerosol,47,C1266136070-GES_DISC,OMTO3d,003,2004-10-01,,30
+files_exist_somewhere,aerosol,48,C3618500076-GES_DISC,AER_DBDT_D10KM_L3_MODIS_TERRA,001,2000-02-24,,30
+files_exist_somewhere,aerosol,49,C1266136062-GES_DISC,OMAEROe,003,2004-10-01,,30
+files_exist_somewhere,aerosol,50,C3848500626-GES_DISC,OMPS_NPP_LP_L3_AER_MONTHLY,1.1,2012-02-01,,2
+files_exist_somewhere,aerosol,51,C1443533683-LAADS,MYD04_L2,6.1,2002-07-04,,33
+files_exist_somewhere,aerosol,52,C1278770864-GES_DISC,OMMYDAGEO,003,2004-10-01,,0
+files_exist_somewhere,aerosol,53,C1276812824-GES_DISC,M2IMNXGAS,5.12.4,1980-01-01,,1
+files_exist_somewhere,aerosol,54,C3618504061-GES_DISC,AER_DBDT_D10KM_L3_MODIS_AQUA,001,2002-07-04,,30
+files_exist_somewhere,aerosol,55,C3616854935-GES_DISC,AER_DBDT_D10KM_L3_VIIRS_SNPP,001,2012-03-04,,30
+files_exist_somewhere,aerosol,56,C3618492375-GES_DISC,AER_DBDT_M10KM_L3_MODIS_TERRA,001,2000-02-01,,1
+files_exist_somewhere,aerosol,57,C3588456797-LPCLOUD,VCD19A2CMG,002,2012-01-19,,30
+files_exist_somewhere,aerosol,58,C2885060488-LPCLOUD,VJ219A2,002,2023-02-10,,30
+files_exist_somewhere,aerosol,59,C1443533440-LAADS,MOD04_L2,6.1,2000-02-24,,32
+files_exist_somewhere,aerosol,60,C1898401389-GES_DISC,OMPS_NPP_LP_L2_AER_DAILY,2,2012-02-07,,27
+files_exist_somewhere,aerosol,61,C1276812869-GES_DISC,M2TUNXAER,5.12.4,1980-01-01,,1
+files_exist_somewhere,aerosol,62,C3618498508-GES_DISC,AER_DBDT_D10KM_L3_VIIRS_NOAA20,001,2018-02-17,,30
+files_exist_somewhere,aerosol,63,C3618495995-GES_DISC,AER_DBDT_M10KM_L3_MODIS_AQUA,001,2002-07-01,,1
+files_exist_somewhere,aerosol,64,C1443766359-LAADS,MOD08_M3,6.1,2000-02-01,,2
+files_exist_somewhere,aerosol,65,C1266136097-GES_DISC,OMAERUVG,003,2004-10-01,,30
+files_exist_somewhere,aerosol,66,C2567921544-GES_DISC,OMPS_NPP_LP_L3_AER_MONTHLY,1,2012-02-07,,2
+files_exist_somewhere,aerosol,67,C2600303218-LAADS,AERDB_L2_VIIRS_SNPP,2,2012-03-01,,35
+files_exist_somewhere,aerosol,68,C4398145724-GES_DISC,OMPS_N21_LP_L2_AER_DAILY,1.5,2022-11-10,,30
+files_exist_somewhere,aerosol,69,C3262950749-GES_DISC,OMPS_N21_LP_L2_AER_DAILY,1.0,2022-11-10,,30
+files_exist_somewhere,aerosol,70,C1685849802-LAADS,S3B_SY_2_SYN,1,2019-12-17,,19
+files_exist_somewhere,aerosol,71,C4392195679-GES_DISC,S5P_L2__AER_LH_HiR,3,2018-04-30,,0
+files_exist_somewhere,aerosol,72,C1276812883-GES_DISC,M2I3NVGAS,5.12.4,1980-01-01,,30
+files_exist_somewhere,aerosol,73,C1276812826-GES_DISC,M2IUNXGAS,5.12.4,1980-01-01,,1
+files_exist_somewhere,aerosol,74,C1276812880-GES_DISC,M2TUNXADG,5.12.4,1980-01-01,,1
+files_exist_somewhere,aerosol,75,C3616941450-GES_DISC,AER_DBDT_M10KM_L3_VIIRS_SNPP,001,2012-03-01,,1
+files_exist_somewhere,aerosol,76,C3181056140-LARC_CLOUD,CER_SYN1deg-1Hour_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,30
+files_exist_somewhere,aerosol,77,C2873769854-LARC_CLOUD,MIL3DAEN,004,1999-12-18,,0
+files_exist_somewhere,aerosol,78,C2873771604-LARC_CLOUD,MIL3MAEN,004,1999-12-18,,0
+files_exist_somewhere,aerosol,79,C3387017698-LARC_CLOUD,MIL3QAE,004,1999-12-18,,0
+files_exist_somewhere,aerosol,80,C2873773600-LARC_CLOUD,MIL3QAEN,004,1999-12-18,,0
+files_exist_somewhere,aerosol,81,C3387017703-LARC_CLOUD,MIL3YAE,004,1999-12-01,,0
+files_exist_somewhere,aerosol,82,C1443727145-LAADS,MOD08_D3,6.1,2000-02-24,,31
+files_exist_somewhere,aerosol,83,C1443729298-LAADS,MYD08_D3,6.1,2002-07-04,,31
+files_exist_somewhere,aerosol,84,C1443775657-LAADS,MYD08_M3,6.1,2002-07-01,,2
+files_exist_somewhere,aerosol,85,C2600305692-LAADS,AERDB_L2_VIIRS_NOAA20,2,2018-02-17,,44
+files_exist_somewhere,aerosol,86,C1443420430-LAADS,MOD04_3K,6.1,2000-02-24,,32
+files_exist_somewhere,aerosol,87,C1443528505-LAADS,MYD04_3K,6.1,2002-07-04,,33
+files_exist_somewhere,aerosol,88,C1239966783-GES_DISC,OMAEROZ,003,2004-10-01,,0
+files_exist_somewhere,aerosol,89,C2837624881-GES_DISC,TRPSCRAERNH46H3D,1,2005-01-01,,0
+files_exist_somewhere,aerosol,90,C2837624954-GES_DISC,TRPSCRAERNH4M3D,1,2005-01-01,,0
+files_exist_somewhere,aerosol,91,C2837624886-GES_DISC,TRPSCRAERNO36H3D,1,2005-01-01,,0
+files_exist_somewhere,aerosol,92,C2837624955-GES_DISC,TRPSCRAERNO3M3D,1,2005-01-01,,0
+files_exist_somewhere,aerosol,93,C2837624898-GES_DISC,TRPSCRAERSO46H3D,1,2005-01-01,,0
+files_exist_somewhere,aerosol,94,C2837624956-GES_DISC,TRPSCRAERSO4M3D,1,2005-01-01,,0
+files_exist_somewhere,aerosol,95,C4218059581-LAADS,AERDB_D3_VIIRS_NOAA20,2.1,2018-01-05,,31
+files_exist_somewhere,aerosol,96,C2600305784-LAADS,AERDB_D3_VIIRS_NOAA20,2,2018-01-05,,31
+files_exist_somewhere,aerosol,97,C4224077532-LAADS,AERDB_D3_VIIRS_NOAA21,2.1,2023-02-10,,31
+files_exist_somewhere,aerosol,98,C4217945479-LAADS,AERDB_D3_VIIRS_SNPP,2.1,2012-03-01,,28
+files_exist_somewhere,aerosol,99,C2600306111-LAADS,AERDB_D3_VIIRS_SNPP,2,2012-03-01,,31
+files_exist_somewhere,aerosol,100,C4224106873-LAADS,AERDB_M3_VIIRS_NOAA20,2.1,2018-01-01,,2
+files_exist_somewhere,vegetation index,1,C2565807736-LPCLOUD,MCD19A3CMG,061,2000-02-24,,91
+files_exist_somewhere,vegetation index,2,C2751635237-LAADS,M1_AVH13C1,6,2013-01-16,,65
+files_exist_somewhere,vegetation index,3,C3588456969-LPCLOUD,VCD19A3CMG,002,2012-01-19,,91
+files_exist_somewhere,vegetation index,4,C2340494504-OB_DAAC,VIIRSJ1_L3b_LAND,R2022.0,2017-11-29,,119
+files_exist_somewhere,vegetation index,5,C2340494585-OB_DAAC,VIIRSJ1_L3m_LAND,R2022.0,2017-11-29,,0
+files_exist_somewhere,vegetation index,6,C3783323295-OB_DAAC,VIIRSJ2_L3b_LAND,2025.0,2022-11-10,,122
+files_exist_somewhere,vegetation index,7,C3783508853-OB_DAAC,VIIRSJ2_L3m_LAND,2025.0,2022-11-10,,122
+files_exist_somewhere,vegetation index,8,C2340494031-OB_DAAC,VIIRSN_L3b_LAND,R2022.0,2012-01-02,,0
+files_exist_somewhere,vegetation index,9,C2340494249-OB_DAAC,VIIRSN_L3m_LAND,R2022.0,2012-01-02,,119
+files_exist_somewhere,vegetation index,10,C1375579760-OB_DAAC,VIIRSN_L2_LAND,R2022.0,2012-01-02,,0
+files_exist_somewhere,vegetation index,11,C1748066515-LPCLOUD,MOD13Q1,061,2000-02-18,,14
+files_exist_somewhere,vegetation index,12,C2565791021-LPCLOUD,MOD16A2GF,061,2000-01-01,,24
+files_exist_somewhere,vegetation index,13,C1276812861-GES_DISC,M2T1NXLND,5.12.4,1980-01-01,,91
+files_exist_somewhere,vegetation index,14,C2218777082-LPCLOUD,MOD15A2H,061,2000-02-18,,26
+files_exist_somewhere,vegetation index,15,C2565791029-LPCLOUD,MOD17A2HGF,061,2000-01-01,,24
+files_exist_somewhere,vegetation index,16,C2565786756-LPCLOUD,MCD64A1,061,2000-11-01,,6
+files_exist_somewhere,vegetation index,17,C2565788901-LPCLOUD,MOD13A1,061,2000-02-18,,14
+files_exist_somewhere,vegetation index,18,C2327962326-LPCLOUD,MOD13A3,061,2000-02-01,,6
+files_exist_somewhere,vegetation index,19,C2519127224-LPCLOUD,VNP13A1,002,2012-01-17,,28
+files_exist_somewhere,vegetation index,20,C2343110937-LPCLOUD,MCD15A3H,061,2002-07-04,,48
+files_exist_somewhere,vegetation index,21,C2565791034-LPCLOUD,MOD17A3HGF,061,2001-01-01,,2
+files_exist_somewhere,vegetation index,22,C2565788905-LPCLOUD,MOD13A2,061,2000-02-18,,14
+files_exist_somewhere,vegetation index,23,C3246892554-LPCLOUD,HLSL30_VI,2.0,2013-04-11,,266
+files_exist_somewhere,vegetation index,24,C3246894861-LPCLOUD,HLSS30_VI,2.0,2015-11-28,,376
+files_exist_somewhere,vegetation index,25,C1276812856-GES_DISC,M2TMNXLND,5.12.4,1980-01-01,,3
+files_exist_somewhere,vegetation index,26,C2343113232-LPCLOUD,MOD16A2,061,2021-01-01,,24
+files_exist_somewhere,vegetation index,27,C2484079943-LPCLOUD,MCD12Q2,061,2001-01-01,,2
+files_exist_somewhere,vegetation index,28,C2565788914-LPCLOUD,MOD13C2,061,2000-02-01,,3
+files_exist_somewhere,vegetation index,29,C2307290656-LPCLOUD,MYD13Q1,061,2002-07-04,,14
+files_exist_somewhere,vegetation index,30,C2222147000-LPCLOUD,MCD15A2H,061,2002-07-04,,26
+files_exist_somewhere,vegetation index,31,C2545314545-LPCLOUD,VNP15A2H,002,2012-01-01,,26
+files_exist_somewhere,vegetation index,32,C2746980408-LPCLOUD,OPERA_L3_DIST-ALERT-HLS_V1,1,2023-01-01,,572
+files_exist_somewhere,vegetation index,33,C2519122065-LPCLOUD,VJ113A1,002,2018-01-01,,28
+files_exist_somewhere,vegetation index,34,C4302347663-ORNL_CLOUD,GEDI_L4C_WSCI_V3_2520,3,2019-04-04,,0
+files_exist_somewhere,vegetation index,35,C2565791027-LPCLOUD,MOD17A2H,061,2021-01-01,,24
+files_exist_somewhere,vegetation index,36,C2565794061-LPCLOUD,MYD15A2H,061,2002-07-04,,26
+files_exist_somewhere,vegetation index,37,C3480440454-NSIDC_CPRD,SPL4CMDL,008,2015-03-31,,91
+files_exist_somewhere,vegetation index,38,C2847928673-LPCLOUD,VNP64A1,002,2012-03-01,,8
+files_exist_somewhere,vegetation index,39,C2565788912-LPCLOUD,MOD13C1,061,2000-02-18,,7
+files_exist_somewhere,vegetation index,40,C2565794046-LPCLOUD,MYD13A1,061,2002-07-04,,14
+files_exist_somewhere,vegetation index,41,C2565794049-LPCLOUD,MYD13A2,061,2002-07-04,,14
+files_exist_somewhere,vegetation index,42,C2090073749-LPCLOUD,ECO_L2T_STARS,002,2018-07-09,,120
+files_exist_somewhere,vegetation index,43,C2565791024-LPCLOUD,MOD16A3GF,061,2000-02-18,,2
+files_exist_somewhere,vegetation index,44,C2545310879-LPCLOUD,VJ115A2H,002,2018-01-01,,26
+files_exist_somewhere,vegetation index,45,C2843640489-LPCLOUD,VJ215A2H,002,2023-02-10,,26
+files_exist_somewhere,vegetation index,46,C2484086411-LPCLOUD,MCD19A3D,061,2000-02-24,,182
+files_exist_somewhere,vegetation index,47,C2631828309-LPCLOUD,VNP13A3,002,2012-01-01,,6
+files_exist_somewhere,vegetation index,48,C2519122898-LPCLOUD,VJ113A2,002,2018-01-01,,28
+files_exist_somewhere,vegetation index,49,C2519127613-LPCLOUD,VNP13A2,002,2012-01-17,,28
+files_exist_somewhere,vegetation index,50,C2565794796-LPCLOUD,MYD17A2H,061,2021-01-01,,24
+files_exist_somewhere,vegetation index,51,C2074860916-LPCLOUD,ECO_L3T_SM,002,2018-07-10,,0
+files_exist_somewhere,vegetation index,52,C2327957988-LPCLOUD,MYD13A3,061,2002-07-01,,6
+files_exist_somewhere,vegetation index,53,C3412875276-NSIDC_CPRD,SMAP_L1_L3_ANC_STATIC,1,2015-01-14,,0
+files_exist_somewhere,vegetation index,54,C2565794064-LPCLOUD,MYD16A2,061,2021-01-01,,26
+files_exist_somewhere,vegetation index,55,C2074877891-LPCLOUD,ECO_L3T_MET,002,2018-07-10,,9
+files_exist_somewhere,vegetation index,56,C2565794051-LPCLOUD,MYD13C1,061,2002-07-04,,7
+files_exist_somewhere,vegetation index,57,C2565794067-LPCLOUD,MYD16A2GF,061,2002-01-01,,24
+files_exist_somewhere,vegetation index,58,C2565794824-LPCLOUD,MYD17A2HGF,061,2002-01-01,,24
+files_exist_somewhere,vegetation index,59,C2872606489-LPCLOUD,VNP17A2GF,002,2012-01-01,,24
+files_exist_somewhere,vegetation index,60,C2817367150-LPCLOUD,VJ213A1,002,2023-02-10,,28
+files_exist_somewhere,vegetation index,61,C2631828311-LPCLOUD,VNP13C2,002,2012-01-01,,3
+files_exist_somewhere,vegetation index,62,C2847915918-LPCLOUD,VNP22Q2,002,2013-01-01,,2
+files_exist_somewhere,vegetation index,63,C4303752957-LPCLOUD,EMITL2BFRCOV,002,2022-08-09,,22
+files_exist_somewhere,vegetation index,64,C3243533185-NSIDC_CPRD,AU_Land,1,2002-06-01,2025-09-01,139
+files_exist_somewhere,vegetation index,65,C2545310861-LPCLOUD,VJ113C1,002,2018-01-01,,14
+files_exist_somewhere,vegetation index,66,C2830431934-LPCLOUD,VJ213A2,002,2023-02-10,,28
+files_exist_somewhere,vegetation index,67,C2545314532-LPCLOUD,VNP13C1,002,2012-01-17,,14
+files_exist_somewhere,vegetation index,68,C3998139658-LPCLOUD,ECO_L2T_STARS,003,2018-07-09,,0
+files_exist_somewhere,vegetation index,69,C2565794850-LPCLOUD,MYD17A3HGF,061,2002-07-04,,2
+files_exist_somewhere,vegetation index,70,C4057520953-LPCLOUD,ECO_L3T_ETAUX,003,2018-07-09,,0
+files_exist_somewhere,vegetation index,71,C2565794055-LPCLOUD,MYD13C2,061,2002-07-01,,3
+files_exist_somewhere,vegetation index,72,C2885052714-LPCLOUD,VJ117A2GF,002,2018-01-01,,24
+files_exist_somewhere,vegetation index,73,C2872613065-LPCLOUD,VNP17A3GF,002,2012-01-01,,2
+files_exist_somewhere,vegetation index,74,C2074890845-LPCLOUD,ECO_L3G_SM,002,2018-07-10,,5
+files_exist_somewhere,vegetation index,75,C3376977019-LPCLOUD,VCD19A3,002,2012-01-19,,182
+files_exist_somewhere,vegetation index,76,C2519123479-LPCLOUD,VJ113A3,002,2018-01-01,,6
+files_exist_somewhere,vegetation index,77,C3543139481-LPCLOUD,CAM5K30EM,003,2000-03-01,2026-01-01,4
+files_exist_somewhere,vegetation index,78,C1276812876-GES_DISC,M2TUNXLND,5.12.4,1980-01-01,,3
+files_exist_somewhere,vegetation index,79,C2565794069-LPCLOUD,MYD16A3GF,061,2002-07-04,,2
+files_exist_somewhere,vegetation index,80,C2885053254-LPCLOUD,VJ117A3GF,002,2018-01-01,,2
+files_exist_somewhere,vegetation index,81,C2885062907-LPCLOUD,VJ217A2GF,002,2023-01-01,,24
+files_exist_somewhere,vegetation index,82,C2885062058-LPCLOUD,VJ217A3GF,002,2023-01-01,,2
+files_exist_somewhere,vegetation index,83,C2873769854-LARC_CLOUD,MIL3DAEN,004,1999-12-18,,0
+files_exist_somewhere,vegetation index,84,C2873770864-LARC_CLOUD,MIL3DCFA,001,1999-12-18,,0
+files_exist_somewhere,vegetation index,85,C2873771242-LARC_CLOUD,MIL3DCOD,001,1999-12-18,,0
+files_exist_somewhere,vegetation index,86,C2873771604-LARC_CLOUD,MIL3MAEN,004,1999-12-18,,0
+files_exist_somewhere,vegetation index,87,C2873771775-LARC_CLOUD,MIL3MAL,006,1999-12-18,,0
+files_exist_somewhere,vegetation index,88,C2873772357-LARC_CLOUD,MIL3MCFA,001,2000-03-01,,0
+files_exist_somewhere,vegetation index,89,C2873772844-LARC_CLOUD,MIL3MCOD,001,2000-03-01,,0
+files_exist_somewhere,vegetation index,90,C3387017698-LARC_CLOUD,MIL3QAE,004,1999-12-18,,0
+files_exist_somewhere,vegetation index,91,C2873773600-LARC_CLOUD,MIL3QAEN,004,1999-12-18,,0
+files_exist_somewhere,vegetation index,92,C2873773796-LARC_CLOUD,MIL3QAL,006,1999-12-18,,0
+files_exist_somewhere,vegetation index,93,C2873774167-LARC_CLOUD,MIL3QCFA,001,1999-12-18,,0
+files_exist_somewhere,vegetation index,94,C2873774505-LARC_CLOUD,MIL3QCOD,001,1999-12-18,,0
+files_exist_somewhere,vegetation index,95,C3387017703-LARC_CLOUD,MIL3YAE,004,1999-12-01,,0
+files_exist_somewhere,vegetation index,96,C2873775162-LARC_CLOUD,MIL3YAL,006,1999-12-01,,0
+files_exist_somewhere,vegetation index,97,C2873775475-LARC_CLOUD,MIL3YCFA,001,1999-12-01,,0
+files_exist_somewhere,vegetation index,98,C2873775779-LARC_CLOUD,MIL3YCOD,001,1999-12-01,,0
+files_exist_somewhere,vegetation index,99,C2545310866-LPCLOUD,VJ113C2,002,2018-01-01,,3
+files_exist_somewhere,vegetation index,100,C2830432911-LPCLOUD,VJ213A3,002,2023-02-01,,6
+files_exist_somewhere,flood,1,C3233944986-POCLOUD,SWOT_L2_HR_PIXC_D,D,2022-12-16,,315
+files_exist_somewhere,flood,2,C3168830666-POCLOUD,CYGNSS_L3_UC_BERKELEY_WATERMASK_DAILY_V3.2,3.2,2018-08-01,,92
+files_exist_somewhere,land surface temperature,1,C1748058432-LPCLOUD,MOD11A1,061,2000-02-24,2026-12-01,61
+files_exist_somewhere,land surface temperature,2,C1748046084-LPCLOUD,MYD11A1,061,2002-07-04,,61
+files_exist_somewhere,land surface temperature,3,C2076090826-LPCLOUD,ECO_L2T_LSTE,002,2018-07-09,,48
+files_exist_somewhere,land surface temperature,4,C2269056084-LPCLOUD,MOD11A2,061,2000-02-18,,8
+files_exist_somewhere,land surface temperature,5,C2269057787-LPCLOUD,MYD11A2,061,2002-07-04,,8
+files_exist_somewhere,land surface temperature,6,C2545314555-LPCLOUD,VNP21A1D,002,2012-01-17,2026-11-02,59
+files_exist_somewhere,land surface temperature,7,C2545310887-LPCLOUD,VJ121A1D,002,2018-01-01,,61
+files_exist_somewhere,land surface temperature,8,C3998139651-LPCLOUD,ECO_L2T_LSTE,003,2018-07-09,,0
+files_exist_somewhere,land surface temperature,9,C2565791036-LPCLOUD,MOD21,061,2000-02-24,2026-12-01,123
+files_exist_somewhere,land surface temperature,10,C2545314559-LPCLOUD,VNP21A1N,002,2012-01-17,2026-11-02,58
+files_exist_somewhere,land surface temperature,11,C2545310892-LPCLOUD,VJ121A1N,002,2018-01-01,,61
+files_exist_somewhere,land surface temperature,12,C2076114664-LPCLOUD,ECO_L2_LSTE,002,2018-07-09,,25
+files_exist_somewhere,land surface temperature,13,C2565788897-LPCLOUD,MOD11C3,061,2000-02-01,,2
+files_exist_somewhere,land surface temperature,14,C2565805789-LPCLOUD,MYD21A1N,061,2002-07-04,,61
+files_exist_somewhere,land surface temperature,15,C2343115255-LPCLOUD,MOD11_L2,061,2000-02-24,2026-12-01,122
+files_exist_somewhere,land surface temperature,16,C2565805783-LPCLOUD,MYD21A1D,061,2002-07-04,,61
+files_exist_somewhere,land surface temperature,17,C2831628020-LPCLOUD,VJ221A1D,002,2023-02-10,,61
+files_exist_somewhere,land surface temperature,18,C2831648565-LPCLOUD,VJ221A1N,002,2023-02-10,,61
+files_exist_somewhere,land surface temperature,19,C2565788888-LPCLOUD,MOD11C1,061,2000-02-27,2026-12-01,61
+files_exist_somewhere,land surface temperature,20,C2545303088-LPCLOUD,MOD21A1D,061,2000-02-24,2026-12-01,59
+files_exist_somewhere,land surface temperature,21,C2545303093-LPCLOUD,MOD21A1N,061,2000-02-24,2026-12-01,61
+files_exist_somewhere,land surface temperature,22,C2343114808-LPCLOUD,MYD11_L2,061,2002-07-04,,125
+files_exist_somewhere,land surface temperature,23,C2545314550-LPCLOUD,VNP21,002,2012-01-17,2026-11-02,159
+files_exist_somewhere,land surface temperature,24,C2565794044-LPCLOUD,MYD11C3,061,2002-07-01,,2
+files_exist_somewhere,land surface temperature,25,C2545314562-LPCLOUD,VNP21A2,002,2012-01-17,,8
+files_exist_somewhere,land surface temperature,26,C2565805776-LPCLOUD,MYD21,061,2002-07-04,,126
+files_exist_somewhere,land surface temperature,27,C2565788893-LPCLOUD,MOD11C2,061,2000-02-24,,8
+files_exist_somewhere,land surface temperature,28,C2565791040-LPCLOUD,MOD21A2,061,2000-02-18,,8
+files_exist_somewhere,land surface temperature,29,C2565794038-LPCLOUD,MYD11C1,061,2002-07-04,,61
+files_exist_somewhere,land surface temperature,30,C2565805799-LPCLOUD,MYD21A2,061,2002-07-04,,8
+files_exist_somewhere,land surface temperature,31,C2545310897-LPCLOUD,VJ121A2,002,2018-01-01,,8
+files_exist_somewhere,land surface temperature,32,C2076113037-LPCLOUD,ECO_L2G_LSTE,002,2018-07-09,,19
+files_exist_somewhere,land surface temperature,33,C2545310883-LPCLOUD,VJ121,002,2018-01-01,,159
+files_exist_somewhere,land surface temperature,34,C2524245159-LPCLOUD,MOD11B1,061,2000-02-24,2026-12-01,61
+files_exist_somewhere,land surface temperature,35,C2831655321-LPCLOUD,VJ221A2,002,2023-02-10,,8
+files_exist_somewhere,land surface temperature,36,C2565788881-LPCLOUD,MOD11B2,061,2000-02-18,,8
+files_exist_somewhere,land surface temperature,37,C3998139648-LPCLOUD,ECO_L2G_LSTE,003,2018-07-09,,0
+files_exist_somewhere,land surface temperature,38,C2565791044-LPCLOUD,MOD21C1,061,2000-02-24,2026-12-01,61
+files_exist_somewhere,land surface temperature,39,C2565791050-LPCLOUD,MOD21C3,061,2000-02-01,,2
+files_exist_somewhere,land surface temperature,40,C2565794007-LPCLOUD,MYD11B1,061,2002-07-04,,61
+files_exist_somewhere,land surface temperature,41,C2565805805-LPCLOUD,MYD21C1,061,2002-07-04,,61
+files_exist_somewhere,land surface temperature,42,C2545314573-LPCLOUD,VNP21C3,002,2012-01-17,,2
+files_exist_somewhere,land surface temperature,43,C2831627430-LPCLOUD,VJ221,002,2023-02-10,,150
+files_exist_somewhere,land surface temperature,44,C2565788885-LPCLOUD,MOD11B3,061,2000-02-01,,2
+files_exist_somewhere,land surface temperature,45,C2565791047-LPCLOUD,MOD21C2,061,2000-02-18,,8
+files_exist_somewhere,land surface temperature,46,C2565794042-LPCLOUD,MYD11C2,061,2002-07-04,,8
+files_exist_somewhere,land surface temperature,47,C2565805807-LPCLOUD,MYD21C2,061,2002-07-04,,8
+files_exist_somewhere,land surface temperature,48,C2565794018-LPCLOUD,MYD11B2,061,2002-07-04,,8
+files_exist_somewhere,land surface temperature,49,C2565794030-LPCLOUD,MYD11B3,061,2002-07-01,,2
+files_exist_somewhere,land surface temperature,50,C2565805812-LPCLOUD,MYD21C3,061,2002-07-01,,2
+files_exist_somewhere,land surface temperature,51,C2545310901-LPCLOUD,VJ121C1,002,2018-01-01,,61
+files_exist_somewhere,land surface temperature,52,C2545310905-LPCLOUD,VJ121C2,002,2018-01-01,,8
+files_exist_somewhere,land surface temperature,53,C2545310909-LPCLOUD,VJ121C3,002,2018-01-01,,2
+files_exist_somewhere,land surface temperature,54,C2831732284-LPCLOUD,VJ221C1,002,2023-02-10,,61
+files_exist_somewhere,land surface temperature,55,C2545314570-LPCLOUD,VNP21C2,002,2012-01-17,,8
+files_exist_somewhere,land surface temperature,56,C4092063695-ORNL_CLOUD,MASTER_L2_Emiss_LST_2489,1,1998-12-02,,0
+files_exist_somewhere,land surface temperature,57,C2545314566-LPCLOUD,VNP21C1,002,2012-01-17,2026-11-02,59
+files_exist_somewhere,land surface temperature,58,C2832144235-LPCLOUD,VJ221C2,002,2023-02-10,,8
+files_exist_somewhere,land surface temperature,59,C2832144803-LPCLOUD,VJ221C3,002,2023-02-01,,2
+files_exist_somewhere,land surface temperature,60,C4090332228-ORNL_CLOUD,MASTER_L2_Emiss_LST_Overlays_2487,1,1998-12-02,,0
+files_exist_somewhere,land surface temperature,61,C4090349081-ORNL_CLOUD,MASTER_L2_Emiss_LST_Quicklooks_2488,1,1998-12-02,,0
+files_exist_somewhere,land surface temperature,62,C2007631072-LANCEMODIS,MYD11_L2,6.1NRT,2021-02-07,,0
+files_exist_somewhere,land surface temperature,63,C2073479587-LANCEMODIS,MYD21,6.1NRT,2021-06-01,,0
+files_exist_somewhere,land surface temperature,64,C2788958149-LANCEMODIS,VJ121IMG_NRT,2,2023-10-10,,0
+files_exist_somewhere,land surface temperature,65,C2781382411-LANCEMODIS,VJ121_NRT,2,2023-10-10,,0
+files_exist_somewhere,land surface temperature,66,C1701805652-GES_DISC,AIRS3STD,7.0,2002-08-31,,62
+files_exist_somewhere,land surface temperature,67,C1238517289-GES_DISC,AIRS3STD,006,2002-08-31,,62
+files_exist_somewhere,land surface temperature,68,C3824916369-NSIDC_CPRD,VJ230P1D,2,2023-02-10,,61
+files_exist_somewhere,land surface temperature,69,C1701805630-GES_DISC,AIRS2SUP,7.0,2002-08-30,,122
+files_exist_somewhere,land surface temperature,70,C1214470488-ASF,SENTINEL-1A_SLC,1,2014-04-03,,15
+files_exist_somewhere,land surface temperature,71,C2723754847-GES_DISC,GPM_3IMERGHH,07,1998-01-01,2025-09-30,2881
+files_exist_somewhere,land surface temperature,72,C1243477382-GES_DISC,AIRS2SUP,006,2002-08-30,,120
+files_exist_somewhere,land surface temperature,73,C2723758340-GES_DISC,GPM_3IMERGHHE,07,1998-01-01,,2881
+files_exist_somewhere,land surface temperature,74,C2723754845-GES_DISC,GPM_3IMERGHHL,07,1998-01-01,,2881
+files_exist_somewhere,land surface temperature,75,C1701805657-GES_DISC,AIRS3SPD,7.0,2002-08-31,,62
+files_exist_somewhere,land surface temperature,76,C1690022329-GES_DISC,GLDAS_VIC10_3H,2.1,2000-01-01,,481
+files_exist_somewhere,land surface temperature,77,C1238517272-GES_DISC,AIRS3SPD,006,2002-08-31,,62
+files_exist_somewhere,land surface temperature,78,C1692982070-GES_DISC,SNDRSNIML2CCPRETN,2,2012-01-20,,0
+files_exist_somewhere,land surface temperature,79,C3173448265-NSIDC_CPRD,VNP30P1N,2,2012-01-19,2026-11-02,58
+files_exist_somewhere,land surface temperature,80,C3824915723-NSIDC_CPRD,VJ229P1D,2,2023-02-10,,0
+files_exist_somewhere,land surface temperature,81,C3824916382-NSIDC_CPRD,VJ230P1N,2,2023-02-10,,61
+files_exist_somewhere,land surface temperature,82,C1342986035-GES_DISC,GLDAS_NOAH025_3H,2.1,2000-01-01,,481
+files_exist_somewhere,land surface temperature,83,C1692982090-GES_DISC,SNDRJ1IML2CCPRET,2,2018-02-17,,116
+files_exist_somewhere,land surface temperature,84,C1276812838-GES_DISC,M2T1NXFLX,5.12.4,1980-01-01,,61
+files_exist_somewhere,land surface temperature,85,C3480440870-NSIDC_CPRD,SPL4SMGP,008,2015-03-31,,482
+files_exist_somewhere,land surface temperature,86,C3173456192-NSIDC_CPRD,VJ129P1D,2,2018-01-05,,0
+files_exist_somewhere,land surface temperature,87,C1276812851-GES_DISC,M2T1NXRAD,5.12.4,1980-01-01,,61
+files_exist_somewhere,land surface temperature,88,C2938664763-NSIDC_CPRD,SPL3SMP_E,006,2015-03-31,,61
+files_exist_somewhere,land surface temperature,89,C2560862624-GES_DISC,SNDRJ1ML2RMS,3,2017-12-01,,133
+files_exist_somewhere,land surface temperature,90,C1690022359-GES_DISC,GLDAS_CLSM10_3H,2.1,2000-01-01,,481
+files_exist_somewhere,land surface temperature,91,C1276812820-GES_DISC,M2I1NXASM,5.12.4,1980-01-01,,61
+files_exist_somewhere,land surface temperature,92,C1342986036-GES_DISC,GLDAS_NOAH025_M,2.1,2000-01-01,,2
+files_exist_somewhere,land surface temperature,93,C1235316219-GES_DISC,LPRM_AMSR2_DS_SOILM2,001,2012-07-02,,1748
+files_exist_somewhere,land surface temperature,94,C1288937556-GES_DISC,GLDAS_NOAH10_3H,2.1,2000-01-01,,481
+files_exist_somewhere,land surface temperature,95,C1276812861-GES_DISC,M2T1NXLND,5.12.4,1980-01-01,,61
+files_exist_somewhere,land surface temperature,96,C2105705664-LANCEMODIS,MCD14DL,6.1NRT,2019-12-15,,0
+files_exist_somewhere,land surface temperature,97,C1700900796-GES_DISC,GLDAS_CLSM025_DA1_D,2.2,2003-02-01,,61
+files_exist_somewhere,land surface temperature,98,C1276812868-GES_DISC,M2TMNXFLX,5.12.4,1980-01-01,,2
+files_exist_somewhere,land surface temperature,99,C2938664585-NSIDC_CPRD,SPL3SMP,009,2015-03-31,,61
+files_exist_somewhere,land surface temperature,100,C1701805625-GES_DISC,AIRS2RET_NRT,7.0,2002-08-30,,0
+files_exist_somewhere,soil moisture,1,C3480440870-NSIDC_CPRD,SPL4SMGP,008,2015-03-31,,970
+files_exist_somewhere,soil moisture,2,C2938664763-NSIDC_CPRD,SPL3SMP_E,006,2015-03-31,,122
+files_exist_somewhere,soil moisture,3,C2938664585-NSIDC_CPRD,SPL3SMP,009,2015-03-31,,122
+files_exist_somewhere,soil moisture,4,C3480440639-NSIDC_CPRD,SPL4SMAU,008,2015-03-31,,969
+files_exist_somewhere,soil moisture,5,C2938663471-NSIDC_CPRD,SPL2SMAP_S,003,2015-03-31,,168
+files_exist_somewhere,soil moisture,6,C2938663676-NSIDC_CPRD,SPL2SMP_E,006,2015-03-31,,151
+files_exist_somewhere,soil moisture,7,C2938663609-NSIDC_CPRD,SPL2SMP,009,2015-03-31,,152
+files_exist_somewhere,soil moisture,8,C4240062638-NSIDC_CPRD,NSIDC-0800,2,2015-03-31,,122
+files_exist_somewhere,soil moisture,9,C2074860916-LPCLOUD,ECO_L3T_SM,002,2018-07-10,,112
+files_exist_somewhere,soil moisture,10,C3480441264-NSIDC_CPRD,SPL4SMLM,008,2015-03-31,,0
+files_exist_somewhere,soil moisture,11,C2074890845-LPCLOUD,ECO_L3G_SM,002,2018-07-10,,14
+files_exist_somewhere,soil moisture,12,C4242728400-NSIDC_CPRD,NSIDC-0799,2,2015-03-31,,1747
+files_exist_somewhere,soil moisture,13,C3412875143-NSIDC_CPRD,SMAP_L1_L3_ANC_SATELLITE,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,14,C3177836984-NSIDC_CPRD,NSIDC-0779,1,2015-04-01,2024-06-29,27
+files_exist_somewhere,soil moisture,15,C1235316219-GES_DISC,LPRM_AMSR2_DS_SOILM2,001,2012-07-02,,3515
+files_exist_somewhere,soil moisture,16,C1235316220-GES_DISC,LPRM_AMSR2_SOILM2,001,2012-07-02,,3518
+files_exist_somewhere,soil moisture,17,C2283200566-GES_DISC,GRACEDADM_CLSM025GL_7D,3.0,2003-02-03,,19
+files_exist_somewhere,soil moisture,18,C1235316217-GES_DISC,LPRM_AMSR2_D_SOILM3,001,2012-07-03,,121
+files_exist_somewhere,soil moisture,19,C1235316198-GES_DISC,LPRM_AMSR2_A_SOILM3,001,2012-07-03,,122
+files_exist_somewhere,soil moisture,20,C1235316199-GES_DISC,LPRM_AMSR2_DS_D_SOILM3,001,2012-07-03,,121
+files_exist_somewhere,soil moisture,21,C1235316218-GES_DISC,LPRM_AMSR2_DS_A_SOILM3,001,2012-07-03,,122
+files_exist_somewhere,soil moisture,22,C3412875276-NSIDC_CPRD,SMAP_L1_L3_ANC_STATIC,1,2015-01-14,,0
+files_exist_somewhere,soil moisture,23,C3243533185-NSIDC_CPRD,AU_Land,1,2002-06-01,2025-09-01,181
+files_exist_somewhere,soil moisture,24,C2927902887-POCLOUD,CYGNSS_L3_SOIL_MOISTURE_V3.2,3.2,2018-08-01,,244
+files_exist_somewhere,soil moisture,25,C3412874942-NSIDC_CPRD,SMAP_L1_L3_ANC_GEOS,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,26,C3412873981-NSIDC_CPRD,SMAP_L1_L3_ANC_NOAA,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,27,C3252797068-NSIDC_CPRD,SMAP_L4_C_ANC_MDL_RIP,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,28,C3252805024-NSIDC_CPRD,SMAP_L4_C_ANC_MET_LOG,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,29,C3252813943-NSIDC_CPRD,SMAP_L4_C_ANC_MOD_LOG,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,30,C3252836090-NSIDC_CPRD,SMAP_L4_SM_ANC_LOG,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,31,C3252871193-NSIDC_CPRD,SMAP_L4_SM_ANC_PARAM,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,32,C2205122332-POCLOUD,CYGNSS_L3_SOIL_MOISTURE_V1.0,1.0,2017-03-18,,28
+files_exist_somewhere,soil moisture,33,C3252907767-NSIDC_CPRD,SMAP_L4_C_ANC_BPLUT,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,34,C3252652607-NSIDC_CPRD,SMAP_L4_C_ANC_FPAR_CLIM,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,35,C3252670818-NSIDC_CPRD,SMAP_L4_C_ANC_MDL_LOG,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,36,C3252800889-NSIDC_CPRD,SMAP_L4_C_ANC_MET,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,37,C3252805226-NSIDC_CPRD,SMAP_L4_C_ANC_MET_RIP,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,38,C3252820707-NSIDC_CPRD,SMAP_L4_C_ANC_MOD_RIP,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,39,C3252909414-NSIDC_CPRD,SMAP_L4_C_ANC_PARAM,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,40,C3420733322-NSIDC_CPRD,SMAP_L4_C_ANC_SOC_RST,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,41,C3252827907-NSIDC_CPRD,SMAP_L4_SM_ANC_CAT_TILE,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,42,C3420733742-NSIDC_CPRD,SMAP_L4_SM_ANC_CLIM,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,43,C3252885802-NSIDC_CPRD,SMAP_L4_SM_ANC_RIP,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,44,C3252895238-NSIDC_CPRD,SMAP_L4_SM_ANC_RST,1,2015-01-31,,0
+files_exist_somewhere,soil moisture,45,C2773858780-GES_DISC,FLDAS_NOAHMP001_G_CA_D,001,2000-10-01,,123
+files_exist_somewhere,soil moisture,46,C1690022329-GES_DISC,GLDAS_VIC10_3H,2.1,2000-01-01,,969
+files_exist_somewhere,soil moisture,47,C1342986035-GES_DISC,GLDAS_NOAH025_3H,2.1,2000-01-01,,969
+files_exist_somewhere,soil moisture,48,C1690022359-GES_DISC,GLDAS_CLSM10_3H,2.1,2000-01-01,,969
+files_exist_somewhere,soil moisture,49,C1342986036-GES_DISC,GLDAS_NOAH025_M,2.1,2000-01-01,,4
+files_exist_somewhere,soil moisture,50,C1288937556-GES_DISC,GLDAS_NOAH10_3H,2.1,2000-01-01,,969
+files_exist_somewhere,soil moisture,51,C1276812861-GES_DISC,M2T1NXLND,5.12.4,1980-01-01,,122
+files_exist_somewhere,soil moisture,52,C1700900796-GES_DISC,GLDAS_CLSM025_DA1_D,2.2,2003-02-01,,122
+files_exist_somewhere,soil moisture,53,C1563089663-GES_DISC,FLDAS_NOAH01_C_GL_M,001,1982-01-01,,4
+files_exist_somewhere,soil moisture,54,C2076106409-LPCLOUD,ECO_L3T_JET,002,2018-07-10,,112
+files_exist_somewhere,soil moisture,55,C3246892554-LPCLOUD,HLSL30_VI,2.0,2013-04-11,,413
+files_exist_somewhere,soil moisture,56,C3246894861-LPCLOUD,HLSS30_VI,2.0,2015-11-28,,592
+files_exist_somewhere,soil moisture,57,C2076104650-LPCLOUD,ECO_L4T_ESI,002,2018-07-10,,112
+files_exist_somewhere,soil moisture,58,C1276812856-GES_DISC,M2TMNXLND,5.12.4,1980-01-01,,4
+files_exist_somewhere,soil moisture,59,C1288937542-GES_DISC,GLDAS_NOAH10_M,2.1,2000-01-01,,4
+files_exist_somewhere,soil moisture,60,C2938661904-NSIDC_CPRD,SPL1BTB,006,2015-03-31,,152
+files_exist_somewhere,soil moisture,61,C1690022314-GES_DISC,GLDAS_CLSM10_M,2.1,2000-01-01,,4
+files_exist_somewhere,soil moisture,62,C1690022344-GES_DISC,GLDAS_VIC10_M,2.1,2000-01-01,,4
+files_exist_somewhere,soil moisture,63,C3480440454-NSIDC_CPRD,SPL4CMDL,008,2015-03-31,,122
+files_exist_somewhere,soil moisture,64,C2076102081-LPCLOUD,ECO_L4T_WUE,002,2018-07-10,,102
+files_exist_somewhere,soil moisture,65,C2938664170-NSIDC_CPRD,SPL3FTP,004,2015-03-31,,122
+files_exist_somewhere,soil moisture,66,C2938664439-NSIDC_CPRD,SPL3FTP_E,004,2015-03-31,,122
+files_exist_somewhere,soil moisture,67,C4057232489-LPCLOUD,ECO_L3T_JET,003,2018-07-09,,0
+files_exist_somewhere,soil moisture,68,C4057232495-LPCLOUD,ECO_L4T_ESI,003,2018-07-09,,0
+files_exist_somewhere,soil moisture,69,C2832195379-POCLOUD,CYGNSS_L1_V3.2,3.2,2018-08-01,,844
+files_exist_somewhere,soil moisture,70,C2938663268-NSIDC_CPRD,SPL1CTB,006,2015-03-31,,152
+files_exist_somewhere,soil moisture,71,C2938663435-NSIDC_CPRD,SPL1CTB_E,004,2015-03-31,,152
+files_exist_somewhere,soil moisture,72,C1700900626-GES_DISC,GLDAS_NOAH025_3H_EP,2.1,2019-12-01,,0
+files_exist_somewhere,soil moisture,73,C3794733957-NSIDC_CPRD,NSIDC-0738,3,2015-03-31,,7290
+files_exist_somewhere,soil moisture,74,C4139310917-NSIDC_CPRD,SPL1BTB_RFICAL,006,2015-03-31,,3524
+files_exist_somewhere,soil moisture,75,C4293822248-GES_DISC,ECOCO3,2.0,2019-08-06,,0
+files_exist_somewhere,soil moisture,76,C2074852168-LPCLOUD,ECO_L3T_SEB,002,2018-07-10,,111
+files_exist_somewhere,soil moisture,77,C2938661641-NSIDC_CPRD,SPL1AP,002,2015-03-31,,151
+files_exist_somewhere,soil moisture,78,C3273639213-GES_DISC,MICASA_FLUX_D,1,2001-01-01,2024-12-31,122
+files_exist_somewhere,soil moisture,79,C4057232498-LPCLOUD,ECO_L4T_WUE,003,2018-07-09,,0
+files_exist_somewhere,soil moisture,80,C2076112011-LPCLOUD,ECO_L3G_JET,002,2018-07-10,,14
+files_exist_somewhere,soil moisture,81,C3273640138-GES_DISC,MICASA_FLUX_3H,1,2001-01-01,2024-12-31,122
+files_exist_somewhere,soil moisture,82,C2020765110-GES_DISC,FLDAS_NOAH01_CP_GL_M,001,2019-01-01,,4
+files_exist_somewhere,soil moisture,83,C1563092281-GES_DISC,FLDAS_NOAH01_C_GL_MA,001,1982-01-01,,4
+files_exist_somewhere,soil moisture,84,C4057520953-LPCLOUD,ECO_L3T_ETAUX,003,2018-07-09,,0
+files_exist_somewhere,soil moisture,85,C2832227567-POCLOUD,SMAP_RSS_L3_SSS_SMI_8DAY-RUNNINGMEAN_V6,6.0,2015-03-27,,129
+files_exist_somewhere,soil moisture,86,C2832221740-POCLOUD,SMAP_RSS_L2_SSS_V6,6.0,2015-04-01,,52
+files_exist_somewhere,soil moisture,87,C3273638632-GES_DISC,MICASA_FLUX_M,1,2001-01-01,2024-12-31,4
+files_exist_somewhere,soil moisture,88,C2076110703-LPCLOUD,ECO_L4G_ESI,002,2018-07-10,,11
+files_exist_somewhere,soil moisture,89,C1700900748-GES_DISC,GLDAS_CLSM10_3H_EP,2.1,2019-12-01,,0
+files_exist_somewhere,soil moisture,90,C2208422957-POCLOUD,SMAP_JPL_L3_SSS_CAP_8DAY-RUNNINGMEAN_V5,5.0,2015-04-30,,125
+files_exist_somewhere,soil moisture,91,C2076109886-LPCLOUD,ECO_L4G_WUE,002,2018-07-10,,11
+files_exist_somewhere,soil moisture,92,C1700900822-GES_DISC,GLDAS_CLSM025_DA1_D_EP,2.2,2020-01-01,,0
+files_exist_somewhere,soil moisture,93,C1700900671-GES_DISC,GLDAS_NOAH10_3H_EP,2.1,2019-12-01,,0
+files_exist_somewhere,soil moisture,94,C1700900711-GES_DISC,GLDAS_VIC10_3H_EP,2.1,2019-12-01,,0
+files_exist_somewhere,soil moisture,95,C1276812876-GES_DISC,M2TUNXLND,5.12.4,1980-01-01,,4
+files_exist_somewhere,soil moisture,96,C2208416221-POCLOUD,SMAP_RSS_L3_SSS_SMI_MONTHLY_V5,5.0,2015-04-01,,0
+files_exist_somewhere,soil moisture,97,C2832226365-POCLOUD,SMAP_RSS_L3_SSS_SMI_MONTHLY_V6,6.0,2015-04-01,,4
+files_exist_somewhere,soil moisture,98,C3193285193-POCLOUD,TELLUS_GRFO_L3_CSR_RL06.3_LND_v04,RL06.3v04,2018-05-22,,5
+files_exist_somewhere,soil moisture,99,C3193293825-POCLOUD,TELLUS_GRFO_L3_GFZ_RL06.3_LND_v04,RL06.3v04,2018-05-22,,5
+files_exist_somewhere,soil moisture,100,C3193302127-POCLOUD,TELLUS_GRFO_L3_JPL_RL06.3_LND_v04,RL06.3v04,2018-05-22,,4
+all_listed,rainfall,1,C1432254058-GES_DISC,GPM_MERGIR,1,1998-01-01,,2905
+all_listed,rainfall,2,C1563089663-GES_DISC,FLDAS_NOAH01_C_GL_M,001,1982-01-01,,4
+all_listed,rainfall,3,C2916514952-POCLOUD,CCMP_WINDS_10M6HR_L4_V3.1,3.1,1993-01-01,,122
+all_listed,rainfall,4,C4054954582-GES_DISC,GPM_2ADPRENV,08,2014-03-08,,68
+all_listed,rainfall,5,C2020765110-GES_DISC,FLDAS_NOAH01_CP_GL_M,001,2019-01-01,,4
+all_listed,rainfall,6,C2179081510-GES_DISC,GPM_2ADPRENV,07,2014-03-08,2026-03-01,68
+all_listed,rainfall,7,C2916529935-POCLOUD,CCMP_WINDS_10MMONTHLY_L4_V3.1,3.1,1993-01-01,,4
+all_listed,rainfall,8,C3880496704-LARC_CLOUD,CERES_EBAF,Edition4.2.1,2000-03-01,,2
+all_listed,rainfall,9,C2036877535-POCLOUD,OSTIA-UKMO-L4-GLOB-v2.0,2.0,2006-12-31,,117
+all_listed,rainfall,10,C3266793968-NSIDC_CPRD,HMA2_LHI,1,1990-01-01,2100-12-31,12
+all_listed,rainfall,11,C2205102254-POCLOUD,MW_IR_OI-REMSS-L4-GLOB-v5.1,5.1,2002-06-01,,122
+all_listed,rainfall,12,C3181056140-LARC_CLOUD,CER_SYN1deg-1Hour_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,122
+all_listed,rainfall,13,C2724240405-LARC_CLOUD,CER_SSF_Aqua-FM3-MODIS,Edition4A,2002-07-03,,456
+all_listed,rainfall,14,C3880506696-LARC_CLOUD,CER_SSF_Terra-FM1-MODIS,Edition4A,2000-03-01,,451
+all_listed,rainfall,15,C2264136066-GES_DISC,GPM_3GPROFNOAA20ATMS_DAY_CLIM,07,2017-11-29,2025-11-30,122
+all_listed,rainfall,16,C2264136106-GES_DISC,GPM_3GPROFNPPATMS_DAY_CLIM,07,2011-11-08,2025-11-30,104
+all_listed,rainfall,17,C3243521694-NSIDC_CPRD,AU_Rain,1,2002-06-01,2025-09-01,181
+all_listed,rainfall,18,C2670410720-GES_DISC,Global_Landslide_Exposure_Maps,1.0,2001-01-01,,0
+all_listed,rainfall,19,C2036878045-POCLOUD,MW_IR_OI-REMSS-L4-GLOB-v5.0,5.0,2002-06-01,,0
+all_listed,rainfall,20,C2036878052-POCLOUD,MW_OI-REMSS-L4-GLOB-v5.0,5.0,1997-12-31,,0
+all_listed,rainfall,21,C2205105895-POCLOUD,MW_OI-REMSS-L4-GLOB-v5.1,5.1,1997-12-31,,122
+all_listed,rainfall,22,C1617332036-GES_DISC,TRMM_TMPA_LandSeaMask,2,1998-01-01,,1
+all_listed,rainfall,23,C3880508247-LARC_CLOUD,CER_CldTypHist_GEO-MODIS,Edition4A,2000-03-01,,0
+all_listed,rainfall,24,C3880508421-LARC_CLOUD,CER_CldTypHist_GEO-MODIS-VIIRS,Edition4A,2018-05-01,,2
+all_listed,rainfall,25,C3880500226-LARC_CLOUD,CER_ES4_Aqua-Xtrk,Edition4,2002-07-01,,0
+all_listed,rainfall,26,C3880499782-LARC_CLOUD,CER_ES4_NOAA20-FM6,Edition1,2018-05-01,,4
+all_listed,rainfall,27,C3880500206-LARC_CLOUD,CER_ES4_NPP-FM5,Edition2,2012-02-01,,4
+all_listed,rainfall,28,C3880500243-LARC_CLOUD,CER_ES4_Terra+Aqua,Edition4,2002-07-01,,0
+all_listed,rainfall,29,C3880500260-LARC_CLOUD,CER_ES4_Terra-Xtrk,Edition4,2000-03-01,,4
+all_listed,rainfall,30,C3880498229-LARC_CLOUD,CER_ES9_Aqua-Xtrk,Edition4,2002-07-01,,0
+all_listed,rainfall,31,C3880500063-LARC_CLOUD,CER_ES9_NOAA20-FM6,Edition1,2018-05-01,,4
+all_listed,rainfall,32,C3880497915-LARC_CLOUD,CER_ES9_NPP-FM5,Edition2,2012-02-01,,4
+all_listed,rainfall,33,C3880498395-LARC_CLOUD,CER_ES9_Terra+Aqua,Edition4,2002-07-01,,0
+all_listed,rainfall,34,C3880498499-LARC_CLOUD,CER_ES9_Terra-Xtrk,Edition4,2000-03-01,,4
+all_listed,rainfall,35,C3880496064-LARC_CLOUD,CER_FluxByCldTyp-Day_NOAA20-VIIRS,Edition1B,2018-05-01,,2
+all_listed,rainfall,36,C3880496207-LARC_CLOUD,CER_FluxByCldTyp-Day_Terra-Aqua-MODIS,Edition4A,2002-07-01,,0
+all_listed,rainfall,37,C3880505364-LARC_CLOUD,CER_FluxByCldTyp-Month_NOAA20-VIIRS,Edition1B,2018-05-01,,2
+all_listed,rainfall,38,C3880505377-LARC_CLOUD,CER_FluxByCldTyp-Month_Terra-Aqua-MODIS,Edition4A,2002-07-01,,0
+all_listed,rainfall,39,C3880507136-LARC_CLOUD,CER_SSF1deg-Day_Aqua-MODIS,Edition4A,2002-07-01,,0
+all_listed,rainfall,40,C3880507616-LARC_CLOUD,CER_SSF1deg-Day_Terra-MODIS,Edition4A,2000-03-01,,6
+all_listed,rainfall,41,C3880505675-LARC_CLOUD,CER_SSF1deg-Hour_Aqua-MODIS,Edition4A,2002-07-03,,0
+all_listed,rainfall,42,C3880506126-LARC_CLOUD,CER_SSF1deg-Hour_Terra-MODIS,Edition4A,2000-03-01,,183
+all_listed,rainfall,43,C3880507770-LARC_CLOUD,CER_SSF1deg-Month_Aqua-MODIS,Edition4A,2002-07-01,,0
+all_listed,rainfall,44,C3880508032-LARC_CLOUD,CER_SSF1deg-Month_Terra-MODIS,Edition4A,2000-03-01,,6
+all_listed,rainfall,45,C3880454279-LARC_CLOUD,CER_SYN1deg-Day_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,122
+all_listed,rainfall,46,C3181056152-LARC_CLOUD,CER_SYN1deg-MHour_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,4
+all_listed,rainfall,47,C3880454295-LARC_CLOUD,CER_SYN1deg-Month_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,4
+all_listed,rainfall,48,C2036877762-POCLOUD,GMI-REMSS-L3U-v8.2a,8.2a,2014-03-04,,123
+all_listed,rainfall,49,C1996546067-GHRC_DAAC,rss1tpwnv7r01,7R01,1988-01-01,,0
+all_listed,rainfall,50,C2152626500-LANCEAMSR2,AU_Rain_NRT_R02,2,2021-10-01,,0
+all_listed,rainfall,51,C3880455907-LARC_CLOUD,CER_CRS_Aqua-FM3-MODIS,Edition4A,2018-01-01,,377
+all_listed,rainfall,52,C3880455939-LARC_CLOUD,CER_CRS_Terra-FM1-MODIS,Edition4A,2018-01-01,,375
+all_listed,rainfall,53,C3880498713-LARC_CLOUD,CER_ES8_Aqua-FM3,Edition4,2002-06-18,,121
+all_listed,rainfall,54,C3880499178-LARC_CLOUD,CER_ES8_NOAA20-FM6,Edition1,2018-05-01,,121
+all_listed,rainfall,55,C3880497755-LARC_CLOUD,CER_ES8_NPP-FM5,Edition2,2012-01-27,,121
+all_listed,rainfall,56,C3880499331-LARC_CLOUD,CER_ES8_Terra-FM1,Edition4,2000-02-29,,121
+all_listed,rainfall,57,C3880513861-LARC_CLOUD,CER_GEO_Ed4_MET09_NH,V01.2,2016-10-15,,1464
+all_listed,rainfall,58,C3880607359-LARC_CLOUD,FLASH_SSF_NOAA20-FM6-VIIRS,Version1B,2023-10-01,,412
+all_listed,rainfall,59,C3213660434-OB_DAAC,PVST_NORTHERN_INDIAN_OCEAN,0,2024-01-01,,0
+all_listed,rainfall,60,C4435091175-OB_CLOUD,PVST_NORTHERN_INDIAN_OCEAN,0,2024-01-01,,0
+all_listed,rainfall,61,C3880454630-LARC_CLOUD,CER_BDS_Aqua-FM3,Edition4,2002-06-18,,121
+all_listed,rainfall,62,C3880454566-LARC_CLOUD,CER_BDS_Aqua-FM3,Edition1-CV,2002-06-17,,123
+all_listed,rainfall,63,C3880455166-LARC_CLOUD,CER_BDS_J01-FM6,Edition1-CV,2018-01-05,,123
+all_listed,rainfall,64,C3880454977-LARC_CLOUD,CER_BDS_NOAA20-FM6,Edition1,2018-05-01,,121
+all_listed,rainfall,65,C3880455275-LARC_CLOUD,CER_BDS_NPP-FM5,Edition2,2012-01-27,,121
+all_listed,rainfall,66,C3880455405-LARC_CLOUD,CER_BDS_NPP-FM5,Edition1-CV,2012-01-26,,123
+all_listed,rainfall,67,C3880454471-LARC_CLOUD,CER_BDS_Terra-FM1,Edition4,2000-02-29,,121
+all_listed,rainfall,68,C3880455569-LARC_CLOUD,CER_BDS_Terra-FM1,Edition1-CV,2000-02-25,,123
+all_listed,rainfall,69,C4054953871-GES_DISC,GPM_BASEGPMGMI_XCAL,08,2014-03-04,,180
+all_listed,rainfall,70,C1214584864-SCIOPS,APA,Not provided,1981-12-31,,0
+all_listed,rainfall,71,C1214584484-SCIOPS,CHINA_CLIM_RESOURCES,Not provided,1970-01-01,,0
+all_listed,rainfall,72,C1214155156-SCIOPS,DWD-GPCC,Version 2,1901-01-01,,0
+all_listed,rainfall,73,C1214607689-SCIOPS,EARTH_LAND_WDCD_WATER1,Not provided,1970-01-01,,0
+all_listed,rainfall,74,C2698129620-JAXA,GCOM-W_AMSR2_L2_PRC,NA,2012-07-02,,0
+all_listed,rainfall,75,C2698128920-JAXA,GCOM-W_AMSR2_L2_SSW,NA,2012-07-02,,0
+all_listed,rainfall,76,C2698129865-JAXA,GCOM-W_AMSR2_L3_PRC_1day_0.1deg,NA,2012-07-02,,0
+all_listed,rainfall,77,C2698132862-JAXA,GCOM-W_AMSR2_L3_PRC_1day_0.25deg,NA,2012-07-02,,0
+all_listed,rainfall,78,C2698134112-JAXA,GCOM-W_AMSR2_L3_PRC_1month_0.1deg,NA,2012-07-02,,0
+all_listed,rainfall,79,C2698130079-JAXA,GCOM-W_AMSR2_L3_PRC_1month_0.25deg,NA,2012-07-02,,0
+all_listed,rainfall,80,C2698130916-JAXA,GCOM-W_AMSR2_L3_SSW_1day_0.1deg,NA,2012-07-02,,0
+all_listed,rainfall,81,C2698129184-JAXA,GCOM-W_AMSR2_L3_SSW_1day_0.25deg,NA,2012-07-02,,0
+all_listed,rainfall,82,C2698129243-JAXA,GCOM-W_AMSR2_L3_SSW_1month_0.1deg,NA,2012-07-02,,0
+all_listed,rainfall,83,C2698130490-JAXA,GCOM-W_AMSR2_L3_SSW_1month_0.25deg,NA,2012-07-02,,0
+all_listed,rainfall,84,C2698133861-JAXA,GPM_DPR_L3_SLG_0.5deg,NA,2014-03-08,,0
+all_listed,rainfall,85,C2698130151-JAXA,GPM_DPR_L3_SLM_1month_0.5deg,NA,2014-03-01,,0
+all_listed,rainfall,86,C1214610553-SCIOPS,LDEO_INDICES,Not provided,1813-06-01,,0
+all_listed,rainfall,87,C2698133929-JAXA,TRMM_GPMFormat_PR_KuPR_DU2,NA,2014-03-08,,0
+all_listed,rainfall,88,C2232283619-CEOS_EXTRA,climwat,Not provided,1970-01-01,,0
+all_listed,rainfall,89,C2107093354-NOAA_NCEI,doi:10.7289/V5QF8R3K,Version 1,1987-07-01,,0
+all_listed,rainfall,90,C2107093906-NOAA_NCEI,gov.noaa.class:MIRS_ORB_PS,Not Applicable,2007-08-30,,0
+all_listed,rainfall,91,C2107093680-NOAA_NCEI,gov.noaa.ncdc:C00841,Not Applicable,1880-01-01,,0
+all_listed,rainfall,92,C2107093881-NOAA_NCEI,gov.noaa.ncdc:C01364,Not Applicable,2008-09-01,,0
+all_listed,rainfall,93,C2107093895-NOAA_NCEI,gov.noaa.ncdc:C01365,Not Applicable,2008-09-01,,0
+all_listed,rainfall,94,C2213639515-GHRSSTCWIC,gov.noaa.nodc:GHRSST-EUR-L4HRfnd-GLOB-ODYSSEA,1.0,2007-10-01,,0
+all_listed,rainfall,95,C2213641260-GHRSSTCWIC,gov.noaa.nodc:GHRSST-GMI-REMSS-L3U,8.2a,2017-11-28,,0
+all_listed,rainfall,96,C2213645711-GHRSSTCWIC,gov.noaa.nodc:GHRSST-MW_IR_OI-REMSS-L4-GLOB,5.0,2005-08-21,,0
+all_listed,rainfall,97,C2213641506-GHRSSTCWIC,gov.noaa.nodc:GHRSST-MW_OI-REMSS-L4-GLOB,5.0,2003-06-17,,0
+all_listed,rainfall,98,C2213644500-GHRSSTCWIC,gov.noaa.nodc:GHRSST-OSTIA-UKMO-L4-GLOB,2.0,2006-04-01,,0
+all_listed,rainfall,99,C2196515446-GHRC_DAAC,pmhailclim,1,1998-01-01,2026-03-31,2
+all_listed,rainfall,100,C2259345466-GES_DISC,GPM_BASEGPMGMI_XCAL,07,2014-03-04,2026-03-01,181
+all_listed,soil moisture,1,C3480440870-NSIDC_CPRD,SPL4SMGP,008,2015-03-31,,970
+all_listed,soil moisture,2,C2938664763-NSIDC_CPRD,SPL3SMP_E,006,2015-03-31,,122
+all_listed,soil moisture,3,C2938664585-NSIDC_CPRD,SPL3SMP,009,2015-03-31,,122
+all_listed,soil moisture,4,C3480440639-NSIDC_CPRD,SPL4SMAU,008,2015-03-31,,969
+all_listed,soil moisture,5,C2938663471-NSIDC_CPRD,SPL2SMAP_S,003,2015-03-31,,168
+all_listed,soil moisture,6,C2938663676-NSIDC_CPRD,SPL2SMP_E,006,2015-03-31,,151
+all_listed,soil moisture,7,C2938663609-NSIDC_CPRD,SPL2SMP,009,2015-03-31,,152
+all_listed,soil moisture,8,C4240062638-NSIDC_CPRD,NSIDC-0800,2,2015-03-31,,122
+all_listed,soil moisture,9,C2074860916-LPCLOUD,ECO_L3T_SM,002,2018-07-10,,112
+all_listed,soil moisture,10,C3480441264-NSIDC_CPRD,SPL4SMLM,008,2015-03-31,,0
+all_listed,soil moisture,11,C2074890845-LPCLOUD,ECO_L3G_SM,002,2018-07-10,,14
+all_listed,soil moisture,12,C4242728400-NSIDC_CPRD,NSIDC-0799,2,2015-03-31,,1747
+all_listed,soil moisture,13,C3412875143-NSIDC_CPRD,SMAP_L1_L3_ANC_SATELLITE,1,2015-01-31,,0
+all_listed,soil moisture,14,C3177836984-NSIDC_CPRD,NSIDC-0779,1,2015-04-01,2024-06-29,27
+all_listed,soil moisture,15,C1235316219-GES_DISC,LPRM_AMSR2_DS_SOILM2,001,2012-07-02,,3515
+all_listed,soil moisture,16,C1235316220-GES_DISC,LPRM_AMSR2_SOILM2,001,2012-07-02,,3518
+all_listed,soil moisture,17,C2283200566-GES_DISC,GRACEDADM_CLSM025GL_7D,3.0,2003-02-03,,19
+all_listed,soil moisture,18,C1235316217-GES_DISC,LPRM_AMSR2_D_SOILM3,001,2012-07-03,,121
+all_listed,soil moisture,19,C1235316198-GES_DISC,LPRM_AMSR2_A_SOILM3,001,2012-07-03,,122
+all_listed,soil moisture,20,C1235316199-GES_DISC,LPRM_AMSR2_DS_D_SOILM3,001,2012-07-03,,121
+all_listed,soil moisture,21,C1235316218-GES_DISC,LPRM_AMSR2_DS_A_SOILM3,001,2012-07-03,,122
+all_listed,soil moisture,22,C3412875276-NSIDC_CPRD,SMAP_L1_L3_ANC_STATIC,1,2015-01-14,,0
+all_listed,soil moisture,23,C3243533185-NSIDC_CPRD,AU_Land,1,2002-06-01,2025-09-01,181
+all_listed,soil moisture,24,C2927902887-POCLOUD,CYGNSS_L3_SOIL_MOISTURE_V3.2,3.2,2018-08-01,,244
+all_listed,soil moisture,25,C3412874942-NSIDC_CPRD,SMAP_L1_L3_ANC_GEOS,1,2015-01-31,,0
+all_listed,soil moisture,26,C3412873981-NSIDC_CPRD,SMAP_L1_L3_ANC_NOAA,1,2015-01-31,,0
+all_listed,soil moisture,27,C3252797068-NSIDC_CPRD,SMAP_L4_C_ANC_MDL_RIP,1,2015-01-31,,0
+all_listed,soil moisture,28,C3252805024-NSIDC_CPRD,SMAP_L4_C_ANC_MET_LOG,1,2015-01-31,,0
+all_listed,soil moisture,29,C3252813943-NSIDC_CPRD,SMAP_L4_C_ANC_MOD_LOG,1,2015-01-31,,0
+all_listed,soil moisture,30,C3252836090-NSIDC_CPRD,SMAP_L4_SM_ANC_LOG,1,2015-01-31,,0
+all_listed,soil moisture,31,C3252871193-NSIDC_CPRD,SMAP_L4_SM_ANC_PARAM,1,2015-01-31,,0
+all_listed,soil moisture,32,C2205122332-POCLOUD,CYGNSS_L3_SOIL_MOISTURE_V1.0,1.0,2017-03-18,,28
+all_listed,soil moisture,33,C1514684539-LANCEAMSR2,AU_Land_NRT_R02,2,2018-04-11,,0
+all_listed,soil moisture,34,C1588901376-EUMETSAT,EO:EUM:DAT:METOP:SOMO12,2010-06-21,2007-06-01,,0
+all_listed,soil moisture,35,C1588901374-EUMETSAT,EO:EUM:DAT:METOP:SOMO25,2010-06-21,2007-06-01,,0
+all_listed,soil moisture,36,C2698131616-JAXA,GCOM-W_AMSR2_L2_SMC,NA,2012-07-02,,0
+all_listed,soil moisture,37,C2698132147-JAXA,GCOM-W_AMSR2_L3_SMC_1day_0.1deg,NA,2012-07-02,,0
+all_listed,soil moisture,38,C2698129930-JAXA,GCOM-W_AMSR2_L3_SMC_1day_0.25deg,NA,2012-07-02,,0
+all_listed,soil moisture,39,C2698130728-JAXA,GCOM-W_AMSR2_L3_SMC_1month_0.1deg,NA,2012-07-02,,0
+all_listed,soil moisture,40,C2698131498-JAXA,GCOM-W_AMSR2_L3_SMC_1month_0.25deg,NA,2012-07-02,,0
+all_listed,soil moisture,41,C1214607682-SCIOPS,GLOBAL_SOIL_MOISTURE,Not provided,1927-01-01,,0
+all_listed,soil moisture,42,C1214584560-SCIOPS,MINTZ_WALKER_SOIL_AND_EVAPO,Not provided,1970-01-01,,0
+all_listed,soil moisture,43,C3252907767-NSIDC_CPRD,SMAP_L4_C_ANC_BPLUT,1,2015-01-31,,0
+all_listed,soil moisture,44,C3252652607-NSIDC_CPRD,SMAP_L4_C_ANC_FPAR_CLIM,1,2015-01-31,,0
+all_listed,soil moisture,45,C3252670818-NSIDC_CPRD,SMAP_L4_C_ANC_MDL_LOG,1,2015-01-31,,0
+all_listed,soil moisture,46,C3252800889-NSIDC_CPRD,SMAP_L4_C_ANC_MET,1,2015-01-31,,0
+all_listed,soil moisture,47,C3252805226-NSIDC_CPRD,SMAP_L4_C_ANC_MET_RIP,1,2015-01-31,,0
+all_listed,soil moisture,48,C3252820707-NSIDC_CPRD,SMAP_L4_C_ANC_MOD_RIP,1,2015-01-31,,0
+all_listed,soil moisture,49,C3252909414-NSIDC_CPRD,SMAP_L4_C_ANC_PARAM,1,2015-01-31,,0
+all_listed,soil moisture,50,C3420733322-NSIDC_CPRD,SMAP_L4_C_ANC_SOC_RST,1,2015-01-31,,0
+all_listed,soil moisture,51,C3252827907-NSIDC_CPRD,SMAP_L4_SM_ANC_CAT_TILE,1,2015-01-31,,0
+all_listed,soil moisture,52,C3420733742-NSIDC_CPRD,SMAP_L4_SM_ANC_CLIM,1,2015-01-31,,0
+all_listed,soil moisture,53,C3252885802-NSIDC_CPRD,SMAP_L4_SM_ANC_RIP,1,2015-01-31,,0
+all_listed,soil moisture,54,C3252895238-NSIDC_CPRD,SMAP_L4_SM_ANC_RST,1,2015-01-31,,0
+all_listed,soil moisture,55,C2107093679-NOAA_NCEI,gov.noaa.ncdc:C00994,Version 1.0,2017-03-15,,0
+all_listed,soil moisture,56,C2773858780-GES_DISC,FLDAS_NOAHMP001_G_CA_D,001,2000-10-01,,123
+all_listed,soil moisture,57,C1690022329-GES_DISC,GLDAS_VIC10_3H,2.1,2000-01-01,,969
+all_listed,soil moisture,58,C1342986035-GES_DISC,GLDAS_NOAH025_3H,2.1,2000-01-01,,969
+all_listed,soil moisture,59,C1690022359-GES_DISC,GLDAS_CLSM10_3H,2.1,2000-01-01,,969
+all_listed,soil moisture,60,C1342986036-GES_DISC,GLDAS_NOAH025_M,2.1,2000-01-01,,4
+all_listed,soil moisture,61,C1288937556-GES_DISC,GLDAS_NOAH10_3H,2.1,2000-01-01,,969
+all_listed,soil moisture,62,C1276812861-GES_DISC,M2T1NXLND,5.12.4,1980-01-01,,122
+all_listed,soil moisture,63,C1700900796-GES_DISC,GLDAS_CLSM025_DA1_D,2.2,2003-02-01,,122
+all_listed,soil moisture,64,C1563089663-GES_DISC,FLDAS_NOAH01_C_GL_M,001,1982-01-01,,4
+all_listed,soil moisture,65,C2076106409-LPCLOUD,ECO_L3T_JET,002,2018-07-10,,112
+all_listed,soil moisture,66,C3246892554-LPCLOUD,HLSL30_VI,2.0,2013-04-11,,413
+all_listed,soil moisture,67,C3246894861-LPCLOUD,HLSS30_VI,2.0,2015-11-28,,592
+all_listed,soil moisture,68,C2076104650-LPCLOUD,ECO_L4T_ESI,002,2018-07-10,,112
+all_listed,soil moisture,69,C1276812856-GES_DISC,M2TMNXLND,5.12.4,1980-01-01,,4
+all_listed,soil moisture,70,C1288937542-GES_DISC,GLDAS_NOAH10_M,2.1,2000-01-01,,4
+all_listed,soil moisture,71,C2938661904-NSIDC_CPRD,SPL1BTB,006,2015-03-31,,152
+all_listed,soil moisture,72,C1690022314-GES_DISC,GLDAS_CLSM10_M,2.1,2000-01-01,,4
+all_listed,soil moisture,73,C1690022344-GES_DISC,GLDAS_VIC10_M,2.1,2000-01-01,,4
+all_listed,soil moisture,74,C3480440454-NSIDC_CPRD,SPL4CMDL,008,2015-03-31,,122
+all_listed,soil moisture,75,C2076102081-LPCLOUD,ECO_L4T_WUE,002,2018-07-10,,102
+all_listed,soil moisture,76,C2938664170-NSIDC_CPRD,SPL3FTP,004,2015-03-31,,122
+all_listed,soil moisture,77,C2938664439-NSIDC_CPRD,SPL3FTP_E,004,2015-03-31,,122
+all_listed,soil moisture,78,C4057232489-LPCLOUD,ECO_L3T_JET,003,2018-07-09,,0
+all_listed,soil moisture,79,C4057232495-LPCLOUD,ECO_L4T_ESI,003,2018-07-09,,0
+all_listed,soil moisture,80,C2832195379-POCLOUD,CYGNSS_L1_V3.2,3.2,2018-08-01,,844
+all_listed,soil moisture,81,C2938663268-NSIDC_CPRD,SPL1CTB,006,2015-03-31,,152
+all_listed,soil moisture,82,C2938663435-NSIDC_CPRD,SPL1CTB_E,004,2015-03-31,,152
+all_listed,soil moisture,83,C1700900626-GES_DISC,GLDAS_NOAH025_3H_EP,2.1,2019-12-01,,0
+all_listed,soil moisture,84,C3794733957-NSIDC_CPRD,NSIDC-0738,3,2015-03-31,,7290
+all_listed,soil moisture,85,C4139310917-NSIDC_CPRD,SPL1BTB_RFICAL,006,2015-03-31,,3524
+all_listed,soil moisture,86,C4293822248-GES_DISC,ECOCO3,2.0,2019-08-06,,0
+all_listed,soil moisture,87,C2074852168-LPCLOUD,ECO_L3T_SEB,002,2018-07-10,,111
+all_listed,soil moisture,88,C2938661641-NSIDC_CPRD,SPL1AP,002,2015-03-31,,151
+all_listed,soil moisture,89,C3273639213-GES_DISC,MICASA_FLUX_D,1,2001-01-01,2024-12-31,122
+all_listed,soil moisture,90,C4057232498-LPCLOUD,ECO_L4T_WUE,003,2018-07-09,,0
+all_listed,soil moisture,91,C2076112011-LPCLOUD,ECO_L3G_JET,002,2018-07-10,,14
+all_listed,soil moisture,92,C3273640138-GES_DISC,MICASA_FLUX_3H,1,2001-01-01,2024-12-31,122
+all_listed,soil moisture,93,C2020765110-GES_DISC,FLDAS_NOAH01_CP_GL_M,001,2019-01-01,,4
+all_listed,soil moisture,94,C1563092281-GES_DISC,FLDAS_NOAH01_C_GL_MA,001,1982-01-01,,4
+all_listed,soil moisture,95,C4057520953-LPCLOUD,ECO_L3T_ETAUX,003,2018-07-09,,0
+all_listed,soil moisture,96,C2832227567-POCLOUD,SMAP_RSS_L3_SSS_SMI_8DAY-RUNNINGMEAN_V6,6.0,2015-03-27,,129
+all_listed,soil moisture,97,C2832221740-POCLOUD,SMAP_RSS_L2_SSS_V6,6.0,2015-04-01,,52
+all_listed,soil moisture,98,C3273638632-GES_DISC,MICASA_FLUX_M,1,2001-01-01,2024-12-31,4
+all_listed,soil moisture,99,C2076110703-LPCLOUD,ECO_L4G_ESI,002,2018-07-10,,11
+all_listed,soil moisture,100,C1700900748-GES_DISC,GLDAS_CLSM10_3H_EP,2.1,2019-12-01,,0
+all_listed,vegetation index,1,C2565807736-LPCLOUD,MCD19A3CMG,061,2000-02-24,,91
+all_listed,vegetation index,2,C2751635237-LAADS,M1_AVH13C1,6,2013-01-16,,65
+all_listed,vegetation index,3,C3588456969-LPCLOUD,VCD19A3CMG,002,2012-01-19,,91
+all_listed,vegetation index,4,C2340494504-OB_DAAC,VIIRSJ1_L3b_LAND,R2022.0,2017-11-29,,119
+all_listed,vegetation index,5,C2340494585-OB_DAAC,VIIRSJ1_L3m_LAND,R2022.0,2017-11-29,,0
+all_listed,vegetation index,6,C3783323295-OB_DAAC,VIIRSJ2_L3b_LAND,2025.0,2022-11-10,,122
+all_listed,vegetation index,7,C3783508853-OB_DAAC,VIIRSJ2_L3m_LAND,2025.0,2022-11-10,,122
+all_listed,vegetation index,8,C2340494031-OB_DAAC,VIIRSN_L3b_LAND,R2022.0,2012-01-02,,0
+all_listed,vegetation index,9,C2340494249-OB_DAAC,VIIRSN_L3m_LAND,R2022.0,2012-01-02,,119
+all_listed,vegetation index,10,C1375579760-OB_DAAC,VIIRSN_L2_LAND,R2022.0,2012-01-02,,0
+all_listed,vegetation index,11,C2232848172-CEOS_EXTRA,BANd0005_113,Not provided,1970-01-01,,0
+all_listed,vegetation index,12,C1214597984-SCIOPS,FY3A_MERSI_NVI_10day_L3,Not provided,2008-05-29,,0
+all_listed,vegetation index,13,C1214597962-SCIOPS,FY3A_MERSI_NVI_monthly_L3,Not provided,2008-05-29,,0
+all_listed,vegetation index,14,C1214597446-SCIOPS,FY3A_VIRR_NVI_10day_L3,Not provided,2008-05-29,,0
+all_listed,vegetation index,15,C1214597450-SCIOPS,FY3A_VIRR_NVI_monthly_L3,Not provided,2008-05-29,,0
+all_listed,vegetation index,16,C2107094558-NOAA_NCEI,doi:10.7289/V5ZG6QH9,Version 5,1981-06-24,,0
+all_listed,vegetation index,17,C2698130520-JAXA,GCOM-C_SGLI_L2_statistics-EVI_1month_250m,NA,2018-01-01,,0
+all_listed,vegetation index,18,C2698129169-JAXA,GCOM-C_SGLI_L2_statistics-EVI_8days_250m,NA,2018-01-01,,0
+all_listed,vegetation index,19,C2698129214-JAXA,GCOM-C_SGLI_L2_statistics-NDVI_1month_250m,NA,2018-01-01,,0
+all_listed,vegetation index,20,C2698130618-JAXA,GCOM-C_SGLI_L2_statistics-NDVI_8days_250m,NA,2018-01-01,,0
+all_listed,vegetation index,21,C4265567761-JAXA,GCOM-C_SGLI_L2_statistics-VRI_1month_1km,NA,2018-01-01,,0
+all_listed,vegetation index,22,C4265570222-JAXA,GCOM-C_SGLI_L2_statistics-VRI_8days_1km,NA,2018-01-01,,0
+all_listed,vegetation index,23,C2698129862-JAXA,GCOM-C_SGLI_L3B_EVI_1day_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,24,C2698128813-JAXA,GCOM-C_SGLI_L3B_EVI_1month_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,25,C2698130321-JAXA,GCOM-C_SGLI_L3B_EVI_8days_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,26,C2698130579-JAXA,GCOM-C_SGLI_L3B_NDVI_1day_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,27,C2698129472-JAXA,GCOM-C_SGLI_L3B_NDVI_1month_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,28,C2698129785-JAXA,GCOM-C_SGLI_L3B_NDVI_8days_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,29,C2698133026-JAXA,GCOM-C_SGLI_L3B_VRI_1day_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,30,C2698130689-JAXA,GCOM-C_SGLI_L3B_VRI_1month_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,31,C2698129558-JAXA,GCOM-C_SGLI_L3B_VRI_8days_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,32,C2698129841-JAXA,GCOM-C_SGLI_L3M_EVI_1day_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,33,C2698132320-JAXA,GCOM-C_SGLI_L3M_EVI_1month_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,34,C2698130146-JAXA,GCOM-C_SGLI_L3M_EVI_8days_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,35,C2698130297-JAXA,GCOM-C_SGLI_L3M_NDVI_1day_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,36,C2698133667-JAXA,GCOM-C_SGLI_L3M_NDVI_1month_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,37,C2698132808-JAXA,GCOM-C_SGLI_L3M_NDVI_8days_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,38,C2698129054-JAXA,GCOM-C_SGLI_L3M_VRI_1day_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,39,C2698129589-JAXA,GCOM-C_SGLI_L3M_VRI_1month_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,40,C2698133105-JAXA,GCOM-C_SGLI_L3M_VRI_8days_1-24deg,NA,2018-01-01,,0
+all_listed,vegetation index,41,C1220567914-USGS_LTA,vegdri,Not provided,1970-01-01,,0
+all_listed,vegetation index,42,C1748066515-LPCLOUD,MOD13Q1,061,2000-02-18,,14
+all_listed,vegetation index,43,C2565791021-LPCLOUD,MOD16A2GF,061,2000-01-01,,24
+all_listed,vegetation index,44,C1276812861-GES_DISC,M2T1NXLND,5.12.4,1980-01-01,,91
+all_listed,vegetation index,45,C2218777082-LPCLOUD,MOD15A2H,061,2000-02-18,,26
+all_listed,vegetation index,46,C2565791029-LPCLOUD,MOD17A2HGF,061,2000-01-01,,24
+all_listed,vegetation index,47,C2565786756-LPCLOUD,MCD64A1,061,2000-11-01,,6
+all_listed,vegetation index,48,C2565788901-LPCLOUD,MOD13A1,061,2000-02-18,,14
+all_listed,vegetation index,49,C2327962326-LPCLOUD,MOD13A3,061,2000-02-01,,6
+all_listed,vegetation index,50,C2519127224-LPCLOUD,VNP13A1,002,2012-01-17,,28
+all_listed,vegetation index,51,C2343110937-LPCLOUD,MCD15A3H,061,2002-07-04,,48
+all_listed,vegetation index,52,C2565791034-LPCLOUD,MOD17A3HGF,061,2001-01-01,,2
+all_listed,vegetation index,53,C2565788905-LPCLOUD,MOD13A2,061,2000-02-18,,14
+all_listed,vegetation index,54,C3246892554-LPCLOUD,HLSL30_VI,2.0,2013-04-11,,266
+all_listed,vegetation index,55,C3246894861-LPCLOUD,HLSS30_VI,2.0,2015-11-28,,376
+all_listed,vegetation index,56,C1276812856-GES_DISC,M2TMNXLND,5.12.4,1980-01-01,,3
+all_listed,vegetation index,57,C2343113232-LPCLOUD,MOD16A2,061,2021-01-01,,24
+all_listed,vegetation index,58,C2484079943-LPCLOUD,MCD12Q2,061,2001-01-01,,2
+all_listed,vegetation index,59,C2565788914-LPCLOUD,MOD13C2,061,2000-02-01,,3
+all_listed,vegetation index,60,C2307290656-LPCLOUD,MYD13Q1,061,2002-07-04,,14
+all_listed,vegetation index,61,C2222147000-LPCLOUD,MCD15A2H,061,2002-07-04,,26
+all_listed,vegetation index,62,C2545314545-LPCLOUD,VNP15A2H,002,2012-01-01,,26
+all_listed,vegetation index,63,C2746980408-LPCLOUD,OPERA_L3_DIST-ALERT-HLS_V1,1,2023-01-01,,572
+all_listed,vegetation index,64,C2519122065-LPCLOUD,VJ113A1,002,2018-01-01,,28
+all_listed,vegetation index,65,C4302347663-ORNL_CLOUD,GEDI_L4C_WSCI_V3_2520,3,2019-04-04,,0
+all_listed,vegetation index,66,C2565791027-LPCLOUD,MOD17A2H,061,2021-01-01,,24
+all_listed,vegetation index,67,C2565794061-LPCLOUD,MYD15A2H,061,2002-07-04,,26
+all_listed,vegetation index,68,C3480440454-NSIDC_CPRD,SPL4CMDL,008,2015-03-31,,91
+all_listed,vegetation index,69,C2847928673-LPCLOUD,VNP64A1,002,2012-03-01,,8
+all_listed,vegetation index,70,C2565788912-LPCLOUD,MOD13C1,061,2000-02-18,,7
+all_listed,vegetation index,71,C2565794046-LPCLOUD,MYD13A1,061,2002-07-04,,14
+all_listed,vegetation index,72,C2565794049-LPCLOUD,MYD13A2,061,2002-07-04,,14
+all_listed,vegetation index,73,C2090073749-LPCLOUD,ECO_L2T_STARS,002,2018-07-09,,120
+all_listed,vegetation index,74,C2565791024-LPCLOUD,MOD16A3GF,061,2000-02-18,,2
+all_listed,vegetation index,75,C2545310879-LPCLOUD,VJ115A2H,002,2018-01-01,,26
+all_listed,vegetation index,76,C2843640489-LPCLOUD,VJ215A2H,002,2023-02-10,,26
+all_listed,vegetation index,77,C2484086411-LPCLOUD,MCD19A3D,061,2000-02-24,,182
+all_listed,vegetation index,78,C2631828309-LPCLOUD,VNP13A3,002,2012-01-01,,6
+all_listed,vegetation index,79,C2519122898-LPCLOUD,VJ113A2,002,2018-01-01,,28
+all_listed,vegetation index,80,C2519127613-LPCLOUD,VNP13A2,002,2012-01-17,,28
+all_listed,vegetation index,81,C2565794796-LPCLOUD,MYD17A2H,061,2021-01-01,,24
+all_listed,vegetation index,82,C2074860916-LPCLOUD,ECO_L3T_SM,002,2018-07-10,,0
+all_listed,vegetation index,83,C2327957988-LPCLOUD,MYD13A3,061,2002-07-01,,6
+all_listed,vegetation index,84,C3412875276-NSIDC_CPRD,SMAP_L1_L3_ANC_STATIC,1,2015-01-14,,0
+all_listed,vegetation index,85,C2565794064-LPCLOUD,MYD16A2,061,2021-01-01,,26
+all_listed,vegetation index,86,C2074877891-LPCLOUD,ECO_L3T_MET,002,2018-07-10,,9
+all_listed,vegetation index,87,C2565794051-LPCLOUD,MYD13C1,061,2002-07-04,,7
+all_listed,vegetation index,88,C2565794067-LPCLOUD,MYD16A2GF,061,2002-01-01,,24
+all_listed,vegetation index,89,C2565794824-LPCLOUD,MYD17A2HGF,061,2002-01-01,,24
+all_listed,vegetation index,90,C2872606489-LPCLOUD,VNP17A2GF,002,2012-01-01,,24
+all_listed,vegetation index,91,C2817367150-LPCLOUD,VJ213A1,002,2023-02-10,,28
+all_listed,vegetation index,92,C2631828311-LPCLOUD,VNP13C2,002,2012-01-01,,3
+all_listed,vegetation index,93,C2847915918-LPCLOUD,VNP22Q2,002,2013-01-01,,2
+all_listed,vegetation index,94,C4303752957-LPCLOUD,EMITL2BFRCOV,002,2022-08-09,,22
+all_listed,vegetation index,95,C3243533185-NSIDC_CPRD,AU_Land,1,2002-06-01,2025-09-01,139
+all_listed,vegetation index,96,C2545310861-LPCLOUD,VJ113C1,002,2018-01-01,,14
+all_listed,vegetation index,97,C2830431934-LPCLOUD,VJ213A2,002,2023-02-10,,28
+all_listed,vegetation index,98,C2545314532-LPCLOUD,VNP13C1,002,2012-01-17,,14
+all_listed,vegetation index,99,C3998139658-LPCLOUD,ECO_L2T_STARS,003,2018-07-09,,0
+all_listed,vegetation index,100,C2565794850-LPCLOUD,MYD17A3HGF,061,2002-07-04,,2
+files_exist_somewhere,rainfall,1,C1432254058-GES_DISC,GPM_MERGIR,1,1998-01-01,,2905
+files_exist_somewhere,rainfall,2,C1563089663-GES_DISC,FLDAS_NOAH01_C_GL_M,001,1982-01-01,,4
+files_exist_somewhere,rainfall,3,C2916514952-POCLOUD,CCMP_WINDS_10M6HR_L4_V3.1,3.1,1993-01-01,,122
+files_exist_somewhere,rainfall,4,C4054954582-GES_DISC,GPM_2ADPRENV,08,2014-03-08,,68
+files_exist_somewhere,rainfall,5,C2020765110-GES_DISC,FLDAS_NOAH01_CP_GL_M,001,2019-01-01,,4
+files_exist_somewhere,rainfall,6,C2179081510-GES_DISC,GPM_2ADPRENV,07,2014-03-08,2026-03-01,68
+files_exist_somewhere,rainfall,7,C2916529935-POCLOUD,CCMP_WINDS_10MMONTHLY_L4_V3.1,3.1,1993-01-01,,4
+files_exist_somewhere,rainfall,8,C3880496704-LARC_CLOUD,CERES_EBAF,Edition4.2.1,2000-03-01,,2
+files_exist_somewhere,rainfall,9,C2036877535-POCLOUD,OSTIA-UKMO-L4-GLOB-v2.0,2.0,2006-12-31,,117
+files_exist_somewhere,rainfall,10,C3266793968-NSIDC_CPRD,HMA2_LHI,1,1990-01-01,2100-12-31,12
+files_exist_somewhere,rainfall,11,C2205102254-POCLOUD,MW_IR_OI-REMSS-L4-GLOB-v5.1,5.1,2002-06-01,,122
+files_exist_somewhere,rainfall,12,C3181056140-LARC_CLOUD,CER_SYN1deg-1Hour_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,122
+files_exist_somewhere,rainfall,13,C2724240405-LARC_CLOUD,CER_SSF_Aqua-FM3-MODIS,Edition4A,2002-07-03,,456
+files_exist_somewhere,rainfall,14,C3880506696-LARC_CLOUD,CER_SSF_Terra-FM1-MODIS,Edition4A,2000-03-01,,451
+files_exist_somewhere,rainfall,15,C2264136066-GES_DISC,GPM_3GPROFNOAA20ATMS_DAY_CLIM,07,2017-11-29,2025-11-30,122
+files_exist_somewhere,rainfall,16,C2264136106-GES_DISC,GPM_3GPROFNPPATMS_DAY_CLIM,07,2011-11-08,2025-11-30,104
+files_exist_somewhere,rainfall,17,C3243521694-NSIDC_CPRD,AU_Rain,1,2002-06-01,2025-09-01,181
+files_exist_somewhere,rainfall,18,C2670410720-GES_DISC,Global_Landslide_Exposure_Maps,1.0,2001-01-01,,0
+files_exist_somewhere,rainfall,19,C2036878045-POCLOUD,MW_IR_OI-REMSS-L4-GLOB-v5.0,5.0,2002-06-01,,0
+files_exist_somewhere,rainfall,20,C2036878052-POCLOUD,MW_OI-REMSS-L4-GLOB-v5.0,5.0,1997-12-31,,0
+files_exist_somewhere,rainfall,21,C2205105895-POCLOUD,MW_OI-REMSS-L4-GLOB-v5.1,5.1,1997-12-31,,122
+files_exist_somewhere,rainfall,22,C1617332036-GES_DISC,TRMM_TMPA_LandSeaMask,2,1998-01-01,,1
+files_exist_somewhere,rainfall,23,C3880508247-LARC_CLOUD,CER_CldTypHist_GEO-MODIS,Edition4A,2000-03-01,,0
+files_exist_somewhere,rainfall,24,C3880508421-LARC_CLOUD,CER_CldTypHist_GEO-MODIS-VIIRS,Edition4A,2018-05-01,,2
+files_exist_somewhere,rainfall,25,C3880500226-LARC_CLOUD,CER_ES4_Aqua-Xtrk,Edition4,2002-07-01,,0
+files_exist_somewhere,rainfall,26,C3880499782-LARC_CLOUD,CER_ES4_NOAA20-FM6,Edition1,2018-05-01,,4
+files_exist_somewhere,rainfall,27,C3880500206-LARC_CLOUD,CER_ES4_NPP-FM5,Edition2,2012-02-01,,4
+files_exist_somewhere,rainfall,28,C3880500243-LARC_CLOUD,CER_ES4_Terra+Aqua,Edition4,2002-07-01,,0
+files_exist_somewhere,rainfall,29,C3880500260-LARC_CLOUD,CER_ES4_Terra-Xtrk,Edition4,2000-03-01,,4
+files_exist_somewhere,rainfall,30,C3880498229-LARC_CLOUD,CER_ES9_Aqua-Xtrk,Edition4,2002-07-01,,0
+files_exist_somewhere,rainfall,31,C3880500063-LARC_CLOUD,CER_ES9_NOAA20-FM6,Edition1,2018-05-01,,4
+files_exist_somewhere,rainfall,32,C3880497915-LARC_CLOUD,CER_ES9_NPP-FM5,Edition2,2012-02-01,,4
+files_exist_somewhere,rainfall,33,C3880498395-LARC_CLOUD,CER_ES9_Terra+Aqua,Edition4,2002-07-01,,0
+files_exist_somewhere,rainfall,34,C3880498499-LARC_CLOUD,CER_ES9_Terra-Xtrk,Edition4,2000-03-01,,4
+files_exist_somewhere,rainfall,35,C3880496064-LARC_CLOUD,CER_FluxByCldTyp-Day_NOAA20-VIIRS,Edition1B,2018-05-01,,2
+files_exist_somewhere,rainfall,36,C3880496207-LARC_CLOUD,CER_FluxByCldTyp-Day_Terra-Aqua-MODIS,Edition4A,2002-07-01,,0
+files_exist_somewhere,rainfall,37,C3880505364-LARC_CLOUD,CER_FluxByCldTyp-Month_NOAA20-VIIRS,Edition1B,2018-05-01,,2
+files_exist_somewhere,rainfall,38,C3880505377-LARC_CLOUD,CER_FluxByCldTyp-Month_Terra-Aqua-MODIS,Edition4A,2002-07-01,,0
+files_exist_somewhere,rainfall,39,C3880507136-LARC_CLOUD,CER_SSF1deg-Day_Aqua-MODIS,Edition4A,2002-07-01,,0
+files_exist_somewhere,rainfall,40,C3880507616-LARC_CLOUD,CER_SSF1deg-Day_Terra-MODIS,Edition4A,2000-03-01,,6
+files_exist_somewhere,rainfall,41,C3880505675-LARC_CLOUD,CER_SSF1deg-Hour_Aqua-MODIS,Edition4A,2002-07-03,,0
+files_exist_somewhere,rainfall,42,C3880506126-LARC_CLOUD,CER_SSF1deg-Hour_Terra-MODIS,Edition4A,2000-03-01,,183
+files_exist_somewhere,rainfall,43,C3880507770-LARC_CLOUD,CER_SSF1deg-Month_Aqua-MODIS,Edition4A,2002-07-01,,0
+files_exist_somewhere,rainfall,44,C3880508032-LARC_CLOUD,CER_SSF1deg-Month_Terra-MODIS,Edition4A,2000-03-01,,6
+files_exist_somewhere,rainfall,45,C3880454279-LARC_CLOUD,CER_SYN1deg-Day_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,122
+files_exist_somewhere,rainfall,46,C3181056152-LARC_CLOUD,CER_SYN1deg-MHour_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,4
+files_exist_somewhere,rainfall,47,C3880454295-LARC_CLOUD,CER_SYN1deg-Month_Terra-Aqua-NOAA20,Edition4B,2000-03-01,,4
+files_exist_somewhere,rainfall,48,C2036877762-POCLOUD,GMI-REMSS-L3U-v8.2a,8.2a,2014-03-04,,123
+files_exist_somewhere,rainfall,49,C1996546067-GHRC_DAAC,rss1tpwnv7r01,7R01,1988-01-01,,0
+files_exist_somewhere,rainfall,50,C3880455907-LARC_CLOUD,CER_CRS_Aqua-FM3-MODIS,Edition4A,2018-01-01,,377
+files_exist_somewhere,rainfall,51,C3880455939-LARC_CLOUD,CER_CRS_Terra-FM1-MODIS,Edition4A,2018-01-01,,375
+files_exist_somewhere,rainfall,52,C3880498713-LARC_CLOUD,CER_ES8_Aqua-FM3,Edition4,2002-06-18,,121
+files_exist_somewhere,rainfall,53,C3880499178-LARC_CLOUD,CER_ES8_NOAA20-FM6,Edition1,2018-05-01,,121
+files_exist_somewhere,rainfall,54,C3880497755-LARC_CLOUD,CER_ES8_NPP-FM5,Edition2,2012-01-27,,121
+files_exist_somewhere,rainfall,55,C3880499331-LARC_CLOUD,CER_ES8_Terra-FM1,Edition4,2000-02-29,,121
+files_exist_somewhere,rainfall,56,C3880513861-LARC_CLOUD,CER_GEO_Ed4_MET09_NH,V01.2,2016-10-15,,1464
+files_exist_somewhere,rainfall,57,C3880607359-LARC_CLOUD,FLASH_SSF_NOAA20-FM6-VIIRS,Version1B,2023-10-01,,412
+files_exist_somewhere,rainfall,58,C3213660434-OB_DAAC,PVST_NORTHERN_INDIAN_OCEAN,0,2024-01-01,,0
+files_exist_somewhere,rainfall,59,C3880454630-LARC_CLOUD,CER_BDS_Aqua-FM3,Edition4,2002-06-18,,121
+files_exist_somewhere,rainfall,60,C3880454566-LARC_CLOUD,CER_BDS_Aqua-FM3,Edition1-CV,2002-06-17,,123
+files_exist_somewhere,rainfall,61,C3880455166-LARC_CLOUD,CER_BDS_J01-FM6,Edition1-CV,2018-01-05,,123
+files_exist_somewhere,rainfall,62,C3880454977-LARC_CLOUD,CER_BDS_NOAA20-FM6,Edition1,2018-05-01,,121
+files_exist_somewhere,rainfall,63,C3880455275-LARC_CLOUD,CER_BDS_NPP-FM5,Edition2,2012-01-27,,121
+files_exist_somewhere,rainfall,64,C3880455405-LARC_CLOUD,CER_BDS_NPP-FM5,Edition1-CV,2012-01-26,,123
+files_exist_somewhere,rainfall,65,C3880454471-LARC_CLOUD,CER_BDS_Terra-FM1,Edition4,2000-02-29,,121
+files_exist_somewhere,rainfall,66,C3880455569-LARC_CLOUD,CER_BDS_Terra-FM1,Edition1-CV,2000-02-25,,123
+files_exist_somewhere,rainfall,67,C4054953871-GES_DISC,GPM_BASEGPMGMI_XCAL,08,2014-03-04,,180
+files_exist_somewhere,rainfall,68,C2196515446-GHRC_DAAC,pmhailclim,1,1998-01-01,2026-03-31,2
+files_exist_somewhere,rainfall,69,C2259345466-GES_DISC,GPM_BASEGPMGMI_XCAL,07,2014-03-04,2026-03-01,181
+files_exist_somewhere,rainfall,70,C2264134767-GES_DISC,GPM_3GPROFMETOPBMHS,07,2022-05-01,2026-02-28,4
+files_exist_somewhere,rainfall,71,C2264134788-GES_DISC,GPM_3GPROFMETOPBMHS_DAY,07,2022-05-01,2026-02-28,122
+files_exist_somewhere,rainfall,72,C2264134803-GES_DISC,GPM_3GPROFMETOPCMHS,07,2022-05-01,2026-02-28,4
+files_exist_somewhere,rainfall,73,C2264134822-GES_DISC,GPM_3GPROFMETOPCMHS_DAY,07,2022-05-01,2026-02-28,122
+files_exist_somewhere,rainfall,74,C2264134864-GES_DISC,GPM_3GPROFNOAA20ATMS,07,2022-05-01,2026-02-28,4
+files_exist_somewhere,rainfall,75,C2264134877-GES_DISC,GPM_3GPROFNOAA20ATMS_DAY,07,2022-05-01,2026-02-28,122
+files_exist_somewhere,rainfall,76,C2264134880-GES_DISC,GPM_3GPROFNPPATMS,07,2022-05-01,2026-02-28,4
+files_exist_somewhere,rainfall,77,C2264134888-GES_DISC,GPM_3GPROFNPPATMS_DAY,07,2022-05-01,2026-02-28,104
+files_exist_somewhere,rainfall,78,C2264135677-GES_DISC,GPM_3GPROFMETOPBMHS_CLIM,07,2012-09-01,2025-11-30,4
+files_exist_somewhere,rainfall,79,C2264135750-GES_DISC,GPM_3GPROFMETOPBMHS_DAY_CLIM,07,2012-09-25,2025-11-30,122
+files_exist_somewhere,rainfall,80,C2264135766-GES_DISC,GPM_3GPROFMETOPCMHS_CLIM,07,2018-11-01,2025-11-30,4
+files_exist_somewhere,rainfall,81,C2264135780-GES_DISC,GPM_3GPROFMETOPCMHS_DAY_CLIM,07,2018-11-16,2025-11-30,122
+files_exist_somewhere,rainfall,82,C2264136034-GES_DISC,GPM_3GPROFNOAA20ATMS_CLIM,07,2017-11-01,2025-11-30,4
+files_exist_somewhere,rainfall,83,C2264136081-GES_DISC,GPM_3GPROFNPPATMS_CLIM,07,2011-11-01,2025-11-30,4
+files_exist_somewhere,rainfall,84,C2264136015-GES_DISC,GPM_3GPROFNOAA19MHS_DAY_CLIM,07,2009-02-12,2025-06-16,122
+files_exist_somewhere,rainfall,85,C2264134857-GES_DISC,GPM_3GPROFNOAA19MHS_DAY,07,2022-05-01,2025-06-15,122
+files_exist_somewhere,rainfall,86,C2264134845-GES_DISC,GPM_3GPROFNOAA19MHS,07,2022-05-01,2025-05-31,4
+files_exist_somewhere,rainfall,87,C2264135995-GES_DISC,GPM_3GPROFNOAA19MHS_CLIM,07,2009-02-01,2025-05-31,4
+files_exist_somewhere,rainfall,88,C2801308027-LAADS,eMASL1B,1,2013-08-01,2025-02-21,0
+files_exist_somewhere,rainfall,89,C3880499497-LARC_CLOUD,CER_ES8_Terra-FM2,Edition4,2000-02-29,2025-01-10,121
+files_exist_somewhere,rainfall,90,C3880506812-LARC_CLOUD,CER_SSF_Terra-FM2-MODIS,Edition4A,2000-03-01,2025-01-10,449
+files_exist_somewhere,rainfall,91,C3880264338-LARC_CLOUD,CER_BDS_Terra-FM2,Edition4,2000-03-01,2025-01-10,121
+files_exist_somewhere,rainfall,92,C3880455643-LARC_CLOUD,CER_BDS_Terra-FM2,Edition1-CV,2000-02-25,2025-01-10,123
+files_exist_somewhere,rainfall,93,C3880507465-LARC_CLOUD,CER_SSF1deg-Day_NPP-VIIRS,Edition2A,2012-02-01,2024-08-01,2
+files_exist_somewhere,rainfall,94,C3880507047-LARC_CLOUD,CER_SSF1deg-Hour_NPP-VIIRS,Edition2A,2012-02-01,2024-08-01,49
+files_exist_somewhere,rainfall,95,C3880506526-LARC_CLOUD,CER_SSF_NPP-FM5-VIIRS,Edition2A,2012-01-27,2024-08-01,147
