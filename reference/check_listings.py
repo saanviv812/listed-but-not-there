@@ -1,4 +1,4 @@
-"""Reproduce the starting numbers for Project 7. Run: python check_listings.py
+"""Reproduce the starting numbers. Run: python check_listings.py
 nasa_sample.csv: six live searches of NASA's catalogue on 24 December 2026, up to 100 results each.
 files_for_request is NASA's own count of files matching the requested place and dates."""
 import csv

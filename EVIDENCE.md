@@ -7,3 +7,5 @@
 | 17,298 of those 22,219 had no files that month anywhere in the world | same | Before the data review |
 | 865 of 8,058 benchmark datasets have no files today, 1,433 IDs are not returned | `src/files_today.py`, `results/files_today.json` | Before the data review |
 | 11,224 of 38,078 training answers point to a listing with no files today | `src/files_today.py` | Before the data review |
+| MOD13Q1 for Kerala, June 2020: version 006 has 0 files, version 061 has 6 | `python src/nasa.py`, 27 December 2026 | Checked live |
+| 207 of 515, 114 of 497 and 6 of 52 empty in six first searches | `reference/check_listings.py` | Reproduced |

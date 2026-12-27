@@ -68,3 +68,11 @@ async def check_all(dataset_ids, want, at_once=4, transport=None, wait=1.0):
             async with limit:
                 return await count_files(client, i, want, wait)
         return await asyncio.gather(*(one(i) for i in dataset_ids))
+
+
+if __name__ == "__main__":
+    # The example in the README: two versions of one plant greenness dataset, for Kerala in June 2020
+    kerala = Request(box=(74.8, 8.2, 77.5, 12.8), start="2020-06-01", end="2020-06-30")
+    versions = {"MOD13Q1 version 006": "C2763298064-LPCLOUD", "MOD13Q1 version 061": "C1748066515-LPCLOUD"}
+    for name, result in zip(versions, asyncio.run(check_all(versions.values(), kerala))):
+        print(name, "|", result.status, "|", result.files)

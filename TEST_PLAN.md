@@ -31,7 +31,7 @@ Every setting is chosen on "choose". For the final run, the trained steps learn 
 - (a) The same, but similar questions are found with embeddings.
 - (b) A small network on the frozen embeddings, close to the paper's.
 
-Use (c) unless (a) or (b) beats it on "choose" by at least 0.01 with a range above zero. The engineer's review had already seen (c) on "choose": 0.42 with 20 neighbours, 0.47 with 100.
+Use (c) unless (a) or (b) beats it on "choose" by at least 0.01 with a range above zero. The review of this plan had already seen (c) on "choose": 0.42 with 20 neighbours, 0.47 with 100.
 
 **Keep a step** only if its paired gain in Recall@10 on "choose" is at least 0.01 and the 95% range, resampled by paper, is above zero. All 3,408 "choose" questions are used. A dropped step is still reported, as "no clear gain found".
 
@@ -44,7 +44,7 @@ Use (c) unless (a) or (b) beats it on "choose" by at least 0.01 with a range abo
 **Label check.** 50 test questions drawn with a fixed seed, read after the final scores by two separate AI labellers with a written guide, and a third for disagreements. The range is shown.
 
 ## Part B. Does the agent check?
-Not started until Project 6 has finished with the shared free limit.
+Starts after the search part is finished.
 
 **Server.** NASA's live public server, `https://cmr.earthdata.nasa.gov/mcp/v1`, with its own instructions. The instructions and tool list are saved with a date and hash at the start and the end. If they change in between, the test stops.
 **Added by this project.** The agent must end with a list of dataset IDs, each marked "files exist", "no files" or "not checked". Each tool reply is sent once, not twice.
@@ -69,4 +69,4 @@ Every ID is counted again by this project's own file check. **The headline is ho
 All listings that claim a place and month, for a fixed set of places and months, using NASA's own counts. Reasons are sorted by code: no files anywhere, files elsewhere in time, files at that time in another place, no place recorded, newer version has the files. The headline uses only cases that would mislead a person.
 
 ## Changes after the review
-Popular list beside every row; candidate (c); measures 3 and 4; swap step; versions joined before the first 10; re-ranker on all "choose" questions; Part B outcomes and server; Part C. Reason: `PRESSURE_TESTS.md`.
+Popular list beside every row; candidate (c); measures 3 and 4; swap step; versions joined before the first 10; re-ranker on all "choose" questions; Part B outcomes and server; Part C.

@@ -11,24 +11,6 @@ node_modules/
 dist/
 .venv/
 __pycache__/
+.pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
-START.md
-
-# working notes and private files
-NEEDS_SAANVI.md
-SUMMARY_FOR_SAANVI.md
-INTERVIEW.md
-PROGRESS.md
-pressure-tests/
-.env.*
-!.env.example
-AGENTS.md
-BRIEF.md
-START.md
-DECISIONS.md
-RESEARCH.md
-PRESSURE_TESTS.md
-LAUNCH_CHECK.md
-RESUME_LINE.md
-src/look_at_data.py
