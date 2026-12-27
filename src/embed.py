@@ -14,7 +14,7 @@ import corpus
 MODEL = "nasa-impact/nasa-smd-ibm-st-v2"
 REVISION = "e4a3e22048f0173ef150470cfbf67e9e8aaf4f8c"
 OUT = corpus.DATA / "vectors"
-PART = 2000
+PART = 250
 
 
 def load():
