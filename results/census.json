@@ -1,16 +1,136 @@
 {
  "total": {
-  "listings": 5259,
-  "with_files_somewhere": 3063,
-  "empty": 851
+  "listings": 124617,
+  "with_files_somewhere": 77191,
+  "empty": 22219
  },
  "reasons": {
-  "no files in NASA's catalogue at all": 2196,
-  "no files that month anywhere in the world": 638,
-  "another version has the files": 23,
-  "files that month, but not matched to this place": 190
+  "no files that month anywhere in the world": 17298,
+  "files that month, but not matched to this place": 3870,
+  "another version has the files": 1051,
+  "no files in NASA's catalogue at all": 47426
  },
  "cases": [
+  {
+   "place": "Amazon near Manaus",
+   "year": 2015,
+   "month": 10,
+   "checked": "2026-12-27T10:13+00:00",
+   "listings": 4649,
+   "with_files_somewhere": 2964,
+   "empty": 771,
+   "reasons": {
+    "no files that month anywhere in the world": 583,
+    "files that month, but not matched to this place": 174,
+    "another version has the files": 14,
+    "no files in NASA's catalogue at all": 1685
+   }
+  },
+  {
+   "place": "Amazon near Manaus",
+   "year": 2016,
+   "month": 11,
+   "checked": "2026-12-27T10:14+00:00",
+   "listings": 4729,
+   "with_files_somewhere": 3029,
+   "empty": 828,
+   "reasons": {
+    "no files that month anywhere in the world": 632,
+    "another version has the files": 13,
+    "files that month, but not matched to this place": 183,
+    "no files in NASA's catalogue at all": 1700
+   }
+  },
+  {
+   "place": "Assam, India",
+   "year": 2016,
+   "month": 7,
+   "checked": "2026-12-27T10:10+00:00",
+   "listings": 4746,
+   "with_files_somewhere": 3072,
+   "empty": 797,
+   "reasons": {
+    "no files that month anywhere in the world": 597,
+    "another version has the files": 11,
+    "files that month, but not matched to this place": 189,
+    "no files in NASA's catalogue at all": 1674
+   }
+  },
+  {
+   "place": "Assam, India",
+   "year": 2017,
+   "month": 1,
+   "checked": "2026-12-27T10:11+00:00",
+   "listings": 4683,
+   "with_files_somewhere": 3009,
+   "empty": 802,
+   "reasons": {
+    "no files that month anywhere in the world": 611,
+    "another version has the files": 12,
+    "files that month, but not matched to this place": 179,
+    "no files in NASA's catalogue at all": 1674
+   }
+  },
+  {
+   "place": "California, United States",
+   "year": 2016,
+   "month": 6,
+   "checked": "2026-12-27T10:15+00:00",
+   "listings": 5247,
+   "with_files_somewhere": 3161,
+   "empty": 769,
+   "reasons": {
+    "no files that month anywhere in the world": 625,
+    "another version has the files": 13,
+    "files that month, but not matched to this place": 131,
+    "no files in NASA's catalogue at all": 2086
+   }
+  },
+  {
+   "place": "California, United States",
+   "year": 2020,
+   "month": 2,
+   "checked": "2026-12-27T10:16+00:00",
+   "listings": 6030,
+   "with_files_somewhere": 3408,
+   "empty": 856,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2622,
+    "no files that month anywhere in the world": 655,
+    "another version has the files": 69,
+    "files that month, but not matched to this place": 132
+   }
+  },
+  {
+   "place": "Germany",
+   "year": 2016,
+   "month": 4,
+   "checked": "2026-12-27T10:18+00:00",
+   "listings": 4791,
+   "with_files_somewhere": 3045,
+   "empty": 804,
+   "reasons": {
+    "no files that month anywhere in the world": 641,
+    "files that month, but not matched to this place": 151,
+    "another version has the files": 12,
+    "no files in NASA's catalogue at all": 1746
+   }
+  },
+  {
+   "place": "Germany",
+   "year": 2019,
+   "month": 10,
+   "checked": "2026-12-27T10:18+00:00",
+   "listings": 5571,
+   "with_files_somewhere": 3259,
+   "empty": 871,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2312,
+    "no files that month anywhere in the world": 656,
+    "another version has the files": 43,
+    "files that month, but not matched to this place": 172
+   }
+  },
   {
    "place": "Kerala, India",
    "year": 2018,
@@ -24,6 +144,231 @@
     "no files that month anywhere in the world": 638,
     "another version has the files": 23,
     "files that month, but not matched to this place": 190
+   }
+  },
+  {
+   "place": "Kerala, India",
+   "year": 2021,
+   "month": 11,
+   "checked": "2026-12-27T10:09+00:00",
+   "listings": 5518,
+   "with_files_somewhere": 3322,
+   "empty": 971,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2196,
+    "no files that month anywhere in the world": 711,
+    "another version has the files": 95,
+    "files that month, but not matched to this place": 165
+   }
+  },
+  {
+   "place": "Luzon, Philippines",
+   "year": 2016,
+   "month": 4,
+   "checked": "2026-12-27T10:17+00:00",
+   "listings": 4648,
+   "with_files_somewhere": 3000,
+   "empty": 790,
+   "reasons": {
+    "no files that month anywhere in the world": 623,
+    "another version has the files": 11,
+    "files that month, but not matched to this place": 156,
+    "no files in NASA's catalogue at all": 1648
+   }
+  },
+  {
+   "place": "Luzon, Philippines",
+   "year": 2017,
+   "month": 8,
+   "checked": "2026-12-27T10:17+00:00",
+   "listings": 4617,
+   "with_files_somewhere": 2970,
+   "empty": 871,
+   "reasons": {
+    "no files that month anywhere in the world": 675,
+    "another version has the files": 9,
+    "files that month, but not matched to this place": 187,
+    "no files in NASA's catalogue at all": 1647
+   }
+  },
+  {
+   "place": "Niger, the Sahel",
+   "year": 2023,
+   "month": 12,
+   "checked": "2026-12-27T10:14+00:00",
+   "listings": 5762,
+   "with_files_somewhere": 3529,
+   "empty": 1162,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2233,
+    "no files that month anywhere in the world": 982,
+    "another version has the files": 92,
+    "files that month, but not matched to this place": 88
+   }
+  },
+  {
+   "place": "Niger, the Sahel",
+   "year": 2024,
+   "month": 4,
+   "checked": "2026-12-27T10:15+00:00",
+   "listings": 5907,
+   "with_files_somewhere": 3641,
+   "empty": 1241,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2266,
+    "no files that month anywhere in the world": 1034,
+    "another version has the files": 83,
+    "files that month, but not matched to this place": 124
+   }
+  },
+  {
+   "place": "Punjab, India",
+   "year": 2016,
+   "month": 1,
+   "checked": "2026-12-27T10:10+00:00",
+   "listings": 4659,
+   "with_files_somewhere": 2996,
+   "empty": 738,
+   "reasons": {
+    "files that month, but not matched to this place": 165,
+    "no files that month anywhere in the world": 561,
+    "another version has the files": 12,
+    "no files in NASA's catalogue at all": 1663
+   }
+  },
+  {
+   "place": "Punjab, India",
+   "year": 2023,
+   "month": 6,
+   "checked": "2026-12-27T10:10+00:00",
+   "listings": 5740,
+   "with_files_somewhere": 3551,
+   "empty": 1127,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2189,
+    "no files that month anywhere in the world": 903,
+    "another version has the files": 102,
+    "files that month, but not matched to this place": 122
+   }
+  },
+  {
+   "place": "Rajasthan, India",
+   "year": 2016,
+   "month": 3,
+   "checked": "2026-12-27T10:11+00:00",
+   "listings": 4668,
+   "with_files_somewhere": 2988,
+   "empty": 716,
+   "reasons": {
+    "files that month, but not matched to this place": 142,
+    "no files that month anywhere in the world": 561,
+    "another version has the files": 13,
+    "no files in NASA's catalogue at all": 1680
+   }
+  },
+  {
+   "place": "Rajasthan, India",
+   "year": 2022,
+   "month": 10,
+   "checked": "2026-12-27T10:12+00:00",
+   "listings": 5531,
+   "with_files_somewhere": 3307,
+   "empty": 1047,
+   "reasons": {
+    "no files that month anywhere in the world": 846,
+    "no files in NASA's catalogue at all": 2224,
+    "another version has the files": 101,
+    "files that month, but not matched to this place": 100
+   }
+  },
+  {
+   "place": "Sundarbans",
+   "year": 2019,
+   "month": 7,
+   "checked": "2026-12-27T10:12+00:00",
+   "listings": 5455,
+   "with_files_somewhere": 3243,
+   "empty": 942,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2212,
+    "no files that month anywhere in the world": 668,
+    "another version has the files": 35,
+    "files that month, but not matched to this place": 239
+   }
+  },
+  {
+   "place": "Sundarbans",
+   "year": 2025,
+   "month": 10,
+   "checked": "2026-12-27T10:13+00:00",
+   "listings": 5835,
+   "with_files_somewhere": 3628,
+   "empty": 1209,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2207,
+    "no files that month anywhere in the world": 966,
+    "another version has the files": 98,
+    "files that month, but not matched to this place": 145
+   }
+  },
+  {
+   "place": "Tasmania, Australia",
+   "year": 2016,
+   "month": 1,
+   "checked": "2026-12-27T10:19+00:00",
+   "listings": 4533,
+   "with_files_somewhere": 2933,
+   "empty": 733,
+   "reasons": {
+    "no files that month anywhere in the world": 551,
+    "another version has the files": 12,
+    "files that month, but not matched to this place": 170,
+    "no files in NASA's catalogue at all": 1600
+   }
+  },
+  {
+   "place": "Tasmania, Australia",
+   "year": 2023,
+   "month": 6,
+   "checked": "2026-12-27T10:19+00:00",
+   "listings": 5622,
+   "with_files_somewhere": 3504,
+   "empty": 1127,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2118,
+    "no files that month anywhere in the world": 893,
+    "another version has the files": 101,
+    "files that month, but not matched to this place": 133
+   }
+  },
+  {
+   "place": "West Greenland",
+   "year": 2016,
+   "month": 12,
+   "checked": "2026-12-27T10:16+00:00",
+   "listings": 4789,
+   "with_files_somewhere": 3111,
+   "empty": 940,
+   "reasons": {
+    "no files that month anywhere in the world": 691,
+    "files that month, but not matched to this place": 234,
+    "another version has the files": 15,
+    "no files in NASA's catalogue at all": 1678
+   }
+  },
+  {
+   "place": "West Greenland",
+   "year": 2024,
+   "month": 1,
+   "checked": "2026-12-27T10:17+00:00",
+   "listings": 5628,
+   "with_files_somewhere": 3458,
+   "empty": 1256,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2170,
+    "no files that month anywhere in the world": 995,
+    "another version has the files": 62,
+    "files that month, but not matched to this place": 199
    }
   }
  ]
