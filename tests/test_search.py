@@ -35,6 +35,7 @@ def test_hit_counts_versions_as_one_product_but_recall_does_not():
     ranked = np.array([[0, 2]])
     assert measure.hit_each(ranked, [{1}], products, 2).tolist() == [1.0]
     assert measure.recall_each(ranked, [{1}], 2).tolist() == [0.0]
+    assert measure.hit_each(np.array([[0, 1, 2]]), [{2}], products, 2).tolist() == [1.0]    # two products, not two rows
 
 
 @pytest.mark.parametrize("name,expected", [("MOD13Q1", "mod13q1"), ("MOD13Q1.061", "mod13q1"),

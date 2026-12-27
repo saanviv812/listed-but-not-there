@@ -1,0 +1,30 @@
+{
+ "total": {
+  "listings": 5259,
+  "with_files_somewhere": 3063,
+  "empty": 851
+ },
+ "reasons": {
+  "no files in NASA's catalogue at all": 2196,
+  "no files that month anywhere in the world": 638,
+  "another version has the files": 23,
+  "files that month, but not matched to this place": 190
+ },
+ "cases": [
+  {
+   "place": "Kerala, India",
+   "year": 2018,
+   "month": 3,
+   "checked": "2026-12-27T10:07+00:00",
+   "listings": 5259,
+   "with_files_somewhere": 3063,
+   "empty": 851,
+   "reasons": {
+    "no files in NASA's catalogue at all": 2196,
+    "no files that month anywhere in the world": 638,
+    "another version has the files": 23,
+    "files that month, but not matched to this place": 190
+   }
+  }
+ ]
+}

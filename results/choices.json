@@ -1,0 +1,24 @@
+{
+ "old_words": {
+  "20 neighbours, power 1": 0.4237,
+  "20 neighbours, power 2": 0.425,
+  "20 neighbours, power 4": 0.4238,
+  "20 neighbours, power 8": 0.4173,
+  "50 neighbours, power 1": 0.461,
+  "50 neighbours, power 2": 0.4622,
+  "50 neighbours, power 4": 0.4546,
+  "50 neighbours, power 8": 0.4327,
+  "100 neighbours, power 1": 0.4713,
+  "100 neighbours, power 2": 0.4806,
+  "100 neighbours, power 4": 0.4692,
+  "100 neighbours, power 8": 0.4444,
+  "200 neighbours, power 1": 0.4665,
+  "200 neighbours, power 2": 0.4813,
+  "200 neighbours, power 4": 0.4775,
+  "200 neighbours, power 8": 0.4468,
+  "400 neighbours, power 1": 0.4517,
+  "400 neighbours, power 2": 0.4757,
+  "400 neighbours, power 4": 0.4838,
+  "400 neighbours, power 8": 0.4481
+ }
+}

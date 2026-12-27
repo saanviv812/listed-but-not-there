@@ -27,8 +27,12 @@ def recall_each(ranked, answers, k):
 
 
 def hit_each(ranked, answers, products, k):
-    return np.array([bool({products[i] for i in r[:k]} & {products[i] for i in a})
-                     for r, a in zip(ranked, answers)], dtype=float)
+    """Versions are joined first, so k means k different products for every method."""
+    out = []
+    for r, a in zip(ranked, answers):
+        first = list(dict.fromkeys(products[i] for i in r))[:k]
+        out.append(bool(set(first) & {products[i] for i in a}))
+    return np.array(out, dtype=float)
 
 
 def reciprocal_rank_each(ranked, answers):
