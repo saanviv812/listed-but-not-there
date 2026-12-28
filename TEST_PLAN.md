@@ -70,3 +70,7 @@ All listings that claim a place and month, for a fixed set of places and months,
 
 ## Changes after the review
 Popular list beside every row; candidate (c); measures 3 and 4; swap step; versions joined before the first 10; re-ranker on all "choose" questions; Part B outcomes and server; Part C.
+
+## Added on 28 December 2026, before the final run
+- Two more rows: the light version for the live page (old questions and keywords, no embeddings), and the same with the swap step. On "choose", embeddings added 0.007, below the 0.01 limit.
+- The untrained embedding gave 0.1112 on the test questions, against 0.0755 in the paper. The cause is being looked for on practice questions only.

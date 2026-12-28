@@ -111,5 +111,22 @@
    "common": 0.1494,
    "rare": 0.0
   }
+ },
+ "light": {
+  "tries": {
+   "0.6": 0.4517,
+   "0.7": 0.476,
+   "0.8": 0.4905,
+   "0.9": 0.4908
+  },
+  "share_old_questions": 0.9,
+  "with_embeddings": 0.498,
+  "gain_from_embeddings": {
+   "gain": 0.0072,
+   "range": [
+    0.0029,
+    0.0119
+   ]
+  }
  }
 }

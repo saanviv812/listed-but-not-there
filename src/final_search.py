@@ -59,13 +59,16 @@ def main():
     n, power = best(chosen["old_words"])
     votes = methods.from_similar_questions(BM25(old_qs).scores(qs), old_answers, len(rows), n, power)
     added = methods.mix(votes, both, chosen["add"]["share_old_questions"])
+    light = methods.mix(votes, words, chosen["light"]["share_old_questions"])         # what the live page runs
 
     ranked = {"ten popular datasets": np.tile(most_cited(old_answers, DEPTH), (len(qs), 1)),
               "keywords": measure.top(words, DEPTH), "meaning": measure.top(meaning, DEPTH),
               "keywords and meaning": measure.top(both, DEPTH), "similar old questions": measure.top(votes, DEPTH),
-              "old questions and dataset search": measure.top(added, DEPTH)}
+              "old questions and dataset search": measure.top(added, DEPTH),
+              "live page, no embeddings": measure.top(light, DEPTH)}
     ranked["old questions and dataset search, live versions"] = swap(
         ranked["old questions and dataset search"], live_version(rows, today["files"]))
+    ranked["live page, live versions"] = swap(ranked["live page, no embeddings"], live_version(rows, today["files"]))
     results, each = {}, {}
     for name, r in ranked.items():
         results[name], each[name] = score(name, r, ctx)
@@ -79,7 +82,9 @@ def main():
                                 "main_comparison": gain(last, "ten popular datasets"),
                                 "other_comparisons": [gain(last, "keywords and meaning"), gain(last, "similar old questions"),
                                                       gain("keywords and meaning", "ten popular datasets"),
-                                                      gain(last + ", live versions", last)]}, indent=1))
+                                                      gain(last + ", live versions", last),
+                                                      gain("live page, no embeddings", last),
+                                                      gain("live page, live versions", "ten popular datasets")]}, indent=1))
 
 
 if __name__ == "__main__":

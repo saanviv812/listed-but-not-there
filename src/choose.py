@@ -130,6 +130,19 @@ def add(s):
                  "dataset_search_split": split(s.recall(both)), "popular_split": split(popular)})
 
 
+def light(s):
+    """Can the live search run without the embedding model? Old questions plus keywords only."""
+    choices = json.loads((OUT / "choices.json").read_text())
+    n, power = best(choices["old_words"])
+    votes = methods.from_similar_questions(s.old_questions, s.f_answers, len(s.rows), n, power)
+    tries = {share: s.recall(methods.mix(votes, s.words, share)) for share in (0.6, 0.7, 0.8, 0.9)}
+    share = max(tries, key=lambda k: tries[k].mean())
+    full = s.recall(methods.mix(votes, methods.mix(s.words, s.meaning, choices["mix"]["share_words"]),
+                                choices["add"]["share_old_questions"]))
+    save("light", {"tries": {k: round(float(v.mean()), 4) for k, v in tries.items()}, "share_old_questions": share,
+                   "with_embeddings": round(float(full.mean()), 4), "gain_from_embeddings": s.gain(full, tries[share])})
+
+
 def net(s):
     import pair_net                 # loads PyTorch, which only this part needs
     start, log = time.time(), {}
@@ -166,4 +179,4 @@ def rerank(s):
 
 
 if __name__ == "__main__":
-    {"mix": mix, "old_words": old_words, "add": add, "similar": similar, "net": net, "rerank": rerank}[sys.argv[1]](Setup())
+    {"mix": mix, "old_words": old_words, "add": add, "light": light, "similar": similar, "net": net, "rerank": rerank}[sys.argv[1]](Setup())
