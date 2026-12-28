@@ -27,3 +27,5 @@
 | Re-ranking gain 0.0022 (range -0.0067 to 0.0103), not used | `src/choose.py rerank`, `results/choices.json` | Practice |
 | 42.8% (0.4275) for the best trained method in the benchmark paper, same 4,234 questions and measure. My keyword score repeats theirs (0.1097 and 0.1083) | [arXiv 2607.02387](https://arxiv.org/abs/2607.02387) | Reported by the paper, not run here |
 | Quotes from NASA's tool: "often declare global coverage regardless of gaps" and "Agent seems to hallucinate data availability" | README and user guide of github.com/nasa/earthdata-mcp, read again on 28 December 2026 | Quoted |
+| Practice scores in "What worked": ten popular datasets 13.9%, old questions 48.4%, with description search 1.4 points more (0.0142), without the meaning part 0.7 points less (0.0072) | `src/choose.py`, `results/choices.json` | Practice |
+| Label check: 94 of 100 labels agreed, first suggestion 29 direct, 16 partly, 5 no. Labelled by AI models | `src/label_sheet.py`, `results/label_check.json` | 50 test questions, after the final test |
