@@ -1,0 +1,788 @@
+{
+ "looked_at": 240,
+ "with_an_empty_one": 91,
+ "pilot": [
+  {
+   "subject": "fire",
+   "place": "Luzon, Philippines",
+   "box": [
+    119.8,
+    13.5,
+    122.5,
+    18.7
+   ],
+   "start": "2020-10-01",
+   "end": "2020-10-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "ozone",
+   "place": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ],
+   "start": "2013-12-01",
+   "end": "2013-12-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "elevation",
+   "place": "West Greenland",
+   "box": [
+    -54.0,
+    66.0,
+    -46.0,
+    72.0
+   ],
+   "start": "2013-10-01",
+   "end": "2013-10-31",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "sulfur dioxide",
+   "place": "Sundarbans",
+   "box": [
+    88.0,
+    21.5,
+    89.9,
+    22.8
+   ],
+   "start": "2023-02-01",
+   "end": "2023-02-28",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "land cover",
+   "place": "Luzon, Philippines",
+   "box": [
+    119.8,
+    13.5,
+    122.5,
+    18.7
+   ],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "evapotranspiration",
+   "place": "California, United States",
+   "box": [
+    -124.4,
+    32.5,
+    -114.1,
+    42.0
+   ],
+   "start": "2024-02-01",
+   "end": "2024-02-29",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "carbon dioxide",
+   "place": "Sundarbans",
+   "box": [
+    88.0,
+    21.5,
+    89.9,
+    22.8
+   ],
+   "start": "2022-05-01",
+   "end": "2022-05-31",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "biomass",
+   "place": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ],
+   "start": "2004-09-01",
+   "end": "2004-09-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "land cover",
+   "place": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ],
+   "start": "2018-03-01",
+   "end": "2018-03-31",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "carbon dioxide",
+   "place": "West Greenland",
+   "box": [
+    -54.0,
+    66.0,
+    -46.0,
+    72.0
+   ],
+   "start": "2024-06-01",
+   "end": "2024-06-30",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "burned area",
+   "place": "Amazon near Manaus",
+   "box": [
+    -61.5,
+    -4.5,
+    -58.5,
+    -1.5
+   ],
+   "start": "2015-08-01",
+   "end": "2015-08-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "burned area",
+   "place": "Kerala, India",
+   "box": [
+    74.8,
+    8.2,
+    77.5,
+    12.8
+   ],
+   "start": "2012-12-01",
+   "end": "2012-12-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "ozone",
+   "place": "California, United States",
+   "box": [
+    -124.4,
+    32.5,
+    -114.1,
+    42.0
+   ],
+   "start": "2015-08-01",
+   "end": "2015-08-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "burned area",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2005-06-01",
+   "end": "2005-06-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "chlorophyll",
+   "place": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ],
+   "start": "2012-10-01",
+   "end": "2012-10-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "ozone",
+   "place": "Luzon, Philippines",
+   "box": [
+    119.8,
+    13.5,
+    122.5,
+    18.7
+   ],
+   "start": "2013-10-01",
+   "end": "2013-10-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "land cover",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2010-04-01",
+   "end": "2010-04-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "nitrogen dioxide",
+   "place": "Amazon near Manaus",
+   "box": [
+    -61.5,
+    -4.5,
+    -58.5,
+    -1.5
+   ],
+   "start": "2009-08-01",
+   "end": "2009-08-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "biomass",
+   "place": "Punjab, India",
+   "box": [
+    73.8,
+    29.5,
+    76.9,
+    32.5
+   ],
+   "start": "2010-10-01",
+   "end": "2010-10-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "carbon dioxide",
+   "place": "California, United States",
+   "box": [
+    -124.4,
+    32.5,
+    -114.1,
+    42.0
+   ],
+   "start": "2011-02-01",
+   "end": "2011-02-28",
+   "empty_in_first_five": 2
+  }
+ ],
+ "main": [
+  {
+   "subject": "vegetation index",
+   "place": "Niger, the Sahel",
+   "box": [
+    0.2,
+    12.0,
+    14.0,
+    17.0
+   ],
+   "start": "2015-12-01",
+   "end": "2015-12-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "sulfur dioxide",
+   "place": "California, United States",
+   "box": [
+    -124.4,
+    32.5,
+    -114.1,
+    42.0
+   ],
+   "start": "2024-03-01",
+   "end": "2024-03-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "elevation",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2023-11-01",
+   "end": "2023-11-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "elevation",
+   "place": "California, United States",
+   "box": [
+    -124.4,
+    32.5,
+    -114.1,
+    42.0
+   ],
+   "start": "2003-04-01",
+   "end": "2003-04-30",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "aerosol optical depth",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2025-11-01",
+   "end": "2025-11-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "aerosol optical depth",
+   "place": "Niger, the Sahel",
+   "box": [
+    0.2,
+    12.0,
+    14.0,
+    17.0
+   ],
+   "start": "2017-06-01",
+   "end": "2017-06-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "aerosol optical depth",
+   "place": "Luzon, Philippines",
+   "box": [
+    119.8,
+    13.5,
+    122.5,
+    18.7
+   ],
+   "start": "2019-07-01",
+   "end": "2019-07-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "chlorophyll",
+   "place": "Kerala, India",
+   "box": [
+    74.8,
+    8.2,
+    77.5,
+    12.8
+   ],
+   "start": "2022-11-01",
+   "end": "2022-11-30",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "vegetation index",
+   "place": "Kerala, India",
+   "box": [
+    74.8,
+    8.2,
+    77.5,
+    12.8
+   ],
+   "start": "2018-04-01",
+   "end": "2018-04-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "vegetation index",
+   "place": "Rajasthan, India",
+   "box": [
+    69.5,
+    23.1,
+    78.3,
+    30.2
+   ],
+   "start": "2024-11-01",
+   "end": "2024-11-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "carbon monoxide",
+   "place": "Niger, the Sahel",
+   "box": [
+    0.2,
+    12.0,
+    14.0,
+    17.0
+   ],
+   "start": "2015-06-01",
+   "end": "2015-06-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "surface reflectance",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2024-07-01",
+   "end": "2024-07-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "methane",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2025-06-01",
+   "end": "2025-06-30",
+   "empty_in_first_five": 3
+  },
+  {
+   "subject": "water vapor",
+   "place": "Luzon, Philippines",
+   "box": [
+    119.8,
+    13.5,
+    122.5,
+    18.7
+   ],
+   "start": "2024-04-01",
+   "end": "2024-04-30",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "biomass",
+   "place": "Sundarbans",
+   "box": [
+    88.0,
+    21.5,
+    89.9,
+    22.8
+   ],
+   "start": "2013-11-01",
+   "end": "2013-11-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "sulfur dioxide",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2022-03-01",
+   "end": "2022-03-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "precipitation",
+   "place": "West Greenland",
+   "box": [
+    -54.0,
+    66.0,
+    -46.0,
+    72.0
+   ],
+   "start": "2014-10-01",
+   "end": "2014-10-31",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "water vapor",
+   "place": "Rajasthan, India",
+   "box": [
+    69.5,
+    23.1,
+    78.3,
+    30.2
+   ],
+   "start": "2019-04-01",
+   "end": "2019-04-30",
+   "empty_in_first_five": 3
+  },
+  {
+   "subject": "precipitation",
+   "place": "Assam, India",
+   "box": [
+    89.7,
+    24.1,
+    96.0,
+    28.0
+   ],
+   "start": "2016-10-01",
+   "end": "2016-10-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "surface water",
+   "place": "Niger, the Sahel",
+   "box": [
+    0.2,
+    12.0,
+    14.0,
+    17.0
+   ],
+   "start": "2017-04-01",
+   "end": "2017-04-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "nitrogen dioxide",
+   "place": "Kerala, India",
+   "box": [
+    74.8,
+    8.2,
+    77.5,
+    12.8
+   ],
+   "start": "2025-12-01",
+   "end": "2025-12-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "chlorophyll",
+   "place": "Luzon, Philippines",
+   "box": [
+    119.8,
+    13.5,
+    122.5,
+    18.7
+   ],
+   "start": "2012-09-01",
+   "end": "2012-09-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "water vapor",
+   "place": "Amazon near Manaus",
+   "box": [
+    -61.5,
+    -4.5,
+    -58.5,
+    -1.5
+   ],
+   "start": "2024-02-01",
+   "end": "2024-02-29",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "nitrogen dioxide",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2004-10-01",
+   "end": "2004-10-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "soil moisture",
+   "place": "West Greenland",
+   "box": [
+    -54.0,
+    66.0,
+    -46.0,
+    72.0
+   ],
+   "start": "2007-07-01",
+   "end": "2007-07-31",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "carbon monoxide",
+   "place": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ],
+   "start": "2013-02-01",
+   "end": "2013-02-28",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "carbon monoxide",
+   "place": "Sundarbans",
+   "box": [
+    88.0,
+    21.5,
+    89.9,
+    22.8
+   ],
+   "start": "2014-12-01",
+   "end": "2014-12-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "fire",
+   "place": "Sundarbans",
+   "box": [
+    88.0,
+    21.5,
+    89.9,
+    22.8
+   ],
+   "start": "2022-07-01",
+   "end": "2022-07-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "precipitation",
+   "place": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ],
+   "start": "2016-09-01",
+   "end": "2016-09-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "ozone",
+   "place": "Sundarbans",
+   "box": [
+    88.0,
+    21.5,
+    89.9,
+    22.8
+   ],
+   "start": "2019-11-01",
+   "end": "2019-11-30",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "land cover",
+   "place": "Assam, India",
+   "box": [
+    89.7,
+    24.1,
+    96.0,
+    28.0
+   ],
+   "start": "2020-06-01",
+   "end": "2020-06-30",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "burned area",
+   "place": "California, United States",
+   "box": [
+    -124.4,
+    32.5,
+    -114.1,
+    42.0
+   ],
+   "start": "2004-10-01",
+   "end": "2004-10-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "land cover",
+   "place": "Amazon near Manaus",
+   "box": [
+    -61.5,
+    -4.5,
+    -58.5,
+    -1.5
+   ],
+   "start": "2016-11-01",
+   "end": "2016-11-30",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "elevation",
+   "place": "Niger, the Sahel",
+   "box": [
+    0.2,
+    12.0,
+    14.0,
+    17.0
+   ],
+   "start": "2017-12-01",
+   "end": "2017-12-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "carbon dioxide",
+   "place": "Rajasthan, India",
+   "box": [
+    69.5,
+    23.1,
+    78.3,
+    30.2
+   ],
+   "start": "2021-11-01",
+   "end": "2021-11-30",
+   "empty_in_first_five": 2
+  },
+  {
+   "subject": "burned area",
+   "place": "Rajasthan, India",
+   "box": [
+    69.5,
+    23.1,
+    78.3,
+    30.2
+   ],
+   "start": "2013-02-01",
+   "end": "2013-02-28",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "sulfur dioxide",
+   "place": "Assam, India",
+   "box": [
+    89.7,
+    24.1,
+    96.0,
+    28.0
+   ],
+   "start": "2023-07-01",
+   "end": "2023-07-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "biomass",
+   "place": "West Greenland",
+   "box": [
+    -54.0,
+    66.0,
+    -46.0,
+    72.0
+   ],
+   "start": "2017-12-01",
+   "end": "2017-12-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "aerosol optical depth",
+   "place": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ],
+   "start": "2014-08-01",
+   "end": "2014-08-31",
+   "empty_in_first_five": 1
+  },
+  {
+   "subject": "vegetation index",
+   "place": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ],
+   "start": "2023-01-01",
+   "end": "2023-01-31",
+   "empty_in_first_five": 1
+  }
+ ]
+}

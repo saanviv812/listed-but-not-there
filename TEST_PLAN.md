@@ -74,3 +74,11 @@ Popular list beside every row; candidate (c); measures 3 and 4; swap step; versi
 ## Added on 28 December 2026, before the final run
 - Two more rows: the light version for the live page (old questions and keywords, no embeddings), and the same with the swap step. On "choose", embeddings added 0.007, below the 0.01 limit.
 - The untrained embedding gave 0.1112 on the test questions, against 0.0755 in the paper. The cause is being looked for on practice questions only.
+
+## Added on 28 December 2026, after one trial question and before the pilot
+- The trial question (rainfall, Kerala, August 2018) is not in the test. It took 5 AI calls.
+- One run gives both versions. They are the same until the agent's first answer, so the first answer is the "told" result, and what follows is the "enforced" result. This pairs them exactly and halves the calls.
+- Tool replies are shortened by a fixed rule before the agent reads them: links are left out, descriptions stop at 500 characters, and three files are shown. All datasets and all counts stay.
+- Limits: 12 steps, 240 seconds of work. Model: `gemini-3.5-flash-lite`, temperature 0.
+- Size: pilot 20 runs, then 40 questions with two tries each. If the free daily limit is reached, the rest runs the next day.
+- If a dataset was checked more than once, the best check counts: right place and dates first.
