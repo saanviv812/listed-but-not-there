@@ -20,47 +20,6 @@ I found this problem while reading the instructions NASA gives to AI assistants.
 
 A person can open one listing and see that it is empty. But more people now ask an AI assistant which data to use, and it can suggest many datasets without opening any of them. An instruction can be skipped. So I put the check in the code, where it runs every time, and then measured how often a good search still points to empty data.
 
-## Does it work?
-
-I kept 4,234 research questions aside and ran the finished search on them once. It found 49.7% of the right datasets in its first ten suggestions. Before the file check, 32% of those suggestions had no files at all, for any place or month. So finding the right name is not enough.
-
-For the check itself, I took 40 practice questions, and a script paired each one with a place and a month. Without the file check, 111 of the 200 datasets in the top five could not be used: 29 had no files, and 82 were not listed for that place and month. With the check, the search suggested 182 datasets. I counted the files of all 182 again through a different NASA service, and every one had files.
-
-"Right" means a dataset that was used in the research paper behind that question, according to [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench), a public benchmark. [The paper behind it](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method.
-
-## What worked, and what did not
-
-I started with a normal keyword search, which matches the words of the question with the words in each description. It found 11.0% of the right datasets.
-
-Then I tried something very simple: suggest the same ten popular datasets to everyone, without reading the question. That got 14.9%, better than my search. Half of those ten have no files today.
-
-This told me that scientists return to the same few datasets, so what earlier scientists used is a strong clue. Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which datasets those studies used. That took it to 49.7%.
-
-I tried each step on practice questions first. My limit, set before testing, was that a step must add at least 1 percentage point to stay.
-
-| What I tried | What happened on practice questions | Kept? |
-|---|---|---|
-| Learn from old questions | From 13.9% (ten popular datasets) to 48.4% | Yes |
-| Add a search of the descriptions, by words and by meaning (a language model compares the sense of two texts) | 1.4 points more | Only the part by words |
-| Leave the meaning part out again | 0.7 points less, under my limit, and no language model is needed | Yes |
-| A second model that sorts the top 20 again | 0.2 points more, which can be chance | No |
-| A small neural network trained on the old questions | Found only 11.2% | No |
-
-Without a language model, the search is small enough to run fully in your browser, with no server to pay for.
-
-It works best for well-known datasets. For the ones that old questions rarely mention, matching the description alone finds more (27.7% against 11.9%). This is the part I would improve next.
-
-### From the first version to now
-
-| | First version | Now | Measured on |
-|---|---:|---:|---|
-| Right datasets found in the first ten | 11.0% | 49.7% | 4,234 test questions |
-| Suggestions in the top five that had files | 89 of 200 | 182 of 182 | 40 practice questions |
-| Time to check ten datasets, average | 4.4 s | 0.8 s | 40 questions |
-| Time to check ten datasets, slowest 5% start at | 4.8 s | 1.2 s | 40 questions |
-
-I also wanted to know what happens when the search and the paper disagree. Two AI models, working separately, judged the first suggestion for 50 test questions without knowing where it came from, and a third settled the few they disagreed on (they agreed on 94 of 100 labels). 29 suggestions fitted the question directly, 16 were useful as support and 5 did not fit.
-
 ## How it works
 
 ```mermaid
@@ -77,13 +36,40 @@ flowchart TD
   class A,B,C,E,F plain
 ```
 
-At first I checked the ten datasets one after another, which took 4.4 seconds. NASA's catalogue can also answer for many datasets in one request, and that takes 0.8 seconds. I compared both ways on 400 checks and they agreed on 399. In the other one, the faster way said "not listed" for a dataset that has 32 files, so it was stopped and not suggested.
+I started with a normal keyword search, which matches the words of the question with the words in each description. It found only 11.0% of the right datasets. Then I tried something very simple: suggest the same ten popular datasets to everyone, without reading the question. That got 14.9%, better than my search, and half of those ten have no files today.
+
+This told me that scientists return to the same few datasets, so what earlier scientists used is a strong clue. Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which datasets those studies used. That took it to 49.7%.
+
+Next I tried bigger models, on practice questions, where this search finds 48.4%. A small neural network trained on the old questions found only 11.2%. A second model that sorted the top 20 again added 0.2 points, which can be chance. Search by meaning, where a language model compares the sense of two texts, added 0.7 points. I had decided before testing that a step must add at least 1 point, so all three were left out. Without them, the search is small enough to run fully in your browser, with no server to pay for.
+
+The file check was slow at first. I asked NASA about ten datasets one after another, which took 4.4 seconds. NASA's catalogue can also answer for many datasets in one request, and that takes 0.8 seconds. I compared both ways on 400 checks and they agreed on 399. In the other one, the faster way said "not listed" for a dataset that has 32 files, so it was stopped and not suggested.
+
+One part still needs work. For datasets that old questions rarely mention, matching the description alone finds more (27.7% against 11.9%). This is what I would improve next.
 
 ## Guardrails and feedback loops
 
 The guardrail, which means a rule that stops a bad answer before it reaches you, is one line of normal code: no confirmed files, no suggestion. If NASA does not answer, the search says "could not check" and never calls it "no files". It checks that files exist for the place and month. Whether the data inside suits your study is for you to judge.
 
-There are two feedback loops, where a mistake is used to make the next answer better. While searching, if fewer than five datasets pass, it checks the next ten, up to three times. This was needed in 23 of the 40 questions, and in 2 it said that nothing was found. After searching, the Python version saves every stopped dataset with its reason, and one command turns it into a test. The page in the browser saves nothing. Ten real ones are in the tests now, including the empty version of MOD13Q1. The code is in [finder.py](src/finder.py) and [blocked_to_test.py](src/blocked_to_test.py).
+There are two feedback loops, where a mistake is used to make the next answer better. While searching, if fewer than five datasets pass, it checks the next ten, up to three times. This was needed in 23 of 40 practice questions, and in 2 it said that nothing was found. After searching, the Python version saves every stopped dataset with its reason, and one command turns it into a test. The page in the browser saves nothing. Ten real ones are in the tests now, including the empty version of MOD13Q1. The code is in [finder.py](src/finder.py) and [blocked_to_test.py](src/blocked_to_test.py).
+
+## Does it work?
+
+I kept 4,234 research questions aside and ran the finished search on them once. It found 49.7% of the right datasets in its first ten suggestions. Before the file check, 32% of those suggestions had no files at all, for any place or month. So finding the right name is not enough.
+
+For the check itself, I took 40 practice questions, and a script paired each one with a place and a month. Without the file check, 111 of the 200 datasets in the top five could not be used: 29 had no files, and 82 were not listed for that place and month. With the check, the search suggested 182 datasets. I counted the files of all 182 again through a different NASA service, and every one had files.
+
+"Right" means a dataset that was used in the research paper behind that question, according to [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench), a public benchmark. [The paper behind it](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method.
+
+A suggestion can also be useful when the paper used something else. Two AI models, working separately, judged the first suggestion for 50 test questions without knowing where it came from, and a third settled the few they disagreed on (they agreed on 94 of 100 labels). 29 suggestions fitted the question directly, 16 were useful as support and 5 did not fit.
+
+**From the first version to now**
+
+| | First version | Now | Measured on |
+|---|---:|---:|---|
+| Right datasets found in the first ten | 11.0% | 49.7% | 4,234 test questions |
+| Suggestions in the top five that had files | 89 of 200 | 182 of 182 | 40 practice questions |
+| Time to check ten datasets, average | 4.4 s | 0.8 s | 40 questions |
+| Time to check ten datasets, slowest 5% start at | 4.8 s | 1.2 s | 40 questions |
 
 ## Run it
 
