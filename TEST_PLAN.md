@@ -82,3 +82,12 @@ Popular list beside every row; candidate (c); measures 3 and 4; swap step; versi
 - Limits: 12 steps, 240 seconds of work. Model: `gemini-3.5-flash-lite`, temperature 0.
 - Size: pilot 20 runs, then 40 questions with two tries each. If the free daily limit is reached, the rest runs the next day.
 - If a dataset was checked more than once, the best check counts: right place and dates first.
+
+## Added on 28 December 2026, after the pilot and before any main result was read
+Pilot: 20 runs, 2 with a skipped or wrong check, so the main test goes on. All 43 datasets that the agent named have files.
+
+**The same agent with this project's tools.** Same model, same 40 questions, same limits, one try. The agent gets the two tools of `src/server.py` and five lines of instructions, in place of NASA's tools and instructions.
+- Compared with the first try of the main test, question by question: AI calls, seconds, tokens, and cost at the paid price. Average and range, resampled by question.
+- Every dataset it names is counted again, as in the main test.
+- Fit: up to three named datasets of each run, from both agents, mixed and without the source, are labelled by two separate AI labellers with the guide of the label check, and a third for disagreements. The share of "direct" is shown for both. If ours is lower, this is said beside the saving.
+- One trial on the Kerala question comes first. After it, nothing is changed except errors.
