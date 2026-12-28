@@ -1,0 +1,28 @@
+# lets anyone start the server for AI assistants with one command, see README.md
+[project]
+name = "listed-but-not-there"
+version = "1.0.0"
+description = "Finds NASA Earth datasets that have files for your place and dates"
+requires-python = ">=3.11,<3.14"
+dependencies = ["numpy==2.2.6", "scipy==1.15.3", "pydantic==2.14.4", "httpx==0.28.1", "mcp==1.30.0"]
+
+[project.scripts]
+listed-but-not-there = "listed_but_not_there.server:main"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/server.py" = "listed_but_not_there/server.py"
+"src/packed.py" = "listed_but_not_there/packed.py"
+"src/finder.py" = "listed_but_not_there/finder.py"
+"src/nasa.py" = "listed_but_not_there/nasa.py"
+"src/bm25.py" = "listed_but_not_there/bm25.py"
+"src/methods.py" = "listed_but_not_there/methods.py"
+"src/measure.py" = "listed_but_not_there/measure.py"
+"src/corpus.py" = "listed_but_not_there/corpus.py"
+"site/public/search" = "listed_but_not_there/search"

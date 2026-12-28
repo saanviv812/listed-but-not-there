@@ -28,10 +28,14 @@ class BM25:
         shape = (len(docs), len(self.vocab))
         counts = csr_matrix((np.ones(len(rows), dtype=np.float32), (rows, cols)), shape=shape)
         counts.sum_duplicates()
-        length = np.array([len(d) for d in docs], dtype=np.float32)
-        in_docs = np.bincount(counts.indices, minlength=shape[1])
-        rarity = np.log(1 + (len(docs) - in_docs + 0.5) / (in_docs + 0.5))
-        doc_of = np.repeat(np.arange(len(docs)), np.diff(counts.indptr))
+        self.weigh(counts, np.array([len(d) for d in docs], dtype=np.float32))
+
+    def weigh(self, counts, length):
+        """counts: one row per text, one column per word."""
+        size = counts.shape[0]
+        in_docs = np.bincount(counts.indices, minlength=counts.shape[1])
+        rarity = np.log(1 + (size - in_docs + 0.5) / (in_docs + 0.5))
+        doc_of = np.repeat(np.arange(size), np.diff(counts.indptr))
         tf = counts.data
         counts.data = rarity[counts.indices] * tf * (K1 + 1) / (
             tf + K1 * (1 - B + B * length[doc_of] / length.mean()))
