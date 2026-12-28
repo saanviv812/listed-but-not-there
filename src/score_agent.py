@@ -1,6 +1,6 @@
 """Runs the agent test and scores it as written in TEST_PLAN.md, Part B.
-Run: python src/agent_test.py run pilot    (a finished run is never repeated, so it can continue the next day)
-     python src/agent_test.py score pilot
+Run: python src/score_agent.py run pilot    (a finished run is never repeated, so it can continue the next day)
+     python src/score_agent.py score pilot
 """
 import asyncio
 import json

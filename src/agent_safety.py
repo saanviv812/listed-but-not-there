@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import httpx
 
 from agent import MODEL, Model, run
-from agent_test import claimed
+from score_agent import claimed
 
 ROOT = Path(__file__).parents[1]
 MADE_UP = "C9999999999-GES_DISC"

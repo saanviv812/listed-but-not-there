@@ -13,7 +13,7 @@ from google.genai import types
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 import agent
-from agent_test import check_made, claimed, cost, same_dates, same_place
+from score_agent import check_made, claimed, cost, same_dates, same_place
 
 CASE = {"subject": "rain", "place": "Kerala", "box": [74.8, 8.2, 77.5, 12.8], "start": "2018-08-01", "end": "2018-08-31"}
 HERE = "POLYGON((74.8 8.2, 77.5 8.2, 77.5 12.8, 74.8 12.8, 74.8 8.2))"

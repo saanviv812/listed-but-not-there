@@ -13,7 +13,7 @@ from mcp.shared.memory import create_connected_server_and_client_session
 
 import server
 from agent import Model, run
-from agent_test import AT_ONCE, claimed, cost, reason, saved
+from score_agent import AT_ONCE, claimed, cost, reason, saved
 from nasa import Request, count_files
 
 ROOT = Path(__file__).parents[1]
