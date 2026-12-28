@@ -143,5 +143,17 @@
    "100": 0.1116
   },
   "best_epoch": 100
+ },
+ "rerank": {
+  "questions": 3408,
+  "before": 0.1292,
+  "after": 0.1314,
+  "gain": 0.0022,
+  "range": [
+   -0.0067,
+   0.0103
+  ],
+  "first_correct_before": 0.0883,
+  "first_correct_after": 0.0896
  }
 }
