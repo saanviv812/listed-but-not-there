@@ -18,3 +18,5 @@
 | 17,038 old questions and 8,058 datasets in the search | `src/get_data.py`, `src/browser_index.py` | Counted |
 | The browser search gives the same ten datasets in the same order as Python on 200 of 200 questions, 24 ms on average in Node on one laptop | `npm run check-search`, `results/browser_search.json` | Measured |
 | Ten real stopped listings are tests now | `src/blocked_to_test.py`, `tests/blocked_cases.json` | Counted |
+| 294 files of MOD13Q1 version 061 and 0 of version 006 for 9 to 24 June 2020, drawn as tiles on the globes | `src/tiles.py`, `results/tiles.json`, 28 December 2026 | Checked live |
+| Small network trained on old questions: 0.1116 after 100 rounds, so it was not used | `src/choose.py net 100`, `results/choices.json` | Practice |

@@ -2,11 +2,17 @@
 
 [![Status of the tests](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml/badge.svg)](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml)
 
-A student wants to see how green Kerala was after the 2018 floods. NASA has the right data for this, called MOD13Q1, and lists two versions of it. Both listings say they cover the whole world. One has 179,230 files. The other has none.
+NASA shares satellite data that anyone can use to study floods, forests or heat. Its catalogue lists thousands of these datasets, but some of them have no files.
 
-Someone who trusts the listing can lose a day on the empty one, and an AI assistant that reads only the listing can send them there. I built a search that finds the dataset and then asks NASA if the files are really there, before it suggests anything.
+Say you want to see how green Kerala was after the 2018 floods. NASA has a dataset for this, called MOD13Q1, and lists two versions of it. Both say they cover the whole world. The new one has 179,230 files. The old one has none. If you trust the listing, you can lose a day on the empty one, and an AI assistant that reads only the listing can send you there.
 
-<img src="images/page.png" width="860" alt="Two versions of one NASA dataset. Version 061 is a full Earth with 179,230 files. Version 006 is only an outline, with 0 files.">
+I built a search that finds the right dataset and then asks NASA if the files are really there, before it suggests anything.
+
+**[Try it here](https://saanviv812.github.io/listed-but-not-there/).** It opens in the browser, on a phone too, with no sign-in. Pick an example or write your own question.
+
+[<img src="images/page.png" width="860" alt="Two versions of one NASA dataset. The new version is an Earth covered in green tiles, one for each of 294 files from June 2020. The old version is an empty wire frame with 0 files.">](https://saanviv812.github.io/listed-but-not-there/)
+
+In the picture, each green tile is the real shape of one file, for 9 to 24 June 2020.
 
 ## Does it work?
 
@@ -56,7 +62,7 @@ There are two feedback loops, where a mistake is used to make the next answer be
 
 ## Run it
 
-You need Node.js for the page. There is no key, no account and no big download.
+The [live page](https://saanviv812.github.io/listed-but-not-there/) needs nothing. To run it on your own computer you need Node.js, and no key or account.
 
 ```
 git clone https://github.com/saanviv812/listed-but-not-there
@@ -74,4 +80,4 @@ The final search test, and then a test of whether an AI agent that is told to ch
 
 ## Data and credits
 
-The listings and file counts come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), checked on 28 December 2026. They change daily. Many empty listings have a normal reason, such as an old version being replaced. The descriptions come from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). The questions come from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0), described in [their paper](https://arxiv.org/abs/2607.02387). Coastlines are from Natural Earth. This is an independent student project that uses NASA's public data.
+The listings and file counts come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), checked on 28 December 2026. They change daily. Many empty listings have a normal reason, such as an old version being replaced. The descriptions come from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). The questions come from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0), described in [their paper](https://arxiv.org/abs/2607.02387). The Earth picture is from NASA Visible Earth and the coastlines from Natural Earth. This is an independent student project that uses NASA's public data.
