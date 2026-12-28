@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import tiles from "../../results/tiles.json";
+import final from "../../results/final_search.json";
 import speed from "../../results/speed.json";
 import { Globe } from "./Globe";
 import { TryIt } from "./TryIt";
@@ -9,6 +10,8 @@ const Suggestions = lazy(() => import("./Charts").then((m) => ({ default: m.Sugg
 const CODE = "https://github.com/saanviv812/listed-but-not-there";
 const seconds = (ms: number) => (ms / 1000).toFixed(1);
 const slow = seconds(speed.check["one after another"].average_ms), fast = seconds(speed.check["one request"].average_ms);
+
+const empty = Math.round(final.methods["live page, no embeddings"].top_10_no_files * 100);
 
 const STEPS = [
   ["You ask", "Write your question in normal words, with a place and a month."],
@@ -58,14 +61,14 @@ export function App() {
           <h2>Why the check matters</h2>
           <p className="lead">I ran 40 practice questions and looked at the first five suggestions for each. One square is one suggestion.</p>
           <Suspense fallback={<div className="wait" />}><Suggestions /></Suspense>
-          <p className="fine">A script chose the place and month for each question. With the check, some questions had fewer than five suggestions.</p>
+          <p className="fine">A script chose the place and month for each question. With the check, some questions had fewer than five suggestions. In a bigger test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month.</p>
         </section>
 
         <section className="tile soft">
           <h2>What earlier scientists used was the best clue</h2>
           <p className="lead">Matching the words of a question found few of the right datasets. Showing everyone the same ten popular ones did better. So my search also learns from 17,038 old research questions.</p>
           <Suspense fallback={<div className="wait" />}><Found /></Suspense>
-          <p className="fine">Share of the right datasets found in the first ten suggestions, on 3,408 practice questions. A final test on 4,234 other questions comes next.</p>
+          <p className="fine">Share of the right datasets found in the first ten suggestions, on 4,234 test questions that were kept aside until the search was finished. They come from a public benchmark, whose paper reports 42.8% for its best trained method.</p>
         </section>
 
         <section className="tile white">

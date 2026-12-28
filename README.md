@@ -16,25 +16,27 @@ In the picture, each green tile is the real shape of one file, for 9 to 24 June 
 
 ## Does it work?
 
-I took 40 practice questions, and a script paired each one with a place and a month. Without the file check, 111 of the 200 datasets in the top five could not be used: 29 had no files, and 82 were not listed for that place and month. With the check, the search suggested 182 datasets. I counted the files of all 182 again through a different NASA service, and every one had files.
+I kept 4,234 research questions aside and ran the finished search on them once. It found 49.7% of the right datasets in its first ten suggestions. Before the file check, 32% of those suggestions had no files at all, for any place or month, so finding the right name is not enough.
+
+For the check itself, I took 40 practice questions, and a script paired each one with a place and a month. Without the file check, 111 of the 200 datasets in the top five could not be used: 29 had no files, and 82 were not listed for that place and month. With the check, the search suggested 182 datasets. I counted the files of all 182 again through a different NASA service, and every one had files.
 
 | What I improved | First version | Now | Measured on |
 |---|---:|---:|---|
-| Correct datasets found in the first ten | 9.2% | 49.1% | 3,408 practice questions |
+| Right datasets found in the first ten | 11.0% | 49.7% | 4,234 test questions |
 | Time to check ten datasets, average | 4.4 s | 0.8 s | 40 questions |
 | Time to check ten datasets, slowest 5% start at | 4.8 s | 1.2 s | 40 questions |
 
-The practice questions are the ones I used to choose the settings. The final test of the finished search uses 4,234 other questions and runs once. It comes next.
+The first version matched only the words of the question. "Right" means a dataset that the scientists behind that question really used, according to [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench), a public benchmark. [The paper behind it](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method.
 
 ## What I learnt while building it
 
-I started with a normal keyword search, which matches the words of the question with the words in each description. It found 9.2% of the correct datasets. Then I tried something very simple: suggest the same ten popular datasets to everyone, without reading the question. That got 13.9%, better than my search.
+I started with a normal keyword search, which matches the words of the question with the words in each description. It found 11.0% of the right datasets. Then I tried something very simple: suggest the same ten popular datasets to everyone, without reading the question. That got 14.9%, better than my search. Half of those ten have no files today.
 
-This told me that scientists return to the same few datasets, so what earlier scientists used is a strong clue. Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which datasets those studies used. That took it to 49.1%. (In this practice test it could use 13,630 of the old questions, because the others were the ones being tested.)
+This told me that scientists return to the same few datasets, so what earlier scientists used is a strong clue. Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which datasets those studies used. That took it to 49.7%.
 
-It works best for well-known datasets. For the ones that old questions rarely mention, matching the description still finds more, so both are used together.
+It works best for well-known datasets. For the ones that old questions rarely mention, matching the description still finds more (27.7% against 11.9%), so both are used together, and this is the part I would improve next.
 
-I also tried search by meaning, where a language model compares the sense of two texts and not only the words. It added 0.7 percentage points. I had decided before testing that a step must add at least 1 point to stay, so I left it out. Because of that, the search is small enough to run fully in your browser, with no server and no cost.
+I also tried search by meaning, where a language model compares the sense of two texts and not only the words. On practice questions it added 0.7 percentage points. I had decided before testing that a step must add at least 1 point to stay, so I left it out. Because of that, the search is small enough to run fully in your browser, with no server and no cost.
 
 ## How it works
 
@@ -76,7 +78,7 @@ For the Python code, use Python 3.12. `pip install -r requirements.txt` and then
 
 ## What comes next
 
-The final search test, and then a test of whether an AI agent that is told to check for files really does it.
+A test of whether an AI agent that is told to check for files really does it.
 
 ## Data and credits
 

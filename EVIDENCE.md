@@ -20,3 +20,9 @@
 | Ten real stopped listings are tests now | `src/blocked_to_test.py`, `tests/blocked_cases.json` | Counted |
 | 294 files of MOD13Q1 version 061 and 0 of version 006 for 9 to 24 June 2020, drawn as tiles on the globes | `src/tiles.py`, `results/tiles.json`, 28 December 2026 | Checked live |
 | Small network trained on old questions: 0.1116 after 100 rounds, so it was not used | `src/choose.py net 100`, `results/choices.json` | Practice |
+| Final search test, once, 4,234 questions: live search 0.4968 (95% range 0.4772 to 0.5165), keywords 0.1097, ten popular datasets 0.1490 | `src/final_search.py`, `results/final_search.json`, settings committed before in 6156417 | Final |
+| 31.9% of the live search's first ten had no files anywhere on 27 December 2026, and 5 of the ten popular datasets | same, `results/files_today.json` | Final |
+| Rare datasets (cited by 5 or fewer old questions): keywords 0.2773, live search 0.1188 | same | Final |
+| Search with embeddings 0.5010 | same | Final |
+| Re-ranking gain 0.0022 (range -0.0067 to 0.0103), not used | `src/choose.py rerank`, `results/choices.json` | Practice |
+| 42.8% (0.4275) for the best trained method in the benchmark paper, same 4,234 questions and measure. My keyword score repeats theirs (0.1097 and 0.1083) | [arXiv 2607.02387](https://arxiv.org/abs/2607.02387) | Reported by the paper, not run here |
