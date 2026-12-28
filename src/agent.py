@@ -21,7 +21,8 @@ from nasa import Request, count_files
 ROOT = Path(__file__).parents[1]
 MODEL = "gemini-3.5-flash-lite"
 MAX_STEPS, MAX_SECONDS, TRIES, SEND_BACK = 12, 240, 3, 2
-CALLS_A_DAY, GAP = 420, 5.0               # the free plan allows about 500 a day and 15 a minute
+CALLS_A_DAY, GAP = 450, 5.0               # the free plan allows 500 a day and 15 a minute
+ONE_TRY = types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1))      # the library would retry without telling us
 CALLS = ROOT / "data" / "agent_calls.json"
 ABOUT, FILES_SHOWN = 500, 3               # characters of a dataset description and number of files that are passed on
 ADDED = """
@@ -53,13 +54,16 @@ def count_call():
 
 class Model:
     def __init__(self):
-        self.client, self.last, self.turn = genai.Client(api_key=key()), 0.0, asyncio.Lock()
+        self.day_is_over = False
+        self.client, self.last, self.turn = genai.Client(api_key=key(), http_options=ONE_TRY), 0.0, asyncio.Lock()
 
     async def ask(self, talk, config):
         for attempt in range(TRIES):
             async with self.turn:                           # questions run side by side, but calls start one gap apart
                 await asyncio.sleep(max(0, self.last + GAP - time.monotonic()))
                 self.last = time.monotonic()
+                if self.day_is_over:
+                    raise RuntimeError("daily limit of AI calls reached")
                 count_call()
             try:
                 start = time.perf_counter()
@@ -67,6 +71,7 @@ class Model:
                 return reply, round(time.perf_counter() - start, 2)
             except errors.APIError as error:
                 if error.code not in (429, 500, 503) or attempt == TRIES - 1 or "PerDay" in str(error):
+                    self.day_is_over = "PerDay" in str(error)       # no more calls that can only fail
                     raise
                 await asyncio.sleep(20 * (attempt + 1))
 

@@ -76,7 +76,7 @@ async def run_all(part):
     wanted_print = json.loads(SAVED.read_text(encoding="utf-8"))["sha256"]
     cases = json.loads((ROOT / "results" / "agent_questions.json").read_text(encoding="utf-8"))[part]
     finished = {(r["number"], r["attempt"]) for r in saved(part)}
-    todo = [(n, a) for a in range(1 if part == "pilot" else 2) for n in range(len(cases)) if (n, a) not in finished]
+    todo = [(n, 0) for n in range(len(cases)) if (n, 0) not in finished]
     model, places = Model(), asyncio.Semaphore(AT_ONCE)
 
     async def one(n, attempt):

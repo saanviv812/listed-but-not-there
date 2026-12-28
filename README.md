@@ -89,6 +89,25 @@ npm install && npm run dev
 
 Open http://localhost:5177, choose one of the three examples or write your own question.
 
+### Use it from your AI assistant
+
+The same search and check also work as a tool for AI assistants that support MCP, a common way to connect tools to them. With [uv](https://docs.astral.sh/uv/) installed, add this to the assistant's MCP settings:
+
+```json
+{
+  "mcpServers": {
+    "listed-but-not-there": {
+      "command": "uvx",
+      "args": ["--python", "3.12", "--from", "git+https://github.com/saanviv812/listed-but-not-there", "listed-but-not-there"]
+    }
+  }
+}
+```
+
+It gives the assistant two tools: `find_datasets`, which returns only datasets with files for the place and dates, and `check_files`, which counts the files of datasets it already has in mind. No key is needed. The code is in [server.py](src/server.py).
+
+### Python code and tests
+
 For the Python code, use Python 3.12. `pip install -r requirements.txt` and then `python src/nasa.py` checks the two versions from the example above, and `python -m pytest` runs the tests. To measure everything again, first run `python src/get_data.py`, which downloads about 55 MB. Each number here has its script in [EVIDENCE.md](EVIDENCE.md), and I wrote [the test plan](TEST_PLAN.md) before the tests.
 
 ## What comes next

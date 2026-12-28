@@ -91,3 +91,8 @@ Pilot: 20 runs, 2 with a skipped or wrong check, so the main test goes on. All 4
 - Every dataset it names is counted again, as in the main test.
 - Fit: up to three named datasets of each run, from both agents, mixed and without the source, are labelled by two separate AI labellers with the guide of the label check, and a third for disagreements. The share of "direct" is shown for both. If ours is lower, this is said beside the saving.
 - One trial on the Kerala question comes first. After it, nothing is changed except errors.
+
+## Changed on 28 December 2026, with 4 of the main runs finished and none scored
+- One try for each of the 40 questions, not two. The free plan stopped at 500 calls for the day. The model runs at temperature 0, so a second try adds little.
+- The AI library is set to one attempt. By default it can repeat a failed call by itself, which uses the daily limit and adds hidden waiting to the measured time.
+- Order for the next day: main test, then the same agent with this project's tools, then the two safety tests.
