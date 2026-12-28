@@ -20,6 +20,7 @@ const MEANING: [RegExp, string][] = [
   [/aerosol cloud/i, "Dust, haze, clouds and ozone"],
   [/aerosol/i, "Dust, smoke and haze in the air"],
   [/nitrogen dioxide|\bno2\b/i, "Nitrogen dioxide, an air pollutant"],
+  [/sulfur dioxide|\bso2\b/i, "Sulphur dioxide, an air pollutant"],
   [/ozone/i, "Ozone in the air"],
   [/\bxco2\b|carbon dioxide/i, "Carbon dioxide in the air"],
   [/sea ice concentration/i, "How much of the sea is ice"],
@@ -29,12 +30,15 @@ const MEANING: [RegExp, string][] = [
   [/ice (sheet )?velocity/i, "How fast the ice sheet moves"],
   [/ice thickness/i, "Thickness of the ice"],
   [/bedmachine|land ice height|ice sheet/i, "Shape and state of the ice sheet"],
+  [/basal thermal/i, "Whether the bottom of the ice sheet is frozen"],
   [/snow cover/i, "Snow cover"],
   [/elevation|\bdem\b|topography/i, "Height of the land"],
   [/population density/i, "People per square kilometre"],
   [/population/i, "Where people live"],
   [/roads/i, "Roads"],
   [/ocean color|chlorophyll/i, "Colour of the sea, which shows tiny plants"],
+  [/merged ir\b/i, "Heat seen from above, used to follow clouds"],
+  [/air quality|carbon monoxide/i, "Carbon monoxide and air quality"],
   [/\bclouds?\b/i, "Clouds"],
 ];
 const OFTEN: [RegExp, string][] = [

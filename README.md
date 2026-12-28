@@ -14,9 +14,15 @@ I built a search that finds the right dataset and then asks NASA if the files ar
 
 In the picture, each green tile is the real shape of one file, for 9 to 24 June 2020.
 
+## Why this, and why now
+
+I found this problem while reading the instructions NASA gives to AI assistants. NASA has its own [tool that lets an assistant search the catalogue](https://github.com/nasa/earthdata-mcp), and it tells the assistant to confirm that data exists, because datasets "often declare global coverage regardless of gaps". Its [user guide](https://github.com/nasa/earthdata-mcp/blob/main/docs/consumers/earthdata-mcp-server-user-guide.md) also lists a problem people can meet: "Agent seems to hallucinate data availability". The cause it gives is that the assistant skipped the check.
+
+A person can open one listing and see that it is empty. But more people now ask an AI assistant which data to use, and it can suggest many datasets without opening any of them. An instruction can be skipped. So I put the check in the code, where it runs every time, and then measured how often a good search still points to empty data.
+
 ## Does it work?
 
-I kept 4,234 research questions aside and ran the finished search on them once. It found 49.7% of the right datasets in its first ten suggestions. Before the file check, 32% of those suggestions had no files at all, for any place or month, so finding the right name is not enough.
+I kept 4,234 research questions aside and ran the finished search on them once. It found 49.7% of the right datasets in its first ten suggestions. Before the file check, 32% of those suggestions had no files at all, for any place or month. So finding the right name is not enough.
 
 For the check itself, I took 40 practice questions, and a script paired each one with a place and a month. Without the file check, 111 of the 200 datasets in the top five could not be used: 29 had no files, and 82 were not listed for that place and month. With the check, the search suggested 182 datasets. I counted the files of all 182 again through a different NASA service, and every one had files.
 
@@ -26,7 +32,7 @@ For the check itself, I took 40 practice questions, and a script paired each one
 | Time to check ten datasets, average | 4.4 s | 0.8 s | 40 questions |
 | Time to check ten datasets, slowest 5% start at | 4.8 s | 1.2 s | 40 questions |
 
-The first version matched only the words of the question. "Right" means a dataset that the scientists behind that question really used, according to [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench), a public benchmark. [The paper behind it](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method.
+The first version matched only the words of the question. "Right" means a dataset that was used in the research paper behind that question, according to [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench), a public benchmark. [The paper behind it](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method.
 
 ## What I learnt while building it
 

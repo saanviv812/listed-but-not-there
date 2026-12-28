@@ -20,12 +20,11 @@ function Squares({ parts, label }: { parts: { id: string; label: string; value: 
 }
 
 export function Suggestions() {
-  const bad = before.no_files + before.not_listed_for_this;
   return (
     <div className="pair">
       <section>
         <h3>Without the check</h3>
-        <p><b className="big">{bad} of {before.suggestions}</b> had nothing for that place and month</p>
+        <p><b className="big">{before.files} of {before.suggestions}</b> had files for that place and month</p>
         <Squares label={`${before.files} had files, ${before.no_files} were listed but empty, ${before.not_listed_for_this} did not cover the place or month`} parts={[
           { id: "a", label: "Files are there", value: before.files, color: FILES },
           { id: "b", label: "Listed, but empty", value: before.no_files, color: EMPTY },
@@ -33,7 +32,7 @@ export function Suggestions() {
       </section>
       <section>
         <h3>With the check</h3>
-        <p><b className="big">{after.recounted_with_files} of {after.suggestions}</b> had files, counted a second time</p>
+        <p><b className="big">{after.recounted_with_files} of {after.suggestions}</b> had files for that place and month</p>
         <Squares label={`${after.recounted_with_files} suggestions, all with files`} parts={[
           { id: "a", label: "Files are there", value: after.recounted_with_files, color: FILES }]} />
       </section>

@@ -97,6 +97,7 @@ footer p { max-width: 980px; margin: 0 auto 10px; }
   .tile { padding: 48px 20px; } .tile > .lead { font-size: 17px; line-height: 1.47; }
   nav { padding: 0 20px; } nav span a:not(:last-child) { display: none; }
   .globes { gap: 12px; margin-top: 28px; } figcaption { font-size: 14px; } figcaption b { font-size: 17px; }
+  form { grid-template-columns: 1fr; }
   .cards, .steps, .dark .pair:not(.globes) { grid-template-columns: 1fr; }
   .steps li { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; } .steps li::before { grid-row: 1 / 3; }
   .dark .pair section p { min-height: 0; } .squares { height: 178px; }

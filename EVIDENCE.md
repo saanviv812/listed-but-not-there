@@ -26,3 +26,4 @@
 | Search with embeddings 0.5010 | same | Final |
 | Re-ranking gain 0.0022 (range -0.0067 to 0.0103), not used | `src/choose.py rerank`, `results/choices.json` | Practice |
 | 42.8% (0.4275) for the best trained method in the benchmark paper, same 4,234 questions and measure. My keyword score repeats theirs (0.1097 and 0.1083) | [arXiv 2607.02387](https://arxiv.org/abs/2607.02387) | Reported by the paper, not run here |
+| Quotes from NASA's tool: "often declare global coverage regardless of gaps" and "Agent seems to hallucinate data availability" | README and user guide of github.com/nasa/earthdata-mcp, read again on 28 December 2026 | Quoted |

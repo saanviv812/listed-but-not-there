@@ -43,7 +43,8 @@ export function Globe({ tiles, label }: { tiles: number[][][]; label: string }) 
   }, []);
 
   function ready() {
-    const g = globe.current!;
+    const g = globe.current;
+    if (!g) return void requestAnimationFrame(ready);      // the globe can be drawn a moment before React hands it over
     g.pointOfView({ lat: 14, lng: 76, altitude: 1.75 });
     const c = g.controls();
     c.enableZoom = c.enablePan = false;

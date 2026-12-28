@@ -59,16 +59,16 @@ export function App() {
 
         <section className="tile dark" id="results">
           <h2>Why the check matters</h2>
-          <p className="lead">I ran 40 practice questions and looked at the first five suggestions for each. One square is one suggestion.</p>
+          <p className="lead">A person can open one listing and see that it is empty. An AI assistant can suggest many without opening any. NASA's own guide for AI tools warns about this. So I tested 40 practice questions, five suggestions each. One square is one suggestion.</p>
           <Suspense fallback={<div className="wait" />}><Suggestions /></Suspense>
-          <p className="fine">A script chose the place and month for each question. With the check, some questions had fewer than five suggestions. In a bigger test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month.</p>
+          <p className="fine">A script chose the place and month for each question. I counted the files of all 182 a second time. With the check, some questions had fewer than five suggestions. In a bigger test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month.</p>
         </section>
 
         <section className="tile soft">
           <h2>What earlier scientists used was the best clue</h2>
           <p className="lead">Matching the words of a question found few of the right datasets. Showing everyone the same ten popular ones did better. So my search also learns from 17,038 old research questions.</p>
           <Suspense fallback={<div className="wait" />}><Found /></Suspense>
-          <p className="fine">Share of the right datasets found in the first ten suggestions, on 4,234 test questions that were kept aside until the search was finished. They come from a public benchmark, whose paper reports 42.8% for its best trained method.</p>
+          <p className="fine">Share of the right datasets, the ones used in the research paper behind each question, found in the first ten suggestions, on 4,234 test questions that were kept aside until the search was finished. They come from a public benchmark, whose paper reports 42.8% for its best trained method.</p>
         </section>
 
         <section className="tile white">
@@ -79,7 +79,7 @@ export function App() {
       </main>
       <footer>
         <p>The listings and file counts come from NASA's Common Metadata Repository. The dataset descriptions come from the NASA Earth Observation Knowledge Graph (Apache 2.0) and the questions from <a href="https://arxiv.org/abs/2607.02387">NASA-EO-Bench</a> by Yu, Sun, Yi, Wen and Yang (CC BY 4.0). Earth picture: NASA Visible Earth.</p>
-        <p>An independent student project that uses NASA's public data. Old versions are often emptied after a new one replaces them.</p>
+        <p>Built by <a href="https://github.com/saanviv812">Saanvi Varma</a>. An independent student project that uses NASA's public data. Old versions are often emptied after a new one replaces them.</p>
       </footer>
     </>
   );
