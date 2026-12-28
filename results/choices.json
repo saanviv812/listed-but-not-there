@@ -20,5 +20,96 @@
   "400 neighbours, power 2": 0.4757,
   "400 neighbours, power 4": 0.4838,
   "400 neighbours, power 8": 0.4481
+ },
+ "mix": {
+  "words": 0.0918,
+  "meaning": 0.1024,
+  "share_words": 0.3,
+  "tries": {
+   "0.1": 0.1162,
+   "0.2": 0.1222,
+   "0.3": 0.1292,
+   "0.4": 0.1232,
+   "0.5": 0.1189,
+   "0.6": 0.1149,
+   "0.7": 0.1088,
+   "0.8": 0.1042,
+   "0.9": 0.0989
+  },
+  "both": 0.1292,
+  "against_words": {
+   "gain": 0.0375,
+   "range": [
+    0.0282,
+    0.0472
+   ]
+  }
+ },
+ "similar": {
+  "20 neighbours, power 1": 0.4255,
+  "20 neighbours, power 2": 0.4258,
+  "20 neighbours, power 4": 0.4261,
+  "20 neighbours, power 8": 0.4271,
+  "50 neighbours, power 1": 0.4604,
+  "50 neighbours, power 2": 0.4608,
+  "50 neighbours, power 4": 0.4659,
+  "50 neighbours, power 8": 0.4739,
+  "100 neighbours, power 1": 0.4612,
+  "100 neighbours, power 2": 0.4622,
+  "100 neighbours, power 4": 0.4679,
+  "100 neighbours, power 8": 0.4792,
+  "200 neighbours, power 1": 0.456,
+  "200 neighbours, power 2": 0.4589,
+  "200 neighbours, power 4": 0.4655,
+  "200 neighbours, power 8": 0.4796,
+  "400 neighbours, power 1": 0.4248,
+  "400 neighbours, power 2": 0.4279,
+  "400 neighbours, power 4": 0.4338,
+  "400 neighbours, power 8": 0.4602
+ },
+ "add": {
+  "neighbours": 400,
+  "power": 4,
+  "old_questions_alone": 0.4838,
+  "tries": {
+   "0.3": 0.3892,
+   "0.5": 0.4745,
+   "0.6": 0.4899,
+   "0.7": 0.4936,
+   "0.8": 0.498,
+   "0.9": 0.4917
+  },
+  "share_old_questions": 0.8,
+  "gain_from_adding": {
+   "gain": 0.0142,
+   "range": [
+    0.0088,
+    0.0204
+   ]
+  },
+  "gain_over_popular": {
+   "gain": 0.3594,
+   "range": [
+    0.3378,
+    0.3806
+   ]
+  },
+  "rare_questions": 246,
+  "alone_split": {
+   "common": 0.5141,
+   "rare": 0.0942
+  },
+  "added_split": {
+   "common": 0.5274,
+   "rare": 0.1199
+  },
+  "dataset_search_split": {
+   "common": 0.1172,
+   "rare": 0.2832
+  },
+  "popular_split": {
+   "common": 0.1494,
+   "rare": 0.0
+  }
  }
 }

@@ -18,8 +18,16 @@ def product(dataset):
 
 
 def top(scores, k):
-    """Best k columns for each row, best first. Ties go to the lower index, so runs repeat."""
-    return np.argsort(-scores, axis=1, kind="stable")[:, :k]
+    """Best k columns for each row, best first. Ties go to the lower index, so runs repeat.
+
+    Sorting only the best few is much faster than sorting all 8,058 datasets."""
+    out = []
+    for block in np.array_split(scores, len(scores) // 500 + 1):
+        limit = -np.partition(-block, k - 1, axis=1)[:, k - 1]            # the k-th best score of each row
+        for row, low in zip(block, limit):
+            able = np.flatnonzero(row >= low)
+            out.append(able[np.argsort(-row[able], kind="stable")][:k])
+    return np.array(out)
 
 
 def recall_each(ranked, answers, k):

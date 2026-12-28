@@ -2,7 +2,10 @@
 import json
 from pathlib import Path
 
+import numpy as np
+
 DATA = Path(__file__).parents[1] / "data"
+VECTORS = DATA / "vectors"
 
 
 def read(path):
@@ -31,3 +34,8 @@ def text_for_words(d):
 def text_for_meaning(d):
     """Embedding text in the paper: names plus the first 512 characters of the abstract."""
     return " ".join([d.get("shortName") or "", d.get("longName") or "", (d.get("abstract") or "")[:512]])
+
+
+def vectors(name):
+    """Saved embeddings of "datasets", "test" or "train", in the original order."""
+    return np.concatenate([np.load(p) for p in sorted(VECTORS.glob(f"{name}_*.npy"))])

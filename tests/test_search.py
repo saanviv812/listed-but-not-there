@@ -56,3 +56,10 @@ def test_range_keeps_both_questions_of_a_paper_together():
     low, high = measure.range95(values, papers)
     assert low < 0.5 < high
     assert high - low > 0.17        # treating 200 questions as separate would give about 0.14
+
+
+def test_fast_ranking_equals_a_full_sort_even_with_ties():
+    scores = np.random.default_rng(3).integers(0, 6, (40, 300)).astype("f4")
+    full = np.argsort(-scores, axis=1, kind="stable")
+    for k in (1, 10, 100):
+        assert (measure.top(scores, k) == full[:, :k]).all()

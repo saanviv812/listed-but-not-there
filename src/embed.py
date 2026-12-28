@@ -13,7 +13,7 @@ import corpus
 
 MODEL = "nasa-impact/nasa-smd-ibm-st-v2"
 REVISION = "e4a3e22048f0173ef150470cfbf67e9e8aaf4f8c"
-OUT = corpus.DATA / "vectors"
+OUT = corpus.VECTORS
 PART = 250
 
 
@@ -35,10 +35,6 @@ def main(name):
         v = model.encode(texts[start:start + PART], batch_size=32, normalize_embeddings=True, show_progress_bar=False)
         np.save(path, v.astype(np.float32))
         print(name, start + len(v), "of", len(texts), f"{time.time() - t:.0f}s", flush=True)
-
-
-def vectors(name):
-    return np.concatenate([np.load(p) for p in sorted(OUT.glob(f"{name}_*.npy"))])
 
 
 if __name__ == "__main__":

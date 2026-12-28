@@ -1,7 +1,7 @@
 """Day one check, second half: does the untrained embedding give the paper's Recall@10 of 0.0755?"""
 import corpus
 import measure
-from embed import vectors
+from corpus import vectors
 
 rows = corpus.datasets()
 qs, answers, _ = corpus.questions("test", rows)
