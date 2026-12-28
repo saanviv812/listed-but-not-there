@@ -33,7 +33,7 @@ I also tried search by meaning, where a language model compares the sense of two
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Your question,<br/>place and month"] --> B["Search 8,058 datasets<br/>and 17,038 old questions"]
   B --> C["Ask NASA about<br/>ten datasets at once"]
   C -->|"files are there"| D["Suggested, with<br/>the number of files"]
