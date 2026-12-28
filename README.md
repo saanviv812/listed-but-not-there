@@ -1,32 +1,77 @@
 # Listed but not there
 
-NASA has a dataset called MOD13Q1, which measures how green the plants are. I asked NASA's catalogue for its files for Kerala in June 2020. Version 061 has 6 files. Version 006 is also listed, and its listing says it covers the whole world, but it has no files.
+[![Status of the tests](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml/badge.svg)](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml)
 
-An AI assistant that reads only the listing can send a student to the empty one. I am building a search that finds the right dataset and then checks that the files are really there.
+A student wants to see how green Kerala was after the 2018 floods. NASA has the right data for this, called MOD13Q1, and lists two versions of it. Both listings say they cover the whole world. One has 179,230 files. The other has none.
 
-I am still working on this, and I add each part here as I finish it.
+Someone who trusts the listing can lose a day on the empty one, and an AI assistant that reads only the listing can send them there. I built a search that finds the dataset and then asks NASA if the files are really there, before it suggests anything.
 
-## What works now
+<img src="images/page.png" width="860" alt="Two versions of one NASA dataset. Version 061 is a full Earth with 179,230 files. Version 006 is only an outline, with 0 files.">
 
-The file check takes a dataset, a place and dates, and asks NASA's public catalogue how many files match. It gives one of three answers: files, no files, or could not check. If NASA's service does not reply, it says so and never reports that as "no files".
+## Does it work?
 
-The keyword search runs on 8,058 NASA dataset descriptions. To make sure I am measuring correctly, I repeated a score from a [published paper](https://arxiv.org/abs/2607.02387) on its 4,234 test questions. The share of correct datasets found in the top ten is 0.110 in my run and 0.108 in the paper.
+I took 40 practice questions, and a script paired each one with a place and a month. Without the file check, 111 of the 200 datasets in the top five could not be used: 29 had no files, and 82 were not listed for that place and month. With the check, the search suggested 182 datasets. I counted the files of all 182 again through a different NASA service, and every one had files.
 
-Next, I am comparing keyword search with search by meaning, both together, and a method that learns from old questions. After that, I will test whether an AI agent that is told to check for files really does it. I wrote [the test plan](TEST_PLAN.md) before running these tests. Every number has its script in [EVIDENCE.md](EVIDENCE.md).
+| What I improved | First version | Now | Measured on |
+|---|---:|---:|---|
+| Correct datasets found in the first ten | 9.2% | 49.1% | 3,408 practice questions |
+| Time to check ten datasets, average | 4.4 s | 0.8 s | 40 questions |
+| Time to check ten datasets, slowest 5% start at | 4.8 s | 1.2 s | 40 questions |
+
+The practice questions are the ones I used to choose the settings. The final test of the finished search uses 4,234 other questions and runs once. It comes next.
+
+## What I learnt while building it
+
+I started with a normal keyword search, which matches the words of the question with the words in each description. It found 9.2% of the correct datasets. Then I tried something very simple: suggest the same ten popular datasets to everyone, without reading the question. That got 13.9%, better than my search.
+
+This told me that scientists return to the same few datasets, so what earlier scientists used is a strong clue. Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which datasets those studies used. That took it to 49.1%. (In this practice test it could use 13,630 of the old questions, because the others were the ones being tested.)
+
+It works best for well-known datasets. For the ones that old questions rarely mention, matching the description still finds more, so both are used together.
+
+I also tried search by meaning, where a language model compares the sense of two texts and not only the words. It added 0.7 percentage points. I had decided before testing that a step must add at least 1 point to stay, so I left it out. Because of that, the search is small enough to run fully in your browser, with no server and no cost.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Your question,<br/>place and month"] --> B["Search 8,058 datasets<br/>and 17,038 old questions"]
+  B --> C["Ask NASA about<br/>ten datasets at once"]
+  C -->|"files are there"| D["Suggested, with<br/>the number of files"]
+  C -->|"no files"| E["Stopped, with<br/>the reason"]
+  E -->|"fewer than five found:<br/>check the next ten"| C
+  E -.->|"saved as a test"| F["Tests run on<br/>every change"]
+  classDef sea fill:#0a6f94,stroke:#0a6f94,color:#ffffff
+  classDef plain fill:#f2f6f8,stroke:#48606e,color:#0d1c26
+  class D sea
+  class A,B,C,E,F plain
+```
+
+At first I checked the ten datasets one after another, which took 4.4 seconds. NASA's catalogue can also answer for many datasets in one request, and that takes 0.8 seconds. I compared both ways on 400 checks and they agreed on 399. In the other one, the faster way said "not listed" for a dataset that has 32 files, so it was stopped and not suggested.
+
+## Guardrails and feedback loops
+
+The guardrail, which means a rule that stops a bad answer before it reaches you, is one line of normal code: no confirmed files, no suggestion. If NASA does not answer, the search says "could not check" and never calls it "no files". It checks that files exist for the place and month. Whether the data inside suits your study is for you to judge.
+
+There are two feedback loops, where a mistake is used to make the next answer better. While searching, if fewer than five datasets pass, it checks the next ten, up to three times. This was needed in 23 of the 40 questions, and in 2 it said that nothing was found. After searching, the Python version saves every stopped dataset with its reason, and one command turns it into a test. The page in the browser saves nothing. Ten real ones are in the tests now, including the empty version of MOD13Q1. The code is in [finder.py](src/finder.py) and [blocked_to_test.py](src/blocked_to_test.py).
 
 ## Run it
 
-It needs Python 3.12. The file check needs no account or key.
+You need Node.js for the page. There is no key, no account and no big download.
 
 ```
-pip install -r requirements.txt
-python src/nasa.py
+git clone https://github.com/saanviv812/listed-but-not-there
+cd listed-but-not-there/site
+npm install && npm run dev
 ```
 
-For the search, `python src/get_data.py` downloads the descriptions and questions (about 55 MB), and `python src/day_one_bm25.py` gives the score. `python -m pytest` runs the tests.
+Open http://localhost:5177, choose one of the three examples or write your own question.
+
+For the Python code, use Python 3.12. `pip install -r requirements.txt` and then `python src/nasa.py` checks the two versions from the example above, and `python -m pytest` runs the tests. To measure everything again, first run `python src/get_data.py`, which downloads about 55 MB. Each number here has its script in [EVIDENCE.md](EVIDENCE.md), and I wrote [the test plan](TEST_PLAN.md) before the tests.
+
+## What comes next
+
+The final search test, and then a test of whether an AI agent that is told to check for files really does it.
 
 ## Data and credits
 
-The listings and file counts come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html). They change daily, so the results carry the date of the check. The descriptions come from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). The questions come from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0).
-
-This is my own student project. NASA is not involved in it. Many gaps have a normal reason, such as an old version being replaced or a mission that covered only some years.
+The listings and file counts come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), checked on 28 December 2026. They change daily. Many empty listings have a normal reason, such as an old version being replaced. The descriptions come from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). The questions come from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0), described in [their paper](https://arxiv.org/abs/2607.02387). Coastlines are from Natural Earth. This is an independent student project that uses NASA's public data.

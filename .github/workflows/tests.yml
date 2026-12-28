@@ -1,0 +1,19 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: npm ci
+        working-directory: site
+      - run: npm run check-search
+        working-directory: site
+      - run: npm run build
+        working-directory: site

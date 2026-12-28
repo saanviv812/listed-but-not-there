@@ -1,0 +1,29 @@
+{
+ "measured": "2026-12-28T04:09+00:00",
+ "questions": 40,
+ "datasets_per_check": 10,
+ "where": "one laptop in Hyderabad, NASA's public service",
+ "check": {
+  "one after another": {
+   "average_ms": 4416,
+   "p95_ms": 4750
+  },
+  "four at a time": {
+   "average_ms": 1288,
+   "p95_ms": 1640
+  },
+  "one request": {
+   "average_ms": 801,
+   "p95_ms": 1210
+  }
+ },
+ "search": {
+  "average_ms": 101,
+  "p95_ms": 165
+ },
+ "search_and_check": {
+  "average_ms": 1435,
+  "p95_ms": 2341
+ },
+ "answers_that_differ": 1
+}

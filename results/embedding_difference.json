@@ -1,0 +1,13 @@
+{
+ "questions": 400,
+ "datasets": 1000,
+ "names and abstract, average": 0.2376,
+ "names and abstract, average with padding": 0.2326,
+ "names and abstract, first token": 0.2442,
+ "names only, average": 0.2218,
+ "names only, average with padding": 0.1988,
+ "names only, first token": 0.1915,
+ "abstract only, average": 0.24,
+ "abstract only, average with padding": 0.2365,
+ "abstract only, first token": 0.2564
+}

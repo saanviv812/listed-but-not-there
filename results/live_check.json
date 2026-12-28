@@ -1,0 +1,169 @@
+{
+ "checked": "2026-12-28T04:00+00:00",
+ "datasets": [
+  {
+   "plain": "Plant greenness, new version",
+   "name": "MOD13Q1",
+   "version": "061",
+   "id": "C1748066515-LPCLOUD",
+   "title": "MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V061",
+   "from": "2000-02-18",
+   "to": null
+  },
+  {
+   "plain": "Plant greenness, old version",
+   "name": "MOD13Q1",
+   "version": "006",
+   "id": "C2763298064-LPCLOUD",
+   "title": "MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V006",
+   "from": "2000-02-18",
+   "to": "2023-02-17"
+  },
+  {
+   "plain": "Rainfall",
+   "name": "GPM_3IMERGDF",
+   "version": "07",
+   "id": "C2723754864-GES_DISC",
+   "title": "GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07 (GPM_3IMERGDF)",
+   "from": "1998-01-01",
+   "to": "2025-09-30"
+  },
+  {
+   "plain": "Land temperature",
+   "name": "MOD11A1",
+   "version": "061",
+   "id": "C1748058432-LPCLOUD",
+   "title": "MODIS/Terra Land Surface Temperature/Emissivity Daily L3 Global 1km SIN Grid V061",
+   "from": "2000-02-24",
+   "to": "2026-12-01"
+  },
+  {
+   "plain": "Soil moisture",
+   "name": "SPL3SMP_E",
+   "version": "006",
+   "id": "C2938664763-NSIDC_CPRD",
+   "title": "SMAP Enhanced L3 Radiometer Global and Polar Grid Daily 9 km EASE-Grid Soil Moisture V006",
+   "from": "2015-03-31",
+   "to": null
+  },
+  {
+   "plain": "Dust and haze",
+   "name": "MCD19A2",
+   "version": "061",
+   "id": "C2324689816-LPCLOUD",
+   "title": "MODIS/Terra+Aqua Land Aerosol Optical Depth Daily L2G Global 1km SIN Grid V061",
+   "from": "2000-02-24",
+   "to": null
+  }
+ ],
+ "places": [
+  {
+   "name": "Kerala, India",
+   "box": [
+    74.8,
+    8.2,
+    77.5,
+    12.8
+   ]
+  },
+  {
+   "name": "Punjab, India",
+   "box": [
+    73.8,
+    29.5,
+    76.9,
+    32.5
+   ]
+  },
+  {
+   "name": "Assam, India",
+   "box": [
+    89.7,
+    24.1,
+    96.0,
+    28.0
+   ]
+  },
+  {
+   "name": "Rajasthan, India",
+   "box": [
+    69.5,
+    23.1,
+    78.3,
+    30.2
+   ]
+  },
+  {
+   "name": "Sundarbans",
+   "box": [
+    88.0,
+    21.5,
+    89.9,
+    22.8
+   ]
+  },
+  {
+   "name": "Amazon near Manaus",
+   "box": [
+    -61.5,
+    -4.5,
+    -58.5,
+    -1.5
+   ]
+  },
+  {
+   "name": "Niger, the Sahel",
+   "box": [
+    0.2,
+    12.0,
+    14.0,
+    17.0
+   ]
+  },
+  {
+   "name": "California, United States",
+   "box": [
+    -124.4,
+    32.5,
+    -114.1,
+    42.0
+   ]
+  },
+  {
+   "name": "West Greenland",
+   "box": [
+    -54.0,
+    66.0,
+    -46.0,
+    72.0
+   ]
+  },
+  {
+   "name": "Luzon, Philippines",
+   "box": [
+    119.8,
+    13.5,
+    122.5,
+    18.7
+   ]
+  },
+  {
+   "name": "Germany",
+   "box": [
+    5.9,
+    47.3,
+    15.0,
+    55.1
+   ]
+  },
+  {
+   "name": "Tasmania, Australia",
+   "box": [
+    144.5,
+    -43.7,
+    148.5,
+    -40.6
+   ]
+  }
+ ]
+}

@@ -1,0 +1,602 @@
+[
+{
+"question": "I want to find Sentinel-2 multispectral, Landsat-8 thermal, Sentinel-1 interferometric coherence, geomorphometric, and historical Corona KH-4B imagery for mapping debris-covered glacier extent and change in the Central Himalaya, Karakoram, and Manaslu region of High Mountain Asia.",
+"top": [
+6885,
+7436,
+6708,
+6857,
+6704,
+7141,
+7297,
+6994,
+7202,
+7064
+]
+},
+{
+"question": "I want to find African elephant range datasets with remotely sensed seasonal food availability/vegetation productivity, environmental conditions, and birth and mortality observations across African savanna habitats to build and calibrate an individual-based energy budget model for projecting population dynamics under future environmental change.",
+"top": [
+442,
+347,
+979,
+970,
+5270,
+5054,
+4794,
+5837,
+4939,
+6091
+]
+},
+{
+"question": "I want to find 2016\u20132017 Indo-Gangetic Plains and New Delhi datasets on crop residue burning during October\u2013November and April\u2013May, including MODIS Aqua/Terra fire/burned area and emissions of NH3, N2O, NOx, organic carbon, plus daily PM2.5 and meteorological variables to assess impacts on New Delhi air quality.",
+"top": [
+375,
+435,
+831,
+749,
+2677,
+3519,
+2860,
+3359,
+2630,
+3156
+]
+},
+{
+"question": "I want to find global 0.25\u00b0 hourly datasets from 2001\u20132020 for gross primary productivity and evapotranspiration, including diurnal variability and seasonally varying Ball\u2013Berry slope and Vcmax25 constraints derived from eddy covariance and remote sensing, to study global ecosystem carbon and water fluxes.",
+"top": [
+87,
+476,
+150,
+2616,
+2684,
+387,
+3789,
+3754,
+2497,
+3208
+]
+},
+{
+"question": "I want to find datasets for the Ganges River catchment from Bangladesh\u2019s coast to the Indian Himalaya on riverbank plastic debris and derelict fishing gear density/type, proximity to sea, inland fisheries activity and regulations, fisher community socio-economic drivers, and distributions of threatened freshwater turtles, otters, and Ganges river dolphins at entanglement risk.",
+"top": [
+1064,
+3789,
+4110,
+1147,
+1028,
+6687,
+1139,
+1084,
+1053,
+8011
+]
+},
+{
+"question": "I want to find 1979\u20132020 Northern Hemisphere winter sea-level pressure and Arctic summer sea ice concentration/thickness datasets for the AO\u2013summer sea ice relationship, including ERA5, satellite sea ice observations, and CMIP6 model outputs, with focus on the Beaufort, East Siberian, Laptev, and eastern/western Pacific Arctic sectors.",
+"top": [
+6593,
+6847,
+6644,
+6738,
+6835,
+6727,
+7029,
+6670,
+5481,
+7009
+]
+},
+{
+"question": "I want to find multi-geometry SAR and optical remote sensing datasets for Rutford Ice Stream, West Antarctica, to measure 3-D time-dependent surface velocity, vertical ice-shelf displacement, DEM corrections, and tidal variability in semidiurnal, diurnal, and fortnightly horizontal flow over about 9 months.",
+"top": [
+6759,
+7353,
+6700,
+6642,
+4370,
+4693,
+6784,
+6989,
+7071,
+6946
+]
+},
+{
+"question": "I want to find multi-resolution land surface hydrology datasets with observed soil moisture and evapotranspiration, plus forcing and ancillary variables needed to calibrate Variable Infiltration Capacity model parameters and evaluate transformer-based parameter learning for spatially varying hydrological parameter transfer.",
+"top": [
+3304,
+2928,
+2498,
+3614,
+2715,
+3620,
+6745,
+2762,
+2876,
+3211
+]
+},
+{
+"question": "I want to find 2012 May\u2013September Siberian biomass-burning datasets for black carbon and organic carbon emissions constrained by OMI AAOD, MODIS AOD and fire radiative power, with AERONET aerosol validation and Arctic transport relevance.",
+"top": [
+2118,
+2123,
+2113,
+1978,
+4256,
+2089,
+4255,
+2121,
+1964,
+2086
+]
+},
+{
+"question": "I want to find China-wide 1982\u20132022 datasets on flash and normal drought characteristics, vegetation condition and recovery/resilience, temperature, vapor pressure deficit, and related environmental factors to compare ecosystem vulnerability and resilience under different drought types.",
+"top": [
+3072,
+476,
+87,
+1206,
+1066,
+2924,
+2874,
+1207,
+1122,
+2364
+]
+},
+{
+"question": "I want to find 2020 Arctic summer sea ice datasets for the persistent ice-cover region, including ICESat-2 melt pond depth and Sentinel-2 melt pond fraction and sea ice concentration, to study early melt onset, seasonal pond evolution, and September minimum ice extent.",
+"top": [
+7274,
+7329,
+7187,
+7138,
+177,
+1953,
+2145,
+31,
+6593,
+6660
+]
+},
+{
+"question": "I want to find CEOS CARD4L-compliant analysis-ready hyperspectral land datasets from EnMAP and comparable sensors with orthorectified, atmospherically corrected surface reflectance, rich metadata, and quality layers for interoperable use with Landsat and Sentinel data.",
+"top": [
+189,
+350,
+337,
+353,
+16,
+35,
+642,
+338,
+41,
+300
+]
+},
+{
+"question": "I want to find EU-wide topsoil datasets for 25 Member States on copper concentration, soil pH, organic carbon, clay, land cover/permanent crops (especially vineyards, olive groves, orchards), and humid/wet climate variables to map and model copper accumulation in agricultural soils.",
+"top": [
+133,
+207,
+4110,
+7145,
+7174,
+7241,
+2159,
+1009,
+652,
+2942
+]
+},
+{
+"question": "I want to find satellite datasets on drought, biomass burning/fire occurrence, and carbon monoxide variability across Brazil\u2014especially the Amazon and Cerrado\u2014during the dry and dry-to-wet transition seasons for the 2005, 2010, and 2015/2016 droughts.",
+"top": [
+3594,
+2924,
+5103,
+375,
+5197,
+5700,
+4958,
+5609,
+4968,
+4816
+]
+},
+{
+"question": "I want to find datasets for Store Glacier (Sermeq Kujalleq), west Greenland, in 2012 and 2017 on ice velocity/flow, terminus position and calving, subglacial drainage and meltwater runoff, ice thickness, and ocean conditions controlling plume-induced frontal melt at a tidewater glacier.",
+"top": [
+6946,
+7430,
+6992,
+6993,
+7385,
+7408,
+7441,
+7068,
+7202,
+7182
+]
+},
+{
+"question": "I want to find drifter trajectories, surface currents, coastal winds, and freshwater/salinity data for the southeast Greenland shelf from Sermilik Trough to Cape Farewell and west Greenland to study East Greenland Coastal Current pathways and off-shelf freshwater export.",
+"top": [
+4620,
+942,
+4758,
+3896,
+4759,
+5310,
+4033,
+5036,
+4055,
+4756
+]
+},
+{
+"question": "I want to find September\u2013May 2002/2003\u20132010/2011 AMSR-E sea ice thin-ice/frazil datasets and wind data to map active frazil occurrence and improve sea ice production estimates in Northern Hemisphere coastal polynyas, especially North Water, Northeast Water, Anadyr, St. Lawrence Island, and Okhotsk Northwestern.",
+"top": [
+7127,
+6705,
+7444,
+6770,
+7237,
+7103,
+7363,
+4055,
+6874,
+7052
+]
+},
+{
+"question": "I want to find 2018 Baja California California Current System datasets of satellite and Saildrone sea surface temperature and sea surface salinity, with mesoscale-to-submesoscale variability, diurnal/sub-daily resolution, and products like MUR, OSTIA, CMC, DMI, JPLSMAP, RSS40, and RSS70 for validation.",
+"top": [
+9,
+942,
+4620,
+4452,
+4432,
+7,
+8,
+4456,
+4561,
+4625
+]
+},
+{
+"question": "I want to find Sentinel-1 SAR, precise orbit, and reference DEM datasets for 2015\u20132016 over the San Francisco Bay Area to analyze slow ground deformation with time-series InSAR, including Hayward Fault creep rates and uplift from Santa Clara Valley aquifer recharge during drought.",
+"top": [
+133,
+7991,
+7993,
+7992,
+7297,
+3759,
+7546,
+7544,
+1850,
+7990
+]
+},
+{
+"question": "I want to find equatorial late-summer 2010\u20132011 and boreal winter 2012/2013 datasets of 3-day ultrafast Kelvin waves in the mesosphere\u2013lower thermosphere and ionosphere, including Aura MLS temperatures/winds, GOCE total electron content, equatorial zonal electric field, F-region plasma density, and multi-longitude equatorial magnetometer observations.",
+"top": [
+2259,
+2952,
+7613,
+7557,
+7608,
+7524,
+7502,
+7621,
+7641,
+7505
+]
+},
+{
+"question": "I want to find global land temperature-extremes, Arctic and continental atmospheric circulation, and Atlantic Multidecadal Oscillation\u2013related sea surface temperature datasets to study summertime warm and wintertime cold extreme occurrence changes over land during the late-1990s global warming hiatus.",
+"top": [
+6593,
+5481,
+5220,
+5822,
+5492,
+4915,
+7,
+1218,
+6075,
+6296
+]
+},
+{
+"question": "I want to find global mountain-region reanalysis and satellite datasets from 1979\u20132022 on persistent snow cover duration/extent (>6 months), regional temperature warming rates, and long-term trends to analyze heterogeneous declines in persistent mountain snow cover under climate change.",
+"top": [
+6789,
+4234,
+2037,
+6804,
+7194,
+7449,
+740,
+415,
+6745,
+6667
+]
+},
+{
+"question": "I want to find datasets on forest cover change and deforestation in Zambia from 2000 to present, plus locations and development timing of new mines, to assess whether mining developments increased deforestation relative to matched non-mining control areas.",
+"top": [
+375,
+435,
+1145,
+1048,
+1115,
+409,
+483,
+1108,
+16,
+1175
+]
+},
+{
+"question": "I want to find 0.1\u00b0 daily forest phenology datasets for China from 1951\u20132020, including species and ground phenology maps for 24 representative woody plant species with spring and autumn phenological events, to study long-term climate change impacts on terrestrial ecosystems.",
+"top": [
+211,
+470,
+775,
+740,
+415,
+41,
+111,
+445,
+365,
+7052
+]
+},
+{
+"question": "I want to find global datasets on protected-area boundaries, GEDI lidar-derived aboveground woody carbon/biomass stocks, and forest loss/degradation to quantify protected areas\u2019 additional aboveground carbon and avoided emissions versus unprotected forests worldwide.",
+"top": [
+882,
+213,
+6605,
+435,
+715,
+375,
+415,
+1178,
+1203,
+1208
+]
+},
+{
+"question": "I want to find long-term, high-quality hourly gridded precipitation datasets and rain-gauge observations for Louisiana to evaluate AORC against other rainfall products for hydrologic modeling and flood risk during tropical cyclone and non-tropical-cyclone precipitation events.",
+"top": [
+3304,
+1509,
+1499,
+1759,
+1394,
+1063,
+1696,
+1388,
+2732,
+2739
+]
+},
+{
+"question": "I want to find airborne hyperspectral imagery, LiDAR, and historical images for Mediterranean dune ecosystems to map Acacia longifolia invasion stages and quantify impacts on vegetation productivity using NIRV, GPP-related metrics, vegetation indices, and spatial occurrence data.",
+"top": [
+903,
+695,
+146,
+566,
+120,
+447,
+270,
+164,
+163,
+931
+]
+},
+{
+"question": "I want to find CMIP5 and CMIP6 low-latitude precipitation datasets with convective and total precipitation, precipitation frequency, duration, intensity, and model horizontal resolution to assess drizzling bias and how precipitation partitioning changes with grid spacing.",
+"top": [
+3626,
+3304,
+2507,
+2240,
+2307,
+3640,
+2534,
+3575,
+3120,
+2538
+]
+},
+{
+"question": "I want to find 1 km Northern Hemisphere Arctic-boreal datasets on permafrost mean annual ground temperature and active-layer thickness with freezing/thawing degree days, rainfall, snowfall, solar radiation, soil properties, vegetation, and local environmental conditions to model hemispheric ground thermal regime variability.",
+"top": [
+221,
+905,
+6917,
+5110,
+5676,
+5995,
+1543,
+5054,
+6075,
+5857
+]
+},
+{
+"question": "I want to find ethnic group\u2013level datasets on mobile phone coverage/availability, violent conflict or collective action events, and group characteristics related to organization costs and shared grievances to study how mobile access affects the probability of violent conflict among distinct ethnic groups.",
+"top": [
+1099,
+1110,
+1106,
+5830,
+5732,
+1822,
+1470,
+5171,
+1563,
+1851
+]
+},
+{
+"question": "I want to find 2016 summertime Central Valley, California datasets on soil moisture, irrigation, surface turbulent fluxes, humidity, temperature, net radiation, wind, planetary boundary layer depth, and evapotranspiration to evaluate WRF land surface and PBL scheme performance in a semi-arid agricultural region.",
+"top": [
+6958,
+7189,
+2696,
+2207,
+3172,
+1807,
+2849,
+6745,
+6781,
+7388
+]
+},
+{
+"question": "I want to find soil moisture datasets for Maqu and Erlinghu in the source region of the Yellow River, China, including in situ surface soil moisture, SMAP surface soil moisture, downscaled SMAP soil moisture, and model/error covariance data for assimilating spatial-temporal continuous regional soil moisture.",
+"top": [
+6838,
+905,
+221,
+7221,
+6958,
+325,
+661,
+7261,
+7126,
+7088
+]
+},
+{
+"question": "I want to find datasets for Kenya and Uganda to estimate and compare USLE soil erosion factors\u2014rainfall erosivity, soil erodibility, slope length/steepness, land cover/vegetation cover, support practices\u2014and in-field soil loss observations for evaluating spatial uncertainty in annual water-driven soil loss.",
+"top": [
+347,
+442,
+903,
+695,
+7174,
+740,
+7241,
+415,
+7153,
+221
+]
+},
+{
+"question": "I want to find March 4\u201311, 2019 aerosol and meteorological datasets for Incheon and Seoul, South Korea, including size-resolved PM1/PM2.5 composition (nitrate, sulfate, oxalate, inorganic/organic acids), anthropogenic and transboundary pollution tracers, boundary layer height, humidity, and temperature to study secondary aerosol formation during a haze event.",
+"top": [
+3248,
+5206,
+5441,
+5447,
+5773,
+6012,
+4937,
+5808,
+5933,
+5420
+]
+},
+{
+"question": "I want to find datasets on East Eurasian wildfire events and early snowmelt, including snow cover/melt timing, surface temperature, precipitation, soil moisture, synoptic winds, aerosol transport, and PM2.5 affecting Sapporo, Hokkaido during May 2003, April 2008, and July 2014.",
+"top": [
+2037,
+4234,
+6789,
+7195,
+6745,
+7278,
+5310,
+1872,
+6870,
+2849
+]
+},
+{
+"question": "I want to find 2000\u20132021 June\u2013August East Asia datasets on Mesoscale Convective Systems and floods, including MCS tracks/types, precipitation intensity and volume, lifetime, movement speed, land-rain area/overlap area, and flood peak events to quantify which MCS types most efficiently induce floods.",
+"top": [
+3618,
+6637,
+7081,
+1567,
+1160,
+2538,
+3575,
+1489,
+5718,
+2307
+]
+},
+{
+"question": "I want to find CryoSat-2 radar altimetry and NASA Operation IceBridge airborne laser altimetry datasets to build and validate a 1 km digital elevation model of the Antarctic ice sheet and ice shelves from 2010\u20132016, including surface elevation, DEM uncertainty, ice sheet grounding, and ice shelf topography.",
+"top": [
+6968,
+6973,
+7353,
+7238,
+7179,
+7156,
+6652,
+6780,
+7277,
+6964
+]
+},
+{
+"question": "I want to find Early Miocene (~17.7\u201317.4 Ma) Antarctic datasets from the central Ross Sea and West Antarctica, including IODP Site U1521 glacimarine sediment geochemistry, petrography, seismic profiles, lithology, palynology, erosion rates, and sea-level/ice-sheet reconstructions to study WAIS expansion across the Ross Sea continental shelf.",
+"top": [
+6784,
+7414,
+4091,
+6685,
+3755,
+4063,
+4055,
+6593,
+6703,
+7169
+]
+},
+{
+"question": "I want to find Amazon basin GoAmazon2014/5 wet- and dry-season datasets of cloud profiles, precipitation, thermodynamic structure, and cloud radiative impacts from ARM Mobile Facility ground observations and Aerial Facility aircraft campaigns to study diurnal-to-large-scale controls on cloud regimes and precipitation.",
+"top": [
+4244,
+2133,
+4131,
+2063,
+2065,
+2143,
+1504,
+1823,
+6253,
+1453
+]
+},
+{
+"question": "I want to find 20\u201330 m Midwest cropland datasets for estimating daily and cumulative GPP in heterogeneous CRP and corn-soybean-wheat systems using Sentinel-2/Landsat red-edge vegetation indices (NDRE1, NDRE2, MTCI, EVI2), plus eddy-covariance tower GPP and MOD17A2H/Landsat CONUS GPP for comparison.",
+"top": [
+469,
+387,
+2497,
+3208,
+150,
+270,
+164,
+313,
+641,
+218
+]
+}
+]

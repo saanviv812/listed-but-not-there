@@ -1,0 +1,142 @@
+[
+ {
+  "question": "I want to find 2001\u20132020 China-wide satellite and climate datasets to compare drought resistance and resilience of planted versus natural forests, especially subtropical evergreen and warm temperate deciduous broadleaved forests, using forest type, canopy height, soil nutrients, and drought severity, duration, and frequency variables.",
+  "box": [
+   74.8,
+   8.2,
+   77.5,
+   12.8
+  ],
+  "start": "2021-11-01",
+  "end": "2021-11-30",
+  "dataset_id": "C2763298064-LPCLOUD",
+  "name": "MOD13Q1",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find global, country-level public indicator datasets on socio-economic development and international rankings to compare countries, identify communities of similar development levels, and assess state performance across multiple domains worldwide.",
+  "box": [
+   69.5,
+   23.1,
+   78.3,
+   30.2
+  ],
+  "start": "2016-03-01",
+  "end": "2016-03-31",
+  "dataset_id": "C2763289443-LPCLOUD",
+  "name": "MCD12Q1",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find 2001\u20132020 China-wide satellite and climate datasets to compare drought resistance and resilience of planted versus natural forests, especially subtropical evergreen and warm temperate deciduous broadleaved forests, using forest type, canopy height, soil nutrients, and drought severity, duration, and frequency variables.",
+  "box": [
+   74.8,
+   8.2,
+   77.5,
+   12.8
+  ],
+  "start": "2021-11-01",
+  "end": "2021-11-30",
+  "dataset_id": "C2763297163-LPCLOUD",
+  "name": "MCD64A1",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find datasets on High-Mountain Asia\u2019s Asian water tower and downstream watersheds, including historical and projected monsoon rainfall, water stress index, water withdrawals, socioeconomic growth, and mid-21st-century water security/sufficiency variables to assess climate- and development-driven changes in downstream water pressure.",
+  "box": [
+   89.7,
+   24.1,
+   96.0,
+   28.0
+  ],
+  "start": "2016-07-01",
+  "end": "2016-07-31",
+  "dataset_id": "C2763297220-LPCLOUD",
+  "name": "MOD11A2",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find 2001\u20132020 China-wide satellite and climate datasets to compare drought resistance and resilience of planted versus natural forests, especially subtropical evergreen and warm temperate deciduous broadleaved forests, using forest type, canopy height, soil nutrients, and drought severity, duration, and frequency variables.",
+  "box": [
+   74.8,
+   8.2,
+   77.5,
+   12.8
+  ],
+  "start": "2021-11-01",
+  "end": "2021-11-30",
+  "dataset_id": "C2763298100-LPCLOUD",
+  "name": "MOD17A2H",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find 2001\u20132020 China-wide satellite and climate datasets to compare drought resistance and resilience of planted versus natural forests, especially subtropical evergreen and warm temperate deciduous broadleaved forests, using forest type, canopy height, soil nutrients, and drought severity, duration, and frequency variables.",
+  "box": [
+   74.8,
+   8.2,
+   77.5,
+   12.8
+  ],
+  "start": "2021-11-01",
+  "end": "2021-11-30",
+  "dataset_id": "C2763298108-LPCLOUD",
+  "name": "MOD17A3HGF",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find datasets on High-Mountain Asia\u2019s Asian water tower and downstream watersheds, including historical and projected monsoon rainfall, water stress index, water withdrawals, socioeconomic growth, and mid-21st-century water security/sufficiency variables to assess climate- and development-driven changes in downstream water pressure.",
+  "box": [
+   89.7,
+   24.1,
+   96.0,
+   28.0
+  ],
+  "start": "2016-07-01",
+  "end": "2016-07-31",
+  "dataset_id": "C2763298089-LPCLOUD",
+  "name": "MOD15A2H",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find GPS Block III and Block IIF radio frequency and geodetic receiver datasets, especially global L1/L2/L5 signal-in-space measurements of carrier-to-noise density, modulation/spectral properties, I/Q components, antenna gain patterns, code bias variations, and triple-frequency phase consistency for user tracking performance analysis.",
+  "box": [
+   74.8,
+   8.2,
+   77.5,
+   12.8
+  ],
+  "start": "2018-03-01",
+  "end": "2018-03-31",
+  "dataset_id": "C1501501756-CDDIS",
+  "name": "GNSS_IGS_fnl_comb_sta_coords",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find GPS Block III and Block IIF radio frequency and geodetic receiver datasets, especially global L1/L2/L5 signal-in-space measurements of carrier-to-noise density, modulation/spectral properties, I/Q components, antenna gain patterns, code bias variations, and triple-frequency phase consistency for user tracking performance analysis.",
+  "box": [
+   74.8,
+   8.2,
+   77.5,
+   12.8
+  ],
+  "start": "2018-03-01",
+  "end": "2018-03-31",
+  "dataset_id": "C2763289440-LPCLOUD",
+  "name": "MCD12C1",
+  "reason": "no files"
+ },
+ {
+  "question": "I want to find daily geospatial and observational datasets for Tokyo, Japan (2015\u20132022) on COVID-19 cases/deaths, air quality (AOD, PM2.5, PM10, PM2.5/PM10), climate and meteorology (500 hPa geopotential height, planetary boundary layer height, maximum air temperature, land surface temperature, heat waves) to analyze multiwave pandemic-environment interactions.",
+  "box": [
+   73.8,
+   29.5,
+   76.9,
+   32.5
+  ],
+  "start": "2016-01-01",
+  "end": "2016-01-31",
+  "dataset_id": "C2763298073-LPCLOUD",
+  "name": "MOD14A1",
+  "reason": "no files"
+ }
+]

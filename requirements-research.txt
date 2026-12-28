@@ -1,0 +1,5 @@
+# Needed only to repeat the search by meaning, the network and the re-ranking
+-r requirements.txt
+torch==2.7.1
+sentence-transformers==4.1.0
+transformers==4.52.4

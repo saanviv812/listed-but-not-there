@@ -2,11 +2,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import torch
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 import methods
-import pair_net
 
 
 def test_mix_puts_both_scores_on_one_scale():
@@ -26,11 +24,3 @@ def test_similar_questions_vote_for_their_datasets():
     ask = np.array([[0.9, 0.1, 0.0]], dtype=np.float32)
     s = methods.from_similar_questions(ask @ known.T, [{4}, {2}, {1}], 6, neighbours=2)
     assert s[0].argmax() == 4 and s[0, 4] > s[0, 2] > 0 and s[0, 1] == 0
-
-
-def test_fast_scoring_equals_the_network_itself():
-    torch.manual_seed(0)
-    net = pair_net.PairNet(8)
-    q, d = np.random.default_rng(0).normal(size=(2, 8)).astype("f4"), np.random.default_rng(1).normal(size=(5, 8)).astype("f4")
-    slow = net(torch.from_numpy(q).unsqueeze(1), torch.from_numpy(d).unsqueeze(0)).detach().numpy()
-    assert np.allclose(pair_net.pair_scores(net, q, d), slow, atol=1e-6)

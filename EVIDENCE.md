@@ -9,3 +9,12 @@
 | 11,224 of 38,078 training answers point to a listing with no files today | `src/files_today.py` | Before the data review |
 | MOD13Q1 for Kerala, June 2020: version 006 has 0 files, version 061 has 6 | `python src/nasa.py`, 27 December 2026 | Checked live |
 | 207 of 515, 114 of 497 and 6 of 52 empty in six first searches | `reference/check_listings.py` | Reproduced |
+| MOD13Q1 version 061 has 179,230 files in the world, version 006 has 0. Both listings claim the whole world | `src/hero_data.py`, `results/hero.json`, 28 December 2026 | Checked live |
+| Ten checks one after another: average 4,416 ms, p95 4,750 ms. In one request: 801 ms and 1,210 ms | `src/measure_speed.py 40`, `results/speed.json`, one laptop, NASA's public service | Measured |
+| Without the check, 29 of 200 top five suggestions had no files and 82 were not listed for the place and month. The place and month were paired with each practice question by the script | `src/check_guardrail.py 40`, `results/guardrail.json` | Measured |
+| With the check, 182 suggestions, all 182 confirmed again through NASA's file service. 23 of 40 needed more than one round, 2 found nothing | same | Measured |
+| One request and one by one agree on 399 of 400 checks | same | Measured |
+| Recall@10 on 3,408 practice questions: keywords 0.0918, ten popular datasets 0.1386, live version 0.4908. Search by meaning adds 0.0072 | `src/choose.py`, `results/choices.json` | Practice, used to choose settings |
+| 17,038 old questions and 8,058 datasets in the search | `src/get_data.py`, `src/browser_index.py` | Counted |
+| The browser search gives the same ten datasets in the same order as Python on 200 of 200 questions, 24 ms on average in Node on one laptop | `npm run check-search`, `results/browser_search.json` | Measured |
+| Ten real stopped listings are tests now | `src/blocked_to_test.py`, `tests/blocked_cases.json` | Counted |
