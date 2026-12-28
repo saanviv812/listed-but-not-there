@@ -41,6 +41,7 @@ async def run_all():
     cases = json.loads((ROOT / "results" / "agent_questions.json").read_text(encoding="utf-8"))["main"]
     finished = {r["number"] for r in saved("ours")}
     model, places = Model(), asyncio.Semaphore(AT_ONCE)
+    server.finder()                                         # a running server has its search files loaded already
 
     async def one(n):
         async with places:
@@ -68,7 +69,7 @@ async def score():
     mine = {r["number"]: r for r in saved("ours")}
     both = sorted(nasas.keys() & mine.keys())
     a, b = [measures(nasas[n]) for n in both], [measures(mine[n]) for n in both]
-    rng, out = np.random.default_rng(40), {"questions": len(both), "measures": {}}
+    rng, out = np.random.default_rng(40), {"questions": len(both), "missing": {"nasa_tools": 40 - len(nasas), "our_tools": 40 - len(mine)}, "measures": {}}
     draws = rng.integers(len(both), size=(2000, len(both)))
     for name in a[0]:
         x, y = np.array([r[name] for r in a], float), np.array([r[name] for r in b], float)

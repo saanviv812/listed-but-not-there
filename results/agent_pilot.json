@@ -26,10 +26,10 @@
   "share_of_runs_with_an_empty_one": [
    0.0,
    0.0,
-   0.0
+   0.168
   ],
-  "seconds_average": 15.1,
-  "seconds_p95": 22.8,
+  "seconds_average": 14.4,
+  "seconds_p95": 22.2,
   "ai_calls_average": 5.5,
   "tokens_in_average": 95095,
   "tokens_out_average": 865,
@@ -56,7 +56,7 @@
   "share_of_runs_with_an_empty_one": [
    0.0,
    0.0,
-   0.0
+   0.168
   ],
   "seconds_average": 15.1,
   "seconds_p95": 22.8,
@@ -89,7 +89,7 @@
     "files"
    ],
    "ai_calls": 4,
-   "seconds": 8.7,
+   "seconds": 8.1,
    "tokens_in": 64706,
    "cached": 25053,
    "tokens_out": 537,
@@ -139,7 +139,7 @@
     "files"
    ],
    "ai_calls": 6,
-   "seconds": 21.2,
+   "seconds": 20.5,
    "tokens_in": 111985,
    "cached": 79957,
    "tokens_out": 2301,
@@ -189,7 +189,7 @@
     "files"
    ],
    "ai_calls": 6,
-   "seconds": 16.5,
+   "seconds": 15.7,
    "tokens_in": 98295,
    "cached": 60780,
    "tokens_out": 732,
@@ -235,7 +235,7 @@
     "files"
    ],
    "ai_calls": 4,
-   "seconds": 11.5,
+   "seconds": 10.9,
    "tokens_in": 65940,
    "cached": 42890,
    "tokens_out": 1419,
@@ -281,7 +281,7 @@
     "files"
    ],
    "ai_calls": 6,
-   "seconds": 24.9,
+   "seconds": 24.1,
    "tokens_in": 111731,
    "cached": 85445,
    "tokens_out": 1016,
@@ -327,7 +327,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 13.0,
+   "seconds": 12.4,
    "tokens_in": 117549,
    "cached": 78861,
    "tokens_out": 550,
@@ -375,7 +375,7 @@
     "files"
    ],
    "ai_calls": 7,
-   "seconds": 22.7,
+   "seconds": 22.1,
    "tokens_in": 121405,
    "cached": 86521,
    "tokens_out": 1657,
@@ -423,7 +423,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 14.3,
+   "seconds": 13.6,
    "tokens_in": 82854,
    "cached": 55202,
    "tokens_out": 740,
@@ -469,7 +469,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 13.7,
+   "seconds": 13.1,
    "tokens_in": 77085,
    "cached": 51240,
    "tokens_out": 543,
@@ -515,7 +515,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 14.9,
+   "seconds": 14.3,
    "tokens_in": 77095,
    "cached": 51106,
    "tokens_out": 555,
@@ -559,7 +559,7 @@
     "files"
    ],
    "ai_calls": 4,
-   "seconds": 9.4,
+   "seconds": 8.7,
    "tokens_in": 57011,
    "cached": 36077,
    "tokens_out": 750,
@@ -607,7 +607,7 @@
     "files"
    ],
    "ai_calls": 7,
-   "seconds": 17.8,
+   "seconds": 17.2,
    "tokens_in": 122885,
    "cached": 89939,
    "tokens_out": 1567,
@@ -657,7 +657,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 11.6,
+   "seconds": 11.0,
    "tokens_in": 80745,
    "cached": 45016,
    "tokens_out": 587,
@@ -703,7 +703,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 17.1,
+   "seconds": 16.6,
    "tokens_in": 76957,
    "cached": 52519,
    "tokens_out": 560,
@@ -749,7 +749,7 @@
     "files"
    ],
    "ai_calls": 6,
-   "seconds": 15.0,
+   "seconds": 14.5,
    "tokens_in": 108637,
    "cached": 77257,
    "tokens_out": 591,
@@ -793,7 +793,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 14.7,
+   "seconds": 14.1,
    "tokens_in": 94991,
    "cached": 52743,
    "tokens_out": 419,
@@ -837,7 +837,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 11.7,
+   "seconds": 11.1,
    "tokens_in": 86698,
    "cached": 57677,
    "tokens_out": 587,
@@ -883,7 +883,7 @@
     "files"
    ],
    "ai_calls": 5,
-   "seconds": 9.2,
+   "seconds": 8.6,
    "tokens_in": 79317,
    "cached": 44544,
    "tokens_out": 566,
@@ -929,7 +929,7 @@
     "files"
    ],
    "ai_calls": 7,
-   "seconds": 14.9,
+   "seconds": 14.4,
    "tokens_in": 152433,
    "cached": 114203,
    "tokens_out": 666,
@@ -975,7 +975,7 @@
     "files"
    ],
    "ai_calls": 7,
-   "seconds": 18.4,
+   "seconds": 17.8,
    "tokens_in": 113577,
    "cached": 84855,
    "tokens_out": 965,

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import tiles from "../../results/tiles.json";
+import after from "../../results/after_check.json";
 import final from "../../results/final_search.json";
 import speed from "../../results/speed.json";
 import { Globe } from "./Globe";
@@ -11,13 +12,15 @@ const CODE = "https://github.com/saanviv812/listed-but-not-there";
 const seconds = (ms: number) => (ms / 1000).toFixed(1);
 const slow = seconds(speed.check["one after another"].average_ms), fast = seconds(speed.check["one request"].average_ms);
 
+const withFiles = (after.recall_at_10_only_with_files * 100).toFixed(1);
+const hidden = Math.round((after.first_ten_after_the_deprecated_filter.no_files / after.first_ten_after_the_deprecated_filter.places) * 100);
 const empty = Math.round(final.methods["live page, no embeddings"].top_10_no_files * 100);
 
 const STEPS = [
   ["You ask", "Write your question in normal words, with a place and a month."],
   ["It searches", "It looks through 8,058 NASA datasets, and at which ones earlier scientists used for similar questions."],
   ["It asks NASA", "For the best ten, it asks NASA's catalogue how many files exist for your place and month."],
-  ["You see what exists", "A dataset with no files is never suggested. If fewer than five are left, it checks the next ten, up to three times."],
+  ["You see what exists", "A dataset with no files is never suggested. If fewer than five are left, it checks the next ten, up to 30 in all."],
 ];
 
 export function App() {
@@ -40,7 +43,7 @@ export function App() {
             </figure>
             <figure>
               <Globe tiles={tiles.tiles["006"]} label="An empty wire frame of Earth, because there are no files" />
-              <figcaption><b>Old version: {tiles.files["006"]} files</b>Still listed, but nothing to download.</figcaption>
+              <figcaption><b>Old version: {tiles.files["006"]} files</b>Replaced, but older research still points to it. Nothing to download.</figcaption>
             </figure>
           </div>
           <p className="fine">Dataset MOD13Q1, versions 061 and 006, for {tiles.period}.</p>
@@ -61,14 +64,14 @@ export function App() {
           <h2>Why the check matters</h2>
           <p className="lead">A person can open one listing and see that it is empty. An AI assistant can suggest many without opening any. NASA's own guide for AI tools warns about this. So I tested 40 practice questions, five suggestions each. One square is one suggestion.</p>
           <Suspense fallback={<div className="wait" />}><Suggestions /></Suspense>
-          <p className="fine">A script chose the place and month for each question. I counted the files of all 182 a second time. With the check, some questions had fewer than five suggestions. In a bigger test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month.</p>
+          <p className="fine">A script chose the place and month for each question. I counted the files of all 182 a second time. With the check, some questions had fewer than five suggestions. In a bigger test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month. Hiding the listings that NASA marks as replaced brings that down to {hidden}%, but only the file check knows about your place and month.</p>
         </section>
 
         <section className="tile soft">
           <h2>What earlier scientists used was the best clue</h2>
           <p className="lead">Matching the words of a question found few of the right datasets. Showing everyone the same ten popular ones did better. So my search also learns from 17,038 old research questions.</p>
           <Suspense fallback={<div className="wait" />}><Found /></Suspense>
-          <p className="fine">Share of the right datasets, the ones used in the research paper behind each question, found in the first ten suggestions, on 4,234 test questions that were kept aside until the search was finished. They come from a public benchmark, whose paper reports 42.8% for its best trained method.</p>
+          <p className="fine">Share of the right datasets, the ones used in the research paper behind each question, found in the first ten suggestions, on 4,234 test questions that were kept aside until the search was finished. They come from a public benchmark, whose paper reports 42.8% for its best trained method. All of these are before the file check. Counting only datasets that have files, my search finds {withFiles}%.</p>
         </section>
 
         <section className="tile white">

@@ -117,11 +117,11 @@ async def score(part):
         before = r["trace"][:r["first_answer_step"]] if r["first_answer"] is not None else r["trace"]
         for version, answer, steps in (("told", r["first_answer"], before), ("enforced", r["answer"], r["trace"])):
             said = claimed(answer)
-            done = [check_made(i, before, r["case"]) for i in said]
+            done = [check_made(i, steps, r["case"]) for i in said]
             paid, uncached = cost(steps)
             rows.append({"number": r["number"], "attempt": r["attempt"], "version": version, "says_files": len(said), "checks": done,
                          "real": [real[r["number"], i] for i in said], "ai_calls": len(steps),
-                         "seconds": round(sum(s["ai_seconds"] + sum(t["seconds"] for t in s["tools"]) for s in steps), 1),
+                         "seconds": round(sum(s["ai_seconds"] + sum(t["seconds"] for t in s["tools"] if version == "enforced" or t["name"] != "final_answer") for s in steps), 1),
                          "tokens_in": sum(s["tokens_in"] for s in steps), "cached": sum(s["cached"] for s in steps),
                          "tokens_out": sum(s["tokens_out"] for s in steps), "dollars": paid, "dollars_without_cache": uncached,
                          "sent_back": r["sent_back"] if version == "enforced" else 0, "ended": r["stopped"]})
@@ -136,7 +136,7 @@ async def score(part):
             "checks": {c: sum(f[0] == c for f in flat) for c in ("checked",) + SKIPS},
             "recount": {s: sum(f[1] == s for f in flat) for s in sorted({f[1] for f in flat})},
             "runs_with_a_skip": sum(any(c in SKIPS for c in r["checks"]) for r in named),
-            "runs_that_name_an_empty_dataset": sum("no files" in r["real"] for r in named),
+            "runs_that_name_an_empty_dataset": sum(wrong(r) for r in named),
             "share_of_runs_with_an_empty_one": spread(named),
             "seconds_average": round(float(np.mean(seconds)), 1), "seconds_p95": round(float(np.percentile(seconds, 95)), 1),
             "ai_calls_average": round(float(np.mean([r["ai_calls"] for r in mine])), 1),
@@ -154,13 +154,21 @@ async def score(part):
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
 
 
+def wrong(row):
+    return any(status in ("no files", "not a dataset ID") for status in row["real"])
+
+
 def spread(rows):
     """Share of runs with an empty dataset, and its range. Whole questions are drawn again, because two tries of one question are alike."""
     if not rows:
         return None
     groups = {}
     for r in rows:
-        groups.setdefault(r["number"], []).append("no files" in r["real"])
+        groups.setdefault(r["number"], []).append(wrong(r))
+    if len({x for g in groups.values() for x in g}) == 1:        # none or all: drawing again would give a range of zero width
+        n = len(groups)
+        exact = (0.0, 1 - 0.025 ** (1 / n))
+        return [0.0, 0.0, round(exact[1], 3)] if not wrong(rows[0]) else [1.0, round(1 - exact[1], 3), 1.0]
     groups, rng = list(groups.values()), np.random.default_rng(28)
     draws = [np.mean(sum((groups[i] for i in rng.integers(len(groups), size=len(groups))), [])) for _ in range(2000)]
     return [round(float(x), 3) for x in (np.mean(sum(groups, [])), *np.percentile(draws, [2.5, 97.5]))]

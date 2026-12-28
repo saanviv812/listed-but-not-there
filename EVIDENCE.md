@@ -27,5 +27,13 @@
 | Re-ranking gain 0.0022 (range -0.0067 to 0.0103), not used | `src/choose.py rerank`, `results/choices.json` | Practice |
 | 42.8% (0.4275) for the best trained method in the benchmark paper, same 4,234 questions and measure. My keyword score repeats theirs (0.1097 and 0.1083) | [arXiv 2607.02387](https://arxiv.org/abs/2607.02387) | Reported by the paper, not run here |
 | Quotes from NASA's tool: "often declare global coverage regardless of gaps" and "Agent seems to hallucinate data availability" | README and user guide of github.com/nasa/earthdata-mcp, read again on 28 December 2026 | Quoted |
-| Practice scores in "What worked": ten popular datasets 13.9%, old questions 48.4%, with description search 1.4 points more (0.0142), without the meaning part 0.7 points less (0.0072) | `src/choose.py`, `results/choices.json` | Practice |
+| Practice scores in step 1: live search 49.1% (0.4908), ten popular datasets 13.9%, old questions 48.4%, with description search 1.4 points more (0.0142), without the meaning part 0.7 points less (0.0072) | `src/choose.py`, `results/choices.json` | Practice |
 | Label check: 94 of 100 labels agreed, first suggestion 29 direct, 16 partly, 5 no. Labelled by AI models | `src/label_sheet.py`, `results/label_check.json` | 50 test questions, after the final test |
+| Counting only datasets with files: 40.3% (0.4026), the same ranking gives 49.7% (0.4968) before the check | `src/after_check.py`, `results/after_check.json` | Added after the final test, nothing changed |
+| Empty places in the first ten: 31.9% (13,503 of 42,340), after hiding DEPRECATED listings 6.1% (2,576), 23 hidden datasets have files | same | Same |
+| With empty versions swapped for live ones: 44.1% (0.4414) | `src/final_search.py`, `results/final_search.json` | Final |
+| Re-ranker tried on the search without old questions: 12.9% to 13.1% | `src/choose.py rerank`, `results/choices.json` | Practice |
+| One of 400 checks differs: 32 files, said "not listed" | `src/check_guardrail.py`, `results/guardrail.json` | 28 December 2026 |
+| Paper's own datasets: 33 of 50 direct | `src/label_sheet.py`, `results/label_check.json` | Labelled by AI models |
+| Agent pilot: 41 of 43 checked properly, 43 of 43 have files, 20 questions chosen to be hard | `src/score_agent.py`, `results/agent_pilot.json` | Pilot |
+| About 55 MB to download | `src/get_data.py`, size of the saved files | 27 December 2026 |

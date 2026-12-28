@@ -96,3 +96,12 @@ Pilot: 20 runs, 2 with a skipped or wrong check, so the main test goes on. All 4
 - One try for each of the 40 questions, not two. The free plan stopped at 500 calls for the day. The model runs at temperature 0, so a second try adds little.
 - The AI library is set to one attempt. By default it can repeat a failed call by itself, which uses the daily limit and adds hidden waiting to the measured time.
 - Order for the next day: main test, then the same agent with this project's tools, then the two safety tests.
+
+## Changed on 28 December 2026 after a separate review, before any main run was scored
+- The four main runs made before the hidden retries were switched off are run again, because their time may include hidden waiting.
+- "Enforced" is scored with all steps, "told" with the steps up to the first answer. The time of our own check counts only in "enforced".
+- With no case at all, the exact range is shown (0 of 40 gives 0 to 9%), and an ID that is not a dataset counts as a false claim.
+- For the agent with this project's tools, "has files" is true by design, so it is not a result. The results are fit, and then calls, time, tokens and cost.
+- Fit: the first three datasets that each run names. The labellers see the question, name, title and description from one source for both sides, and no ID, file count or source. "Direct" is shown for datasets and for questions with at least one.
+- The comparison is called "NASA's tools and instructions against this project's". NASA's text is long because it serves many tasks. The replies of NASA's tools are already shortened, which lowers their cost here. Missing questions are shown.
+- `src/after_check.py` was added after the final search test. It describes the same ranking and changes nothing in it.

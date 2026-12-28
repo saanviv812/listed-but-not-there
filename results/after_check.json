@@ -1,0 +1,20 @@
+{
+ "questions": 4234,
+ "recall_at_10_before_the_check": 0.4968,
+ "recall_at_10_only_with_files": 0.4026,
+ "first_ten": {
+  "places": 42340,
+  "files": 27376,
+  "no_files": 13503,
+  "not_returned": 1461
+ },
+ "first_ten_no_files_and_deprecated": 11422,
+ "first_ten_after_the_deprecated_filter": {
+  "places": 42340,
+  "files": 37893,
+  "no_files": 2576,
+  "not_returned": 1871
+ },
+ "deprecated_datasets": 489,
+ "deprecated_datasets_that_have_files": 23
+}
