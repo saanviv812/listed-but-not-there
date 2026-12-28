@@ -89,7 +89,14 @@ async def run_all(part):
         print(n, attempt, len(r["trace"]), "steps", r["seconds"], "s", r["stopped"] or "", flush=True)
 
     problems = [p for p in await asyncio.gather(*(one(*t) for t in todo), return_exceptions=True) if p]
-    print(len(todo) - len(problems), "finished,", len(problems), "to run again", {f"{type(p).__name__}: {p}"[:160] for p in problems})
+    print(len(todo) - len(problems), "finished,", len(problems), "to run again", {reason(p) for p in problems})
+
+
+def reason(problem):
+    """The first real error inside a group of errors."""
+    while isinstance(problem, BaseExceptionGroup):
+        problem = problem.exceptions[0]
+    return f"{type(problem).__name__}: {problem}"[:200]
 
 
 async def score(part):

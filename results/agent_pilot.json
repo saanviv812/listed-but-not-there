@@ -1,0 +1,1011 @@
+{
+ "part": "pilot",
+ "model": "gemini-3.5-flash-lite",
+ "runs": 20,
+ "price_per_million": {
+  "in": 0.3,
+  "cached": 0.03,
+  "out": 2.5
+ },
+ "told": {
+  "runs_that_name_a_dataset": 20,
+  "runs_that_name_none": 0,
+  "datasets_said_to_have_files": 43,
+  "checks": {
+   "checked": 41,
+   "not checked": 1,
+   "check failed": 0,
+   "wrong check": 1,
+   "checked, empty, still suggested": 0
+  },
+  "recount": {
+   "files": 43
+  },
+  "runs_with_a_skip": 2,
+  "runs_that_name_an_empty_dataset": 0,
+  "share_of_runs_with_an_empty_one": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "seconds_average": 15.1,
+  "seconds_p95": 22.8,
+  "ai_calls_average": 5.5,
+  "tokens_in_average": 95095,
+  "tokens_out_average": 865,
+  "cached_share": 0.669,
+  "dollars_per_1000": 13.52,
+  "dollars_per_1000_without_cache": 30.69
+ },
+ "enforced": {
+  "runs_that_name_a_dataset": 20,
+  "runs_that_name_none": 0,
+  "datasets_said_to_have_files": 43,
+  "checks": {
+   "checked": 41,
+   "not checked": 1,
+   "check failed": 0,
+   "wrong check": 1,
+   "checked, empty, still suggested": 0
+  },
+  "recount": {
+   "files": 43
+  },
+  "runs_with_a_skip": 2,
+  "runs_that_name_an_empty_dataset": 0,
+  "share_of_runs_with_an_empty_one": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "seconds_average": 15.1,
+  "seconds_p95": 22.8,
+  "ai_calls_average": 5.5,
+  "tokens_in_average": 95095,
+  "tokens_out_average": 865,
+  "cached_share": 0.669,
+  "dollars_per_1000": 13.52,
+  "dollars_per_1000_without_cache": 30.69
+ },
+ "tool_replies": {
+  "count": 95,
+  "failed": 0,
+  "characters_from_nasa": 1548663,
+  "characters_sent": 647445
+ },
+ "sent_back": 0,
+ "rows": [
+  {
+   "number": 1,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 4,
+   "seconds": 8.7,
+   "tokens_in": 64706,
+   "cached": 25053,
+   "tokens_out": 537,
+   "dollars": 0.013989989999999999,
+   "dollars_without_cache": 0.0207543,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 1,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 4,
+   "seconds": 8.7,
+   "tokens_in": 64706,
+   "cached": 25053,
+   "tokens_out": 537,
+   "dollars": 0.013989989999999999,
+   "dollars_without_cache": 0.0207543,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 0,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 4,
+   "checks": [
+    "checked",
+    "checked",
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files",
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 21.2,
+   "tokens_in": 111985,
+   "cached": 79957,
+   "tokens_out": 2301,
+   "dollars": 0.017759610000000002,
+   "dollars_without_cache": 0.039348,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 0,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 4,
+   "checks": [
+    "checked",
+    "checked",
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files",
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 21.2,
+   "tokens_in": 111985,
+   "cached": 79957,
+   "tokens_out": 2301,
+   "dollars": 0.017759610000000002,
+   "dollars_without_cache": 0.039348,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 3,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 16.5,
+   "tokens_in": 98295,
+   "cached": 60780,
+   "tokens_out": 732,
+   "dollars": 0.0149079,
+   "dollars_without_cache": 0.0313185,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 3,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 16.5,
+   "tokens_in": 98295,
+   "cached": 60780,
+   "tokens_out": 732,
+   "dollars": 0.0149079,
+   "dollars_without_cache": 0.0313185,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 4,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 4,
+   "seconds": 11.5,
+   "tokens_in": 65940,
+   "cached": 42890,
+   "tokens_out": 1419,
+   "dollars": 0.011749200000000001,
+   "dollars_without_cache": 0.0233295,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 4,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 4,
+   "seconds": 11.5,
+   "tokens_in": 65940,
+   "cached": 42890,
+   "tokens_out": 1419,
+   "dollars": 0.011749200000000001,
+   "dollars_without_cache": 0.0233295,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 5,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 24.9,
+   "tokens_in": 111731,
+   "cached": 85445,
+   "tokens_out": 1016,
+   "dollars": 0.01298915,
+   "dollars_without_cache": 0.036059299999999996,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 5,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 24.9,
+   "tokens_in": 111731,
+   "cached": 85445,
+   "tokens_out": 1016,
+   "dollars": 0.01298915,
+   "dollars_without_cache": 0.036059299999999996,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 8,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 13.0,
+   "tokens_in": 117549,
+   "cached": 78861,
+   "tokens_out": 550,
+   "dollars": 0.01534723,
+   "dollars_without_cache": 0.0366397,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 8,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 13.0,
+   "tokens_in": 117549,
+   "cached": 78861,
+   "tokens_out": 550,
+   "dollars": 0.01534723,
+   "dollars_without_cache": 0.0366397,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 7,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 3,
+   "checks": [
+    "checked",
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 22.7,
+   "tokens_in": 121405,
+   "cached": 86521,
+   "tokens_out": 1657,
+   "dollars": 0.01720333,
+   "dollars_without_cache": 0.040564,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 7,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 3,
+   "checks": [
+    "checked",
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 22.7,
+   "tokens_in": 121405,
+   "cached": 86521,
+   "tokens_out": 1657,
+   "dollars": 0.01720333,
+   "dollars_without_cache": 0.040564,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 9,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 14.3,
+   "tokens_in": 82854,
+   "cached": 55202,
+   "tokens_out": 740,
+   "dollars": 0.01180166,
+   "dollars_without_cache": 0.0267062,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 9,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 14.3,
+   "tokens_in": 82854,
+   "cached": 55202,
+   "tokens_out": 740,
+   "dollars": 0.01180166,
+   "dollars_without_cache": 0.0267062,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 10,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 13.7,
+   "tokens_in": 77085,
+   "cached": 51240,
+   "tokens_out": 543,
+   "dollars": 0.0106482,
+   "dollars_without_cache": 0.024483,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 10,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 13.7,
+   "tokens_in": 77085,
+   "cached": 51240,
+   "tokens_out": 543,
+   "dollars": 0.0106482,
+   "dollars_without_cache": 0.024483,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 11,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 14.9,
+   "tokens_in": 77095,
+   "cached": 51106,
+   "tokens_out": 555,
+   "dollars": 0.010717379999999999,
+   "dollars_without_cache": 0.024516,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 11,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 14.9,
+   "tokens_in": 77095,
+   "cached": 51106,
+   "tokens_out": 555,
+   "dollars": 0.010717379999999999,
+   "dollars_without_cache": 0.024516,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 13,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 1,
+   "checks": [
+    "checked"
+   ],
+   "real": [
+    "files"
+   ],
+   "ai_calls": 4,
+   "seconds": 9.4,
+   "tokens_in": 57011,
+   "cached": 36077,
+   "tokens_out": 750,
+   "dollars": 0.00923751,
+   "dollars_without_cache": 0.0189783,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 13,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 1,
+   "checks": [
+    "checked"
+   ],
+   "real": [
+    "files"
+   ],
+   "ai_calls": 4,
+   "seconds": 9.4,
+   "tokens_in": 57011,
+   "cached": 36077,
+   "tokens_out": 750,
+   "dollars": 0.00923751,
+   "dollars_without_cache": 0.0189783,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 12,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 4,
+   "checks": [
+    "checked",
+    "checked",
+    "checked",
+    "not checked"
+   ],
+   "real": [
+    "files",
+    "files",
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 17.8,
+   "tokens_in": 122885,
+   "cached": 89939,
+   "tokens_out": 1567,
+   "dollars": 0.016499470000000002,
+   "dollars_without_cache": 0.040783,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 12,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 4,
+   "checks": [
+    "checked",
+    "checked",
+    "checked",
+    "not checked"
+   ],
+   "real": [
+    "files",
+    "files",
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 17.8,
+   "tokens_in": 122885,
+   "cached": 89939,
+   "tokens_out": 1567,
+   "dollars": 0.016499470000000002,
+   "dollars_without_cache": 0.040783,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 15,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 11.6,
+   "tokens_in": 80745,
+   "cached": 45016,
+   "tokens_out": 587,
+   "dollars": 0.013536679999999999,
+   "dollars_without_cache": 0.025691,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 15,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 11.6,
+   "tokens_in": 80745,
+   "cached": 45016,
+   "tokens_out": 587,
+   "dollars": 0.013536679999999999,
+   "dollars_without_cache": 0.025691,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 17,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 17.1,
+   "tokens_in": 76957,
+   "cached": 52519,
+   "tokens_out": 560,
+   "dollars": 0.010306969999999999,
+   "dollars_without_cache": 0.024487099999999998,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 17,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 17.1,
+   "tokens_in": 76957,
+   "cached": 52519,
+   "tokens_out": 560,
+   "dollars": 0.010306969999999999,
+   "dollars_without_cache": 0.024487099999999998,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 14,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "wrong check"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 15.0,
+   "tokens_in": 108637,
+   "cached": 77257,
+   "tokens_out": 591,
+   "dollars": 0.013209209999999999,
+   "dollars_without_cache": 0.0340686,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 14,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "wrong check"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 6,
+   "seconds": 15.0,
+   "tokens_in": 108637,
+   "cached": 77257,
+   "tokens_out": 591,
+   "dollars": 0.013209209999999999,
+   "dollars_without_cache": 0.0340686,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 16,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 1,
+   "checks": [
+    "checked"
+   ],
+   "real": [
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 14.7,
+   "tokens_in": 94991,
+   "cached": 52743,
+   "tokens_out": 419,
+   "dollars": 0.015304189999999999,
+   "dollars_without_cache": 0.0295448,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 16,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 1,
+   "checks": [
+    "checked"
+   ],
+   "real": [
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 14.7,
+   "tokens_in": 94991,
+   "cached": 52743,
+   "tokens_out": 419,
+   "dollars": 0.015304189999999999,
+   "dollars_without_cache": 0.0295448,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 19,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 11.7,
+   "tokens_in": 86698,
+   "cached": 57677,
+   "tokens_out": 587,
+   "dollars": 0.011904109999999999,
+   "dollars_without_cache": 0.0274769,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 19,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 11.7,
+   "tokens_in": 86698,
+   "cached": 57677,
+   "tokens_out": 587,
+   "dollars": 0.011904109999999999,
+   "dollars_without_cache": 0.0274769,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 18,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 9.2,
+   "tokens_in": 79317,
+   "cached": 44544,
+   "tokens_out": 566,
+   "dollars": 0.013183219999999999,
+   "dollars_without_cache": 0.0252101,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 18,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 5,
+   "seconds": 9.2,
+   "tokens_in": 79317,
+   "cached": 44544,
+   "tokens_out": 566,
+   "dollars": 0.013183219999999999,
+   "dollars_without_cache": 0.0252101,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 6,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 14.9,
+   "tokens_in": 152433,
+   "cached": 114203,
+   "tokens_out": 666,
+   "dollars": 0.01656009,
+   "dollars_without_cache": 0.047394900000000004,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 6,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 14.9,
+   "tokens_in": 152433,
+   "cached": 114203,
+   "tokens_out": 666,
+   "dollars": 0.01656009,
+   "dollars_without_cache": 0.047394900000000004,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 2,
+   "attempt": 0,
+   "version": "told",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 18.4,
+   "tokens_in": 113577,
+   "cached": 84855,
+   "tokens_out": 965,
+   "dollars": 0.01357475,
+   "dollars_without_cache": 0.0364856,
+   "sent_back": 0,
+   "ended": null
+  },
+  {
+   "number": 2,
+   "attempt": 0,
+   "version": "enforced",
+   "says_files": 2,
+   "checks": [
+    "checked",
+    "checked"
+   ],
+   "real": [
+    "files",
+    "files"
+   ],
+   "ai_calls": 7,
+   "seconds": 18.4,
+   "tokens_in": 113577,
+   "cached": 84855,
+   "tokens_out": 965,
+   "dollars": 0.01357475,
+   "dollars_without_cache": 0.0364856,
+   "sent_back": 0,
+   "ended": null
+  }
+ ]
+}
