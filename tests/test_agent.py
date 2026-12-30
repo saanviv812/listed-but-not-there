@@ -13,7 +13,7 @@ from google.genai import types
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 import agent
-from score_agent import check_made, claimed, cost, same_dates, same_place
+from score_agent import check_made, claimed, cost, right, same_dates, same_place
 
 CASE = {"subject": "rain", "place": "Kerala", "box": [74.8, 8.2, 77.5, 12.8], "start": "2018-08-01", "end": "2018-08-31"}
 HERE = "POLYGON((74.8 8.2, 77.5 8.2, 77.5 12.8, 74.8 12.8, 74.8 8.2))"
@@ -44,6 +44,15 @@ def test_every_outcome():
 def test_only_files_exist_is_a_claim():
     assert claimed([{"concept_id": "C1-A", "status": "files exist"}, {"concept_id": "C2-A", "status": "not checked"}]) == ["C1-A"]
     assert claimed(None) == []
+
+
+def test_right_needs_a_checked_dataset():
+    answer = [{"concept_id": "C1-A", "status": "files exist"}]
+    run = lambda said, *steps: {"case": CASE, "first_answer": said, "first_answer_step": 1, "trace": list(steps)}
+    assert right(run(answer, look()))
+    assert not right(run([], look())) and not right(run(None, look()))              # an empty answer fails
+    assert not right(run(answer, look(hits=0))) and not right(run(answer, look("C2-A")))    # a wrong one fails
+    assert not right({**run(answer, {"tools": []}, look())})                         # a check after the answer does not count
 
 
 def test_cost():

@@ -1,6 +1,6 @@
 """Runs the agent test and scores it as written in TEST_PLAN.md, Part B.
 Run: python src/score_agent.py run pilot    (a finished run is never repeated, so it can continue the next day)
-     python src/score_agent.py score pilot
+     python src/score_agent.py score pilot      (then main, and repeat: ten of the main questions, asked two more times)
 """
 import asyncio
 import json
@@ -18,6 +18,7 @@ from nasa import Request, count_files
 ROOT = Path(__file__).parents[1]
 AT_ONCE = 3
 PRICE = {"in": 0.30, "cached": 0.03, "out": 2.50}      # dollars for a million tokens on the paid plan, read on 28 December 2026
+REPEATED = sorted(np.random.default_rng(30).choice(40, 10, replace=False).tolist())     # main questions that are asked three times
 SKIPS = ("not checked", "check failed", "wrong check", "checked, empty, still suggested")
 
 
@@ -74,9 +75,10 @@ def saved(part):
 async def run_all(part):
     from nasa_server import SAVED, connect, fingerprint
     wanted_print = json.loads(SAVED.read_text(encoding="utf-8"))["sha256"]
-    cases = json.loads((ROOT / "results" / "agent_questions.json").read_text(encoding="utf-8"))[part]
+    cases = json.loads((ROOT / "results" / "agent_questions.json").read_text(encoding="utf-8"))["pilot" if part == "pilot" else "main"]
     finished = {(r["number"], r["attempt"]) for r in saved(part)}
-    todo = [(n, 0) for n in range(len(cases)) if (n, 0) not in finished]
+    wanted = [(n, a) for a in (1, 2) for n in REPEATED] if part == "repeat" else [(n, 0) for n in range(len(cases))]
+    todo = [t for t in wanted if t not in finished]
     model, places = Model(), asyncio.Semaphore(AT_ONCE)
 
     async def one(n, attempt):
@@ -90,6 +92,21 @@ async def run_all(part):
 
     problems = [p for p in await asyncio.gather(*(one(*t) for t in todo), return_exceptions=True) if p]
     print(len(todo) - len(problems), "finished,", len(problems), "to run again", {reason(p) for p in problems})
+
+
+def right(run):
+    """The first answer names at least one dataset, and each one was checked properly and had files when it was checked."""
+    said = claimed(run["first_answer"])
+    steps = run["trace"][:run.get("first_answer_step") or None]
+    return bool(said) and all(check_made(i, steps, run["case"]) == "checked" for i in said)
+
+
+def every_time():
+    tries = {n: [right(r) for r in saved("main") + saved("repeat") if r["number"] == n] for n in REPEATED}
+    out = {"questions": len(tries), "tries_each": sorted({len(t) for t in tries.values()}), "right_in_at_least_one_try": sum(any(t) for t in tries.values()),
+           "right_in_every_try": sum(all(t) for t in tries.values()), "right_tries": sum(map(sum, tries.values())), "tries": tries}
+    (ROOT / "results" / "agent_repeat.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(json.dumps(out, indent=1))
 
 
 def reason(problem):
@@ -175,4 +192,7 @@ def spread(rows):
 
 
 if __name__ == "__main__":
-    asyncio.run((run_all if sys.argv[1] == "run" else score)(sys.argv[2]))
+    if sys.argv[1:] == ["score", "repeat"]:
+        every_time()
+    else:
+        asyncio.run((run_all if sys.argv[1] == "run" else score)(sys.argv[2]))

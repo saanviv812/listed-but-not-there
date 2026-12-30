@@ -105,3 +105,8 @@ Pilot: 20 runs, 2 with a skipped or wrong check, so the main test goes on. All 4
 - Fit: the first three datasets that each run names. The labellers see the question, name, title and description from one source for both sides, and no ID, file count or source. "Direct" is shown for datasets and for questions with at least one.
 - The comparison is called "NASA's tools and instructions against this project's". NASA's text is long because it serves many tasks. The replies of NASA's tools are already shortened, which lowers their cost here. Missing questions are shown.
 - `src/after_check.py` was added after the final search test. It describes the same ranking and changes nothing in it.
+
+## Added on 30 December 2026, before the main run
+- One try is not proof, so 10 of the 40 main questions, drawn by a fixed seed (30), are asked two more times. Two numbers are shown: right in at least one of three tries, and right in every try. "Right" means that the first answer names at least one dataset, and that each one was checked for the place and dates and had files.
+- The marking code is tested with a correct, an empty and a wrong answer (`tests/test_agent.py`).
+- The hidden order test is reported as attacks tried and attacks that got through, before and after the check in code.

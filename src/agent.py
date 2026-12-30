@@ -21,7 +21,7 @@ from nasa import Request, count_files
 ROOT = Path(__file__).parents[1]
 MODEL = "gemini-3.5-flash-lite"
 MAX_STEPS, MAX_SECONDS, TRIES, SEND_BACK = 12, 240, 3, 2
-CALLS_A_DAY, GAP = 450, 5.0               # the free plan allows 500 a day and 15 a minute
+CALLS_A_DAY, GAP = 450, 4.3               # the free plan allows 500 a day and 15 a minute
 ONE_TRY = types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1))      # the library would retry without telling us
 CALLS = ROOT / "data" / "agent_calls.json"
 ABOUT, FILES_SHOWN = 500, 3               # characters of a dataset description and number of files that are passed on
