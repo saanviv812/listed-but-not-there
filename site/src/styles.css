@@ -46,7 +46,7 @@
 .squares{height:158px}.ways{height:180px}.ways rect{clip-path:inset(0 round 0 4px 4px 0);transition:filter .3s}.ways rect:hover{filter:brightness(1.18)}.ways rect:focus-visible{clip-path:none}
 .box{background:#fff;border-radius:12px;box-shadow:var(--lift);padding:10px 14px;font-size:14px;color:var(--text-3);display:block;white-space:nowrap}.box b{display:block;color:var(--ink);font-weight:500;font-size:16px}
 .code{margin:0 0 20px}
-footer .page{padding-top:0;padding-bottom:48px;font-size:14px;color:var(--text-3)}footer .page::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:28px}footer p{max-width:72ch}
+footer .page{padding-top:0;padding-bottom:48px;font-size:14px;color:var(--text-3)}footer .page::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:28px}footer p{max-width:62ch}
 
 @media(max-width:1280px){.ask{grid-template-columns:minmax(0,1fr) 180px 194px auto}}
 @media(max-width:1000px){.top{padding-top:12px}.ask{grid-template-columns:1fr 1fr auto}.ask label:first-child{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}.ask label:nth-child(2){border-left:0}.ask .button{height:48px}}

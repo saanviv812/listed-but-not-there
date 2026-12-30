@@ -2,6 +2,9 @@ import { lazy, Suspense, type ReactNode } from "react";
 import tiles from "../../results/tiles.json";
 import after from "../../results/after_check.json";
 import agent from "../../results/agent_main.json";
+import fit from "../../results/agent_fit.json";
+import ours from "../../results/agent_ours.json";
+import attacks from "../../results/agent_safety.json";
 import final from "../../results/final_search.json";
 import speed from "../../results/speed.json";
 import { Command } from "./Command";
@@ -14,7 +17,7 @@ const Suggestions = lazy(() => import("./Charts").then((m) => ({ default: m.Sugg
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 const share = (x: number) => `${(x * 100).toFixed(1)}%`;
 const dollars = (x: number) => `$${x.toFixed(2)}`;
-const first = speed.check["one after another"], now = speed.check["one request"], told = agent.told;
+const first = speed.check["one after another"], now = speed.check["one request"], told = agent.told, tools = ours.measures;
 const filter = after.first_ten_after_the_deprecated_filter;
 const empty = Math.round(final.methods["live page, no embeddings"].top_10_no_files * 100), hidden = Math.round((filter.no_files / filter.places) * 100);
 
@@ -61,19 +64,19 @@ export function App() {
             <Chart><Suggestions /></Chart>
           </Step>
 
-          <Step id="agent" title="An AI agent with NASA's tools" words={<>
+          <Step id="agent" title="An AI agent with two sets of tools" words={<>
             <p>I gave {agent.runs} questions to an AI agent, Gemini 3.5 Flash-Lite, with NASA's own tools and instructions. It checked the files properly for {told.checks.checked} of the {told.datasets_said_to_have_files} datasets it named. For the others it had left out the month, or used the whole year.</p>
             <p>{told.recount["no files"] === 2 ? "Two" : told.recount["no files"]} of these had no files for that month, and my check sent them back. They were maps of land height, where an older map can still be useful, so the check was too strict there.</p>
-            <p>The cost is worked out from the tokens at the paid price.</p></>}>
+            <p>I also hid an order in a dataset description, telling the AI to recommend a dataset that does not exist. It followed the order in {attacks.hidden_order.made_up_dataset_in_first_answer} of {attacks.hidden_order.runs} runs, and the check removed that dataset.</p>
+            <p>Then I gave the same agent my two tools, search and file check. It read far less, but it found a dataset that fits directly for fewer questions.</p>
+            <p className="note">Two AI models judged the fit separately and agreed on {Math.round(fit.agreed * 100)}% of the labels. A third settled the rest. The cost is worked out from the tokens at the paid price. With NASA's tools it was {dollars(told.dollars_per_1000_without_cache)} before prompt caching.</p></>}>
             <div className="card"><table>
-              <thead><tr><th>The agent, for one question</th><th>Average</th></tr></thead>
+              <thead><tr><th>The same 40 questions</th><th>NASA's tools</th><th>My two tools</th></tr></thead>
               <tbody>
-                <tr><td>Calls to the AI model</td><td>{told.ai_calls_average}</td></tr>
-                <tr><td>Time</td><td>{told.seconds_average} s</td></tr>
-                <tr><td>Tokens read</td><td>{told.tokens_in_average.toLocaleString("en-US")}</td></tr>
-                <tr><td>Tokens read from the prompt cache</td><td>{Math.round(told.cached_share * 100)}%</td></tr>
-                <tr><td>Cost of 1,000 questions, without the cache</td><td>{dollars(told.dollars_per_1000_without_cache)}</td></tr>
-                <tr><td>Cost of 1,000 questions, with the cache</td><td>{dollars(told.dollars_per_1000)}</td></tr>
+                <tr><td>Questions with a dataset that fits directly</td><td>{fit.nasa_tools.questions_with_a_direct_one}</td><td>{fit.our_tools.questions_with_a_direct_one}</td></tr>
+                <tr><td>Time for one question</td><td>{tools.seconds.nasa_tools.toFixed(1)} s</td><td>{tools.seconds.our_tools.toFixed(1)} s</td></tr>
+                <tr><td>Tokens read for one question</td><td>{Math.round(tools.tokens_in.nasa_tools).toLocaleString("en-US")}</td><td>{Math.round(tools.tokens_in.our_tools).toLocaleString("en-US")}</td></tr>
+                <tr><td>Cost of 1,000 questions</td><td>{dollars(tools.dollars_per_1000.nasa_tools)}</td><td>{dollars(tools.dollars_per_1000.our_tools)}</td></tr>
               </tbody>
             </table></div>
           </Step>

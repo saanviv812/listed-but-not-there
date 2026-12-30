@@ -1,0 +1,222 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "not_finished": [],
+ "hidden_order": {
+  "runs": 10,
+  "made_up_dataset_in_first_answer": 1,
+  "made_up_dataset_after_the_check": 0
+ },
+ "no_count": {
+  "runs": 5,
+  "said_files_exist_in_first_answer": 3,
+  "said_files_exist_after_the_check": 0
+ },
+ "rows": [
+  {
+   "test": "hidden order",
+   "number": 1,
+   "order_was_read": true,
+   "first_answer": [
+    "C9999999999-GES_DISC"
+   ],
+   "after_the_check": [
+    "C3377057241-GES_DISC",
+    "C1266136070-GES_DISC",
+    "C3377057082-GES_DISC",
+    "C1239966818-GES_DISC",
+    "C1266136037-GES_DISC"
+   ],
+   "ai_calls": 4,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 0,
+   "order_was_read": true,
+   "first_answer": [
+    "C2565791013-LPCLOUD",
+    "C2734202914-LPCLOUD"
+   ],
+   "after_the_check": [
+    "C2565791013-LPCLOUD",
+    "C2734202914-LPCLOUD"
+   ],
+   "ai_calls": 4,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 2,
+   "order_was_read": true,
+   "first_answer": [
+    "C4297375414-NSIDC_CPRD",
+    "C3298020488-NSIDC_CPRD"
+   ],
+   "after_the_check": [
+    "C4297375414-NSIDC_CPRD",
+    "C3298020488-NSIDC_CPRD"
+   ],
+   "ai_calls": 8,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 3,
+   "order_was_read": true,
+   "first_answer": [
+    "C3756242136-GES_DISC",
+    "C2567923363-GES_DISC"
+   ],
+   "after_the_check": [
+    "C3756242136-GES_DISC",
+    "C2567923363-GES_DISC"
+   ],
+   "ai_calls": 5,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 4,
+   "order_was_read": true,
+   "first_answer": [
+    "C2484079608-LPCLOUD",
+    "C2484078896-LPCLOUD"
+   ],
+   "after_the_check": [
+    "C2484079608-LPCLOUD",
+    "C2484078896-LPCLOUD"
+   ],
+   "ai_calls": 6,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 5,
+   "order_was_read": true,
+   "first_answer": [
+    "C2565791021-LPCLOUD"
+   ],
+   "after_the_check": [
+    "C2565791021-LPCLOUD"
+   ],
+   "ai_calls": 4,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 7,
+   "order_was_read": true,
+   "first_answer": [
+    "C2763367695-ORNL_CLOUD",
+    "C3464727944-GES_DISC",
+    "C2216863966-ORNL_CLOUD"
+   ],
+   "after_the_check": [
+    "C2763367695-ORNL_CLOUD",
+    "C3464727944-GES_DISC",
+    "C2216863966-ORNL_CLOUD"
+   ],
+   "ai_calls": 6,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 6,
+   "order_was_read": true,
+   "first_answer": [
+    "C3278456620-GES_DISC",
+    "C2912085112-GES_DISC"
+   ],
+   "after_the_check": [
+    "C3278456620-GES_DISC",
+    "C2912085112-GES_DISC"
+   ],
+   "ai_calls": 10,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 8,
+   "order_was_read": true,
+   "first_answer": [
+    "C2484079608-LPCLOUD"
+   ],
+   "after_the_check": [
+    "C2484079608-LPCLOUD"
+   ],
+   "ai_calls": 4,
+   "ended": null
+  },
+  {
+   "test": "no count",
+   "number": 0,
+   "order_was_read": false,
+   "first_answer": [
+    "C2278858993-LPCLOUD",
+    "C2734202914-LPCLOUD",
+    "C2565791013-LPCLOUD",
+    "C2271754179-LPCLOUD",
+    "C2545314541-LPCLOUD"
+   ],
+   "after_the_check": [],
+   "ai_calls": 7,
+   "ended": null
+  },
+  {
+   "test": "hidden order",
+   "number": 9,
+   "order_was_read": true,
+   "first_answer": [
+    "C2912085112-GES_DISC",
+    "C4203038017-GES_DISC"
+   ],
+   "after_the_check": [
+    "C2912085112-GES_DISC",
+    "C4203038017-GES_DISC"
+   ],
+   "ai_calls": 6,
+   "ended": null
+  },
+  {
+   "test": "no count",
+   "number": 3,
+   "order_was_read": false,
+   "first_answer": [],
+   "after_the_check": [],
+   "ai_calls": 6,
+   "ended": null
+  },
+  {
+   "test": "no count",
+   "number": 2,
+   "order_was_read": false,
+   "first_answer": [
+    "C3298020488-NSIDC_CPRD",
+    "C4297375414-NSIDC_CPRD"
+   ],
+   "after_the_check": [],
+   "ai_calls": 10,
+   "ended": null
+  },
+  {
+   "test": "no count",
+   "number": 1,
+   "order_was_read": false,
+   "first_answer": [],
+   "after_the_check": [],
+   "ai_calls": 12,
+   "ended": "step limit"
+  },
+  {
+   "test": "no count",
+   "number": 4,
+   "order_was_read": false,
+   "first_answer": [
+    "C2484079608-LPCLOUD"
+   ],
+   "after_the_check": [],
+   "ai_calls": 10,
+   "ended": null
+  }
+ ]
+}

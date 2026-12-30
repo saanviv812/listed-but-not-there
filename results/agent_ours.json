@@ -1,0 +1,107 @@
+{
+ "questions": 40,
+ "missing": {
+  "nasa_tools": 0,
+  "our_tools": 0
+ },
+ "measures": {
+  "ai_calls": {
+   "nasa_tools": 5.12,
+   "our_tools": 2.58,
+   "difference": -2.55,
+   "range": [
+    -3.02,
+    -2.05
+   ],
+   "p95": [
+    7.0,
+    4.05
+   ]
+  },
+  "seconds": {
+   "nasa_tools": 25.53,
+   "our_tools": 12.64,
+   "difference": -12.9,
+   "range": [
+    -17.73,
+    -8.23
+   ],
+   "p95": [
+    43.67,
+    32.63
+   ]
+  },
+  "tokens_in": {
+   "nasa_tools": 90870.98,
+   "our_tools": 4361.2,
+   "difference": -86509.78,
+   "range": [
+    -95190.04,
+    -77901.31
+   ],
+   "p95": [
+    136788.95,
+    10040.35
+   ]
+  },
+  "tokens_out": {
+   "nasa_tools": 830.0,
+   "our_tools": 222.82,
+   "difference": -607.17,
+   "range": [
+    -706.73,
+    -510.05
+   ],
+   "p95": [
+    1453.25,
+    374.9
+   ]
+  },
+  "dollars_per_1000": {
+   "nasa_tools": 14.98,
+   "our_tools": 1.85,
+   "difference": -13.13,
+   "range": [
+    -14.4,
+    -11.91
+   ],
+   "p95": [
+    21.64,
+    3.95
+   ]
+  },
+  "dollars_per_1000_without_cache": {
+   "nasa_tools": 29.34,
+   "our_tools": 1.87,
+   "difference": -27.47,
+   "range": [
+    -30.16,
+    -24.83
+   ],
+   "p95": [
+    43.42,
+    3.95
+   ]
+  },
+  "datasets": {
+   "nasa_tools": 2.15,
+   "our_tools": 2.52,
+   "difference": 0.38,
+   "range": [
+    -0.08,
+    0.85
+   ],
+   "p95": [
+    3.0,
+    5.0
+   ]
+  }
+ },
+ "our_tools_recount": {
+  "files": 101
+ },
+ "runs_that_name_none": {
+  "nasa_tools": 0,
+  "our_tools": 3
+ }
+}
