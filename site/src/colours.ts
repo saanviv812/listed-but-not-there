@@ -1,2 +1,2 @@
-// The charts and the globe need plain values. They are the same as in styles.css.
-export const FILES = "#4fd89a", EMPTY = "#8fa3ae", QUIET = "#3d5462", GREEN = "#0a7d4f", GREY = "#a9b6b4", INK = "#101d24";
+// The charts and the globe need plain values. They are the same as in shared.css.
+export const DEEP = "#3f6d17", OTHER = "#8a8a8a", OFF = "#e3e3e3", ACCENT = "#a8d672", INK = "#1f1f1f", TEXT_3 = "#5a5a5a";

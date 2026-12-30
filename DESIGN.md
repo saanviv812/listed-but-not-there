@@ -1,38 +1,39 @@
 # Design
 
-**Question the page answers:** is the data really there?
-**Reader:** someone who has never heard of a NASA dataset. They give the page a few seconds, and one minute if it is clear.
+**Question the page answers:** does NASA have files for what I want to study, at this place, in this month?
+**Visitor:** a recruiter or an engineer with about a minute and no background in satellite data. In that minute they should see one dataset with files, one without, and try a question of their own.
 
-## What went wrong in the first version
-It opened with two Earths, "version 061" and official NASA titles. A new visitor could not tell what a dataset was, why a version mattered or what to do. The new version explains the problem in three short sentences, shows it, and then lets the visitor try it.
-
-## Reference
-Type, spacing, corners, buttons, cards and the rhythm of full-width sections follow `design-md/apple/DESIGN.md`. The colours are changed for this subject. SF Pro is used on Apple devices and Inter where the system has no font of its own.
-
-## Order of the page
-1. The problem in plain words, with one example on two globes.
-2. Try it, with ready examples and an own question.
-3. How it works, in four steps.
-4. Why the check matters.
-5. What helped the search most.
-6. Speed, credits.
-
-## Colours, from Earth seen from space
-| Token | Value | Use |
+## What I looked at (30 December 2026)
+| Page | What I noticed | Used here |
 |---|---|---|
-| `--night` | `#08202e` | dark sections |
-| `--bar` | `#03121b` | top bar |
-| `--canvas`, `--soft` | `#ffffff`, `#f2f6f4` | light sections |
-| `--ink`, `--muted` | `#101d24`, `#56666f` | text |
-| `--primary` | `#0a7d4f` | links, main button, "files are there" on light |
-| `--primary-on-dark` | `#4fd89a` | the same on dark |
+| NASA Earthdata Search | List on the left, map on the right, number of files in every row. It opens with a tour in front of a full filter panel | List beside a map, and the file count first in each row. No tour and no filters |
+| Copernicus Browser | The map fills the screen, and a login box covers it at first | Large map. Nothing in front of it |
+| Airtable, from the awesome-design-md notes | Calm layout around dense information | Few lines, much white space |
 
-Green is the one accent. In a picture or a card it means that files are there. An empty dataset is a dashed outline or grey, and always has words beside it.
+## Three layouts
+A. Question on top, list on the left, map on the right. B. Two Earths on the first screen, search below. C. One row for each dataset and one box for each year.
+A separate designer, who did not know which one I liked, chose A. It states the job, shows files and no files in one view, and the map makes a file something one can see. B pushed the tool down, so its two Earths moved into the story. C needs a legend and does not fit a phone.
 
-## Pictures
-- **Globes:** `react-globe.gl` on `three`. Every green tile is the real outline of one file, from NASA's catalogue (`src/tiles.py`). The version with no files is a bare wire frame. A flat drawing takes its place where 3D is not available.
-- **Squares:** `@nivo/waffle`. One square is one suggestion, so 111 of 200 can be seen and not only read.
-- **Bars:** `@nivo/bar`, for the three ways of searching.
+## The page
+1. Name, title, one sentence, and the question box with place and month.
+2. The answer. Rows with files, then rows that are listed but have no files. The chosen row is drawn on the map: every green shape is the real outline of a file. A dataset with no files makes the map pale and empty.
+3. The story in steps. Words on the left, picture or table on the right.
 
-## Dataset names
-NASA's titles are kept in small text. Above them, `site/src/plain.ts` writes in plain words what the dataset measures. It is a list of rules on the title, and a title with no match keeps its official name.
+It opens with a saved answer, with its date, because a live one takes a few seconds. Pressing Search asks NASA again.
+
+A menu on the left lists the parts of the page and marks the one being read. On a tablet and a phone a button opens it.
+
+On a phone the map comes first and stays at the top while the list scrolls, so tapping a row shows at once what changes.
+
+## Colours and parts
+Titles in Soft Joint Sans, other text in Google Sans Flex. White, greys and black, with leaf green (`#a8d672`, `#f2f8e9`, `#3f6d17`). Green always means that files are there. "No files" is in red words and never only a colour. Shared parts are in `site/src/shared.css`, and the parts of this page are in `site/src/styles.css`.
+
+The mark is four tiles, three filled and one dashed: listed, but not there.
+
+## Pictures and charts
+- Map: NASA GIBS satellite picture, with outlines from NASA's catalogue, drawn in SVG (`PlaceMap.tsx`).
+- Two Earths: `react-globe.gl`. Each tile is one real file (`src/tiles.py`).
+- Squares and bars: Nivo. No hover box on the bars, because the value is already written.
+
+## Where I left a rule
+- The place on the map is a dashed box and not the exact border, because the search itself uses a box.

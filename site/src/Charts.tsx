@@ -1,68 +1,73 @@
+import type { ReactNode } from "react";
 import { ResponsiveBar } from "@nivo/bar";
 import { ResponsiveWaffle } from "@nivo/waffle";
-import guardrail from "../../results/guardrail.json";
 import final from "../../results/final_search.json";
-import { EMPTY, FILES, GREEN, GREY, INK, QUIET } from "./colours";
+import guardrail from "../../results/guardrail.json";
+import { DEEP, INK, OFF, OTHER } from "./colours";
 
-const font = 'system-ui, -apple-system, "Inter Variable", sans-serif';
+type Card = { title: string; note: string; source: string; head: string[]; rows: (string | number)[][]; colours?: [string, string][]; children: ReactNode };
+function Chart({ title, note, source, head, rows, colours, children }: Card) {
+  return (
+    <figure className="chart">
+      <figcaption><h3>{title}</h3><p>{note}</p></figcaption>
+      {colours && <div className="key">{colours.map(([name, c]) => <span key={name}><i style={{ "--c": c } as React.CSSProperties} />{name}</span>)}</div>}
+      <div className="plot">{children}</div>
+      <p className="source">{source}</p>
+      <details><summary>See the numbers as a table</summary><div><table>
+        <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => <tr key={r[0]}>{r.map((v, i) => <td key={i}>{v}</td>)}</tr>)}</tbody>
+      </table></div></details>
+    </figure>
+  );
+}
+const Box = ({ big, small }: { big: string; small: string }) => <span className="box"><b>{big}</b>{small}</span>;
+
 const before = guardrail.without_guardrail, after = guardrail.with_guardrail;
+const PARTS = [
+  { id: "a", label: "Files are there", value: before.files, color: DEEP },
+  { id: "b", label: "Listed, but no files", value: before.no_files, color: OTHER },
+  { id: "c", label: "Does not cover this place or month", value: before.not_listed_for_this, color: OFF },
+];
+const Squares = ({ parts, label }: { parts: typeof PARTS; label: string }) => (
+  <div className="squares" role="img" aria-label={label} tabIndex={0}>
+    <ResponsiveWaffle data={parts} total={before.suggestions} rows={10} columns={20} padding={3} fillDirection="right" borderRadius={2}
+      colors={{ datum: "color" }} emptyColor="#ffffff" emptyOpacity={1} animate={false} tooltip={({ data }) => <Box big={String(data.value)} small={data.label} />} />
+  </div>
+);
 
-function Squares({ parts, label }: { parts: { id: string; label: string; value: number; color: string }[]; label: string }) {
-  return (
-    <div className="squares" role="img" aria-label={label}>
-      <ResponsiveWaffle
-        data={parts} total={before.suggestions} rows={10} columns={20} padding={3} fillDirection="right" borderRadius={3}
-        colors={{ datum: "color" }} emptyColor="#173443" emptyOpacity={1} motionConfig="gentle"
-        tooltip={({ data }) => <span className="tip">{data.label}: {data.value}</span>}
-      />
-    </div>
-  );
-}
-
-export function Suggestions() {
-  return (
+export const Suggestions = () => (
+  <Chart title={`Without the check, ${before.files} of ${before.suggestions} suggestions had files`}
+    note="Each small square is one suggested dataset, for one place and one month." colours={PARTS.map((p) => [p.label, p.color])}
+    source="40 practice questions, first five suggestions each. A script chose the place and month. NASA's catalogue, 28 December 2026."
+    head={["Suggestions", "Without the check", "With the check"]}
+    rows={[[PARTS[0].label, before.files, after.recounted_with_files], [PARTS[1].label, before.no_files, after.recounted_no_files], [PARTS[2].label, before.not_listed_for_this, 0], ["All", before.suggestions, after.suggestions]]}>
     <div className="pair">
-      <section>
-        <h3>Without the check</h3>
-        <p><b className="big">{before.files} of {before.suggestions}</b> had files for that place and month</p>
-        <Squares label={`${before.files} had files, ${before.no_files} were listed but empty, ${before.not_listed_for_this} did not cover the place or month`} parts={[
-          { id: "a", label: "Files are there", value: before.files, color: FILES },
-          { id: "b", label: "Listed, but empty", value: before.no_files, color: EMPTY },
-          { id: "c", label: "Does not cover this place or month", value: before.not_listed_for_this, color: QUIET }]} />
-      </section>
-      <section>
-        <h3>With the check</h3>
-        <p><b className="big">{after.recounted_with_files} of {after.suggestions}</b> had files for that place and month</p>
-        <Squares label={`${after.recounted_with_files} suggestions, all with files`} parts={[
-          { id: "a", label: "Files are there", value: after.recounted_with_files, color: FILES }]} />
-      </section>
-      <ul className="legend">
-        <li><i style={{ background: FILES }} />Files are there</li>
-        <li><i style={{ background: EMPTY }} />Listed, but empty ({before.no_files})</li>
-        <li><i style={{ background: QUIET }} />Does not cover this place or month ({before.not_listed_for_this})</li>
-      </ul>
+      <div><p><b className="title">{before.files} of {before.suggestions}</b>without the check</p>
+        <Squares parts={PARTS} label={`${before.files} had files, ${before.no_files} had none, ${before.not_listed_for_this} did not cover the place or month`} /></div>
+      <div><p><b className="title">{after.recounted_with_files} of {after.suggestions}</b>with the check</p>
+        <Squares parts={[{ ...PARTS[0], value: after.recounted_with_files }]} label={`${after.suggestions} suggestions, all with files`} /></div>
     </div>
-  );
-}
+  </Chart>
+);
 
 const share = (x: number) => Math.round(x * 1000) / 10;
-const BARS = [
-  { way: "My search", found: share(final.methods["live page, no embeddings"].recall_at_10) },
-  { way: "Same ten for all", found: share(final.methods["ten popular datasets"].recall_at_10) },
-  { way: "Matching words", found: share(final.methods.keywords.recall_at_10) },
-];
+const WAYS = ([["Learning from old questions", "live page, no embeddings"], ["Same ten for everyone", "ten popular datasets"], ["Matching words", "keywords"]] as const)
+  .map(([way, key]) => ({ way, found: share(final.methods[key].recall_at_10), range: final.methods[key].range.map(share).join(" to ") }));
 
 export function Found() {
+  const phone = matchMedia("(max-width: 640px)").matches;
   return (
-    <div className="bars" role="img" aria-label={BARS.map((b) => `${b.way}: ${b.found}%`).join(", ")}>
-      <ResponsiveBar
-        data={BARS} keys={["found"]} indexBy="way" layout="horizontal" margin={{ left: 138, right: 62, top: 0, bottom: 0 }} padding={0.42}
-        valueScale={{ type: "linear", min: 0, max: 52 }} colors={({ indexValue }) => (indexValue === "My search" ? GREEN : GREY)} borderRadius={4}
-        enableGridX={false} enableGridY={false} axisBottom={null} axisLeft={{ tickSize: 0, tickPadding: 14 }}
-        enableLabel={false} enableTotals totalsOffset={12} valueFormat={(v) => `${v}%`}
-        theme={{ text: { fontFamily: font, fontSize: 16, fill: INK }, axis: { ticks: { text: { fontSize: 15, fill: INK } } }, labels: { text: { fontSize: 17, fontWeight: 600 } } }}
-        tooltip={({ indexValue, formattedValue }) => <span className="tip">{indexValue}: {formattedValue}</span>}
-      />
-    </div>
+    <Chart title="Learning from old questions worked best" note="Share of the right datasets found in the first ten suggestions, before the file check."
+      source="4,234 test questions from NASA-EO-Bench. Right means used in the research paper behind the question." head={["Way of searching", "Found", "95% range"]}
+      rows={WAYS.map((w) => [w.way, `${w.found.toFixed(1)}%`, `${w.range}%`])}>
+      <div className="ways">
+        <ResponsiveBar data={[...WAYS].reverse()} keys={["found"]} indexBy="way" layout="horizontal" margin={{ left: phone ? 118 : 204, right: 56, top: 0, bottom: 0 }} padding={0.6}
+          valueScale={{ type: "linear", min: 0, max: 50 }} colors={({ indexValue }) => (indexValue === WAYS[0].way ? DEEP : OTHER)} borderRadius={0} animate={false}
+          enableGridX={false} enableGridY={false} axisBottom={null} enableLabel={false} enableTotals totalsOffset={10} valueFormat={(v) => `${v.toFixed(1)}%`}
+          axisLeft={{ tickSize: 0, tickPadding: 14, renderTick: (t) => <text x={phone ? t.x - 118 : t.x - 204} y={t.y} dy="0.32em" style={{ fontSize: phone ? 13 : 14, fill: INK }}>{phone ? String(t.value).replace("Learning from old", "Old").replace("Same ten for everyone", "Same ten for all") : t.value}</text> }}
+          theme={{ text: { fontFamily: '"Google Sans Flex Variable", sans-serif', fontSize: 14, fill: INK }, labels: { text: { fontSize: 14, fontWeight: 500, fill: INK } } }}
+          isFocusable barAriaLabel={(b) => `${b.indexValue}: ${b.formattedValue}`} tooltip={() => null} />
+      </div>
+    </Chart>
   );
 }

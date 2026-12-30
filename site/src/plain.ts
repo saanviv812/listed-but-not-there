@@ -8,6 +8,7 @@ const MEANING: [RegExp, string][] = [
   [/land cover type/i, "Type of land: forest, farm, city or water"],
   [/burned area/i, "Land burned by fires"],
   [/thermal anomalies|\bfire/i, "Active fires"],
+  [/salinity/i, "Salt in the sea"],
   [/sea surface temperature/i, "Sea temperature"],
   [/land surface temperature/i, "Temperature of the ground"],
   [/evapotranspiration/i, "Water going from land into the air"],

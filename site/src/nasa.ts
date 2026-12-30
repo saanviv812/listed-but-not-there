@@ -29,3 +29,27 @@ export async function checkTogether(ids: string[], box: number[], month: string,
     return ids.map(() => ({ status: "could not check" }));
   }
 }
+
+export type Outline = { kind: "area" | "line" | "point"; points: number[][] };          // points are [longitude, latitude]
+export type Files = { outlines: Outline[]; read: number; days: number };
+const READ = 60;            // enough to draw, and still a small reply
+const pairs = (text: string) => { const n = text.split(" ").map(Number), out = []; for (let i = 0; i < n.length; i += 2) out.push([n[i + 1], n[i]]); return out; };
+
+/** The outlines of the files of one dataset, for the map. Files with the same outline are drawn once. */
+export async function outlines(id: string, box: number[], month: string, signal: AbortSignal): Promise<Files> {
+  const [year, m] = month.split("-").map(Number);
+  const last = new Date(Date.UTC(year, m, 0)).getUTCDate();
+  const ask = new URLSearchParams({ collection_concept_id: id, page_size: String(READ), bounding_box: box.join(","), temporal: `${month}-01T00:00:00Z,${month}-${last}T23:59:59Z` });
+  const reply = await fetch(`https://cmr.earthdata.nasa.gov/search/granules.json?${ask}`, { signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]) });
+  if (!reply.ok) throw new Error(String(reply.status));
+  const entries: { time_start?: string; polygons?: string[][]; boxes?: string[]; lines?: string[]; points?: string[] }[] = (await reply.json()).feed.entry;
+  const seen = new Map<string, Outline>();
+  for (const e of entries) {
+    e.polygons?.forEach((p) => seen.set(rough(p[0]), { kind: "area", points: pairs(p[0]) }));
+    e.boxes?.forEach((b) => { const [s, w, n, e2] = b.split(" ").map(Number), east = e2 < w ? e2 + 360 : e2; seen.set(rough(b), { kind: "area", points: [[w, s], [east, s], [east, n], [w, n]] }); });
+    e.lines?.forEach((l) => seen.set(rough(l), { kind: "line", points: pairs(l) }));
+    e.points?.forEach((p) => seen.set(rough(p), { kind: "point", points: pairs(p) }));
+  }
+  return { outlines: [...seen.values()], read: entries.length, days: new Set(entries.map((e) => e.time_start?.slice(0, 10))).size };
+}
+const rough = (text: string) => text.split(" ").map((n) => Number(n).toFixed(1)).join(" ");

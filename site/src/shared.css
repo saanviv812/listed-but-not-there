@@ -1,0 +1,34 @@
+/* Shared style. A project sets data-project on <html> and changes only its own pictures. Colours are in colours.css */
+@font-face{font-family:"Soft Joint Sans";src:url("./fonts/SoftJointSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--accent:#a8d672;--tint:#f2f8e9;--deep:#3f6d17;--ink:#1f1f1f;--text-2:#3d3d3d;--text-3:#5a5a5a;--line:#d9d9d9;--line-button:#b8b8b8;--soft:#f1f1f1;--quiet:#f8f8f8;--hover:#f1f1f1;--hover-2:#e6e6e6;--press:#d9d9d9;--focus:#1f1f1f;--lift:0 1px 3px 0 #3c40434d,0 4px 8px 3px #3c404326;--t:.3s;
+--ease:cubic-bezier(0,0,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 "Google Sans Flex Variable",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,.title{font-family:"Soft Joint Sans","Google Sans Flex Variable",sans-serif;font-weight:400;font-synthesis:none;letter-spacing:-.013em;font-variant-numeric:normal;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.1}h2{font-size:28px;line-height:1.25;margin-bottom:16px}h3{font-size:16px;line-height:1.4;font-weight:500;margin:0 0 6px}
+p{margin:0 0 16px;max-width:68ch}a{color:inherit}.muted{color:var(--text-3)}
+.text p a{text-decoration:none;border-bottom:1px solid #909090;transition:border-color .3s}.text p a:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.icon{width:24px;height:24px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.skip{position:fixed;left:-999px;top:8px;background:#fff;padding:12px;z-index:50}.skip:focus{left:8px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 24px;border-radius:24px;border:1px solid var(--line-button);background:#fff;color:var(--ink);font:400 16px/20px "Soft Joint Sans","Google Sans Flex Variable",sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.button:hover{background:var(--hover);border-color:var(--hover)}.button:active{background:var(--press);border-color:var(--press)}.button:disabled{background:var(--hover);border-color:var(--hover);color:#767676;cursor:not-allowed}
+.button.main{background:var(--ink);border-color:var(--ink);color:#fff}.button.main:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}.button.main:active{background-image:linear-gradient(#1f1f1f1f,#1f1f1f1f)}
+.button .icon{width:20px;height:20px}
+/* code box and short message */
+.code{display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid #e0e0e0;border-radius:8px;padding:10px 10px 10px 18px;margin:8px 0 0}.code code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:14px/1.6 ui-monospace,"Roboto Mono",Consolas,monospace}
+.toast{position:fixed;left:24px;bottom:24px;background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;z-index:40;font-size:14px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .25s var(--ease),visibility .25s}.toast.show{opacity:1;visibility:visible;transform:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{transition:background .3s,border-color .3s;height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #e6e6e6;border-radius:8px;background:var(--quiet);color:var(--ink);font-size:14px;text-decoration:none}a.tag:hover,button.tag:hover{background:var(--hover-2);border-color:transparent}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.card header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}.card .in{padding:24px}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:13px 12px;border-bottom:1px solid #e6e6e6;font-weight:400}th:first-child,td:first-child{text-align:left}thead th{color:var(--text-3);font-size:14px}tbody tr{transition:background .3s}tbody tr:hover{background:var(--quiet)}th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padding-right:24px}tbody tr:last-child>*{border:0}
+@media(max-width:640px){h2{font-size:24px}.toast{left:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation:none!important}}
+
+/* Charts. --deep is the main point, --other is the comparison. */
+:root{--other:#8a8a8a;--grid:#e6e6e6;--off:#e3e3e3}
+.chart{margin:0 0 40px;border:1px solid var(--line);border-radius:20px}
+.chart figcaption{padding:20px 24px 0}.chart h3{font:400 20px/1.35 "Soft Joint Sans","Google Sans Flex Variable",sans-serif;letter-spacing:-.013em;margin:0 0 4px}.chart figcaption p{margin:0;font-size:14px;color:var(--text-3)}
+.plot{padding:20px 24px;position:relative}.plot>svg{display:block;width:100%;height:auto;overflow:visible}
+.plot text{font:14px "Google Sans Flex Variable",sans-serif;fill:var(--text-3)}.plot text.v{fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 24px 0;font-size:14px;color:var(--text-2)}.key span{display:flex;align-items:center;gap:8px}.key i{width:12px;height:12px;border-radius:3px;background:var(--c)}

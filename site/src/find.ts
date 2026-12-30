@@ -1,6 +1,6 @@
 // The same steps as find() in ../../src/finder.py. A dataset is suggested only after NASA confirms its files.
-import { checkTogether, type Check } from "./nasa";
-import type { Search } from "./search";
+import { checkTogether, type Check } from "./nasa.ts";
+import type { Search } from "./search.ts";
 
 const WANTED = 5, ROUND = 10, MAX_ROUNDS = 3;
 export type Item = { id: string; name: string; title: string; check: Check };

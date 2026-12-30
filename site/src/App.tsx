@@ -1,89 +1,107 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import tiles from "../../results/tiles.json";
 import after from "../../results/after_check.json";
+import agent from "../../results/agent_main.json";
 import final from "../../results/final_search.json";
 import speed from "../../results/speed.json";
+import { Command } from "./Command";
+import { Finder } from "./Finder";
 import { Globe } from "./Globe";
-import { TryIt } from "./TryIt";
+import { CODE, Side } from "./Side";
 
 const Found = lazy(() => import("./Charts").then((m) => ({ default: m.Found })));
 const Suggestions = lazy(() => import("./Charts").then((m) => ({ default: m.Suggestions })));
-const CODE = "https://github.com/saanviv812/listed-but-not-there";
-const seconds = (ms: number) => (ms / 1000).toFixed(1);
-const slow = seconds(speed.check["one after another"].average_ms), fast = seconds(speed.check["one request"].average_ms);
+const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+const share = (x: number) => `${(x * 100).toFixed(1)}%`;
+const dollars = (x: number) => `$${x.toFixed(2)}`;
+const first = speed.check["one after another"], now = speed.check["one request"], told = agent.told;
+const filter = after.first_ten_after_the_deprecated_filter;
+const empty = Math.round(final.methods["live page, no embeddings"].top_10_no_files * 100), hidden = Math.round((filter.no_files / filter.places) * 100);
 
-const withFiles = (after.recall_at_10_only_with_files * 100).toFixed(1);
-const hidden = Math.round((after.first_ten_after_the_deprecated_filter.no_files / after.first_ten_after_the_deprecated_filter.places) * 100);
-const empty = Math.round(final.methods["live page, no embeddings"].top_10_no_files * 100);
-
-const STEPS = [
-  ["You ask", "Write your question in normal words, with a place and a month."],
-  ["It searches", "It looks through 8,058 NASA datasets, and at which ones earlier scientists used for similar questions."],
-  ["It asks NASA", "For the best ten, it asks NASA's catalogue how many files exist for your place and month."],
-  ["You see what exists", "A dataset with no files is never suggested. If fewer than five are left, it checks the next ten, up to 30 in all."],
-];
+/** One step of the story: words on the left, the picture on the right. */
+const Step = ({ id, title, words, children }: { id: string; title: string; words: ReactNode; children?: ReactNode }) => (
+  <section className="step" id={id}><div className="words"><h2>{title}</h2>{words}</div><div>{children}</div></section>
+);
+const Chart = ({ children }: { children: ReactNode }) => <Suspense fallback={<p className="message">Loading the chart</p>}>{children}</Suspense>;
 
 export function App() {
   return (
     <>
-      <nav>
-        <a href="#top">Listed but not there</a>
-        <span><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results">Results</a><a href={CODE}>Code</a></span>
-      </nav>
-      <main id="top">
-        <header className="tile dark">
-          <h1>Find NASA data that is really there</h1>
-          <p className="lead">NASA shares satellite data that anyone can use to study floods, forests or heat. But some of the data it lists has no files. This search checks before it suggests.</p>
-          <p className="actions"><a className="primary" href="#try">Try it</a><a className="ghost" href="#how">How it works</a></p>
-          <p className="example">Here is one NASA dataset about plants, in two versions. NASA lists both as covering the whole world.</p>
-          <div className="pair globes">
-            <figure>
-              <Globe tiles={tiles.tiles["061"]} label={`Earth covered by ${tiles.files["061"]} green tiles, one for each file`} />
-              <figcaption><b>New version: {tiles.files["061"]} files</b>Each green tile is one file you can use.</figcaption>
-            </figure>
-            <figure>
-              <Globe tiles={tiles.tiles["006"]} label="An empty wire frame of Earth, because there are no files" />
-              <figcaption><b>Old version: {tiles.files["006"]} files</b>Replaced, but older research still points to it. Nothing to download.</figcaption>
-            </figure>
-          </div>
-          <p className="fine">Dataset MOD13Q1, versions 061 and 006, for {tiles.period}.</p>
-        </header>
+      <a className="skip" href="#search">Skip to the search</a>
+      <Side />
+      <main>
+        <div className="page top" id="top">
+          <h1>Find NASA satellite data that has files</h1>
+          <p>Some datasets in NASA's catalogue have nothing to download. This search counts the files before it suggests a dataset.</p>
+          <Finder />
+        </div>
 
-        <section className="tile soft" id="try">
-          <h2>What do you want to study?</h2>
-          <p className="lead">Pick an example or write your own. The file counts come live from NASA.</p>
-          <TryIt />
-        </section>
+        <div className="page story">
+          <Step id="versions" title="Two versions of one dataset" words={<>
+            <p>NASA has this plant dataset in two versions. Both say that they cover the whole world, but the old one has no files now.</p>
+            <p>NASA's instructions for AI assistants ask them to check this before suggesting a dataset. I put the check in the code, so it always runs.</p></>}>
+            <div className="earths">
+              <figure><Globe tiles={tiles.tiles["061"]} label={`Earth covered by ${tiles.files["061"]} green tiles, one for each file`} /><figcaption><b>{tiles.files["061"]} files</b>New version</figcaption></figure>
+              <figure><Globe tiles={tiles.tiles["006"]} label="Only the outline of Earth, because there are no files" /><figcaption><b>{tiles.files["006"]} files</b>Old version</figcaption></figure>
+            </div>
+            <p className="note">Each green tile is one file of MOD13Q1, {tiles.period}.</p>
+          </Step>
 
-        <section className="tile white" id="how">
-          <h2>How it works</h2>
-          <ol className="steps">{STEPS.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
-        </section>
+          <Step id="first" title="The first search did worse than a fixed list" words={<>
+            <p>First I matched the words of the question with the words in each description. Then I showed the same ten popular datasets to everyone, and that did better.</p>
+            <p>Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which data those studies used.</p>
+            <p>The benchmark counts an empty dataset as right if a paper once used it. Counting only datasets that have files, the search finds {share(after.recall_at_10_only_with_files)}.</p></>}>
+            <Chart><Found /></Chart>
+          </Step>
 
-        <section className="tile dark" id="results">
-          <h2>Why the check matters</h2>
-          <p className="lead">A person can open one listing and see that it is empty. An AI assistant can suggest many without opening any. NASA's own guide for AI tools warns about this. So I tested 40 practice questions, five suggestions each. One square is one suggestion.</p>
-          <Suspense fallback={<div className="wait" />}><Suggestions /></Suspense>
-          <p className="fine">A script chose the place and month for each question. I counted the files of all 182 a second time. With the check, some questions had fewer than five suggestions. In a bigger test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month. Hiding the listings that NASA marks as replaced brings that down to {hidden}%, but only the file check knows about your place and month.</p>
-        </section>
+          <Step id="check" title="Checking the files changed the answers" words={<>
+            <p>In a test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month. Hiding the listings that NASA marks as replaced brings this to {hidden}%.</p>
+            <p>The file check does the rest, for your own place and month. A script asks NASA about ten datasets at once. If fewer than five have files, it checks the next ten, up to 30.</p>
+            <p>If NASA does not answer, the page says so, and never shows it as "no files".</p></>}>
+            <Chart><Suggestions /></Chart>
+          </Step>
 
-        <section className="tile soft">
-          <h2>What earlier scientists used was the best clue</h2>
-          <p className="lead">Matching the words of a question found few of the right datasets. Showing everyone the same ten popular ones did better. So my search also learns from 17,038 old research questions.</p>
-          <Suspense fallback={<div className="wait" />}><Found /></Suspense>
-          <p className="fine">Share of the right datasets, the ones used in the research paper behind each question, found in the first ten suggestions, on 4,234 test questions that were kept aside until the search was finished. They come from a public benchmark, whose paper reports 42.8% for its best trained method. All of these are before the file check. Counting only datasets that have files, my search finds {withFiles}%.</p>
-        </section>
+          <Step id="agent" title="An AI agent with NASA's tools" words={<>
+            <p>I gave {agent.runs} questions to an AI agent, Gemini 3.5 Flash-Lite, with NASA's own tools and instructions. It checked the files properly for {told.checks.checked} of the {told.datasets_said_to_have_files} datasets it named. For the others it had left out the month, or used the whole year.</p>
+            <p>{told.recount["no files"] === 2 ? "Two" : told.recount["no files"]} of these had no files for that month, and my check sent them back. They were maps of land height, where an older map can still be useful, so the check was too strict there.</p>
+            <p>The cost is worked out from the tokens at the paid price.</p></>}>
+            <div className="card"><table>
+              <thead><tr><th>The agent, for one question</th><th>Average</th></tr></thead>
+              <tbody>
+                <tr><td>Calls to the AI model</td><td>{told.ai_calls_average}</td></tr>
+                <tr><td>Time</td><td>{told.seconds_average} s</td></tr>
+                <tr><td>Tokens read</td><td>{told.tokens_in_average.toLocaleString("en-US")}</td></tr>
+                <tr><td>Tokens read from the prompt cache</td><td>{Math.round(told.cached_share * 100)}%</td></tr>
+                <tr><td>Cost of 1,000 questions, without the cache</td><td>{dollars(told.dollars_per_1000_without_cache)}</td></tr>
+                <tr><td>Cost of 1,000 questions, with the cache</td><td>{dollars(told.dollars_per_1000)}</td></tr>
+              </tbody>
+            </table></div>
+          </Step>
 
-        <section className="tile white">
-          <h2>{slow} seconds became {fast}</h2>
-          <p className="lead">First I asked NASA about ten datasets one after another. Now I ask about all ten in one request. That is the average of 40 questions on my laptop.</p>
-          <p className="actions"><a className="primary" href={CODE}>See the code</a></p>
-        </section>
+          <Step id="results" title="First version to now" words={<>
+            <p>The first row is from 4,234 test questions, before the file check, and the times are from 40 questions on my laptop. At first I asked NASA about ten datasets one after another. Now one request asks about all ten.</p>
+            <p>The search on this page uses no AI model, so a question here has no AI cost.</p></>}>
+            <div className="card"><table>
+              <thead><tr><th>What I measured</th><th>First</th><th>Now</th></tr></thead>
+              <tbody>
+                <tr><td>Right datasets found in the first ten</td><td>{share(final.methods.keywords.recall_at_10)}</td><td>{share(final.methods["live page, no embeddings"].recall_at_10)}</td></tr>
+                <tr><td>Time to check ten datasets, average</td><td>{seconds(first.average_ms)}</td><td>{seconds(now.average_ms)}</td></tr>
+                <tr><td>Time to check ten datasets, p95</td><td>{seconds(first.p95_ms)}</td><td>{seconds(now.p95_ms)}</td></tr>
+              </tbody>
+            </table></div>
+          </Step>
+
+          <Step id="use" title="Use it in your own tool" words={<>
+            <p>The same search and check work as an MCP server for AI assistants. It needs no key, and the settings are in the <a href={`${CODE}#use-it-from-your-ai-assistant`}>README</a>.</p></>}>
+            <Command>uvx --python 3.12 --from git+https://github.com/saanviv812/listed-but-not-there listed-but-not-there</Command>
+            <p>It can also take a list of your own datasets and give the file count of each.</p>
+          </Step>
+        </div>
       </main>
-      <footer>
-        <p>The listings and file counts come from NASA's Common Metadata Repository. The dataset descriptions come from the NASA Earth Observation Knowledge Graph (Apache 2.0) and the questions from <a href="https://arxiv.org/abs/2607.02387">NASA-EO-Bench</a> by Yu, Sun, Yi, Wen and Yang (CC BY 4.0). Earth picture: NASA Visible Earth.</p>
-        <p>Built by <a href="https://github.com/saanviv812">Saanvi Varma</a>. An independent student project that uses NASA's public data. Old versions are often emptied after a new one replaces them.</p>
-      </footer>
+      <footer><div className="page">
+        <p>Made by <a href="https://saanvivarma.com/">Saanvi Varma</a>. An independent student project that uses NASA's public data.</p>
+        <p>File counts, listings and outlines: NASA's Common Metadata Repository. Map pictures: NASA Global Imagery Browse Services. Earth picture: NASA Visible Earth. Descriptions: NASA Earth Observation Knowledge Graph (Apache 2.0). Questions: <a href="https://arxiv.org/abs/2607.02387">NASA-EO-Bench</a> by Yu, Sun, Yi, Wen and Yang (CC BY 4.0). Titles are set in a changed version of Instrument Sans (<a href="./licences/OFL-font.txt">OFL</a>), icons are changed Material Symbols (<a href="./licences/LICENSE-icons.txt">Apache 2.0</a>).</p>
+      </div></footer>
     </>
   );
 }

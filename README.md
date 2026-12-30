@@ -1,88 +1,77 @@
 # Listed but not there
 
-[![Status of the tests](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml/badge.svg)](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml)
+A search that finds NASA satellite data for a question, and checks that the files are really there before it suggests anything. Built with Python and TypeScript, as a web page and as an MCP server for AI assistants.
 
-NASA shares satellite data that anyone can use to study floods, forests or heat. Its catalogue lists thousands of these datasets, but some of them have no files.
+[Live page](https://saanviv812.github.io/listed-but-not-there/) · [Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) [![Status of the tests](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml/badge.svg)](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml)
 
-Say you want to see how green Kerala was after the 2018 floods. NASA has a dataset for this, called MOD13Q1, in two versions. Both say they cover the whole world. The new one has 179,230 files. The old one has none. NASA marks the old one as deprecated, which means replaced, but older research and saved lists still point to it. Follow one of them, and there is nothing to download.
+[<img src="images/demo.gif" width="860" alt="The search page for plants in Kerala, September 2018. The new version of the dataset shows 6 files, drawn as green areas on a satellite map. The old version shows no files, and the map is grey and empty.">](https://saanviv812.github.io/listed-but-not-there/)
 
-I built a search that finds the right dataset and then asks NASA if the files are really there, before it suggests anything.
+## The problem
 
-**[Try it here](https://saanviv812.github.io/listed-but-not-there/).** It opens in the browser, on a phone too, with no sign-in. Pick an example or write your own question.
+Say a scientist wants to see how green Kerala was after the 2018 floods. NASA lists two versions of a plant dataset, MOD13Q1, and both claim the whole world. For Kerala in September 2018, the new version has 6 files and the old one has 0, because it was replaced.
 
-[<img src="images/page.png" width="860" alt="Two versions of one NASA dataset. The new version is an Earth covered in green tiles, one for each of 294 files from June 2020. The old version is an empty wire frame with 0 files.">](https://saanviv812.github.io/listed-but-not-there/)
+I found this while reading the instructions of [NASA's tool for AI assistants](https://github.com/nasa/earthdata-mcp). They ask the assistant to confirm that data exists, because datasets "often declare global coverage regardless of gaps". The [user guide](https://github.com/nasa/earthdata-mcp/blob/main/docs/consumers/earthdata-mcp-server-user-guide.md) also lists the complaint "Agent seems to hallucinate data availability".
 
-In the picture, each green tile is the real shape of one file, for 9 to 24 June 2020.
+An assistant can suggest many datasets at once and may skip the check, so I put it in the code, where it always runs.
 
-## Why this, and why now
+## Results
 
-I found this problem while reading the instructions NASA gives to AI assistants. NASA has its own [tool that lets an assistant search the catalogue](https://github.com/nasa/earthdata-mcp), and it tells the assistant to confirm that data exists, because datasets "often declare global coverage regardless of gaps". Its [user guide](https://github.com/nasa/earthdata-mcp/blob/main/docs/consumers/earthdata-mcp-server-user-guide.md) also lists a problem people can meet: "Agent seems to hallucinate data availability". The cause it gives is that the assistant skipped the check.
+| | Before | Now |
+|---|---:|---:|
+| Right datasets found in the first ten | 11.0% | 49.7% |
+| Suggestions that have files for the place and month | 89 of 200 | 182 of 182 |
+| Time to check ten datasets, average | 4.4 s | 0.8 s |
+| Time to check ten datasets, p95 | 4.8 s | 1.2 s |
+| Text the AI agent reads from NASA's tools, 40 questions | 3.4 million characters | 1.4 million |
+| Cost of 1,000 agent questions, with prompt caching now | $29.34 | $14.98 |
 
-A person can open one listing and see that it is empty. But more people now ask an AI assistant which data to use, and it can suggest many datasets without opening any of them. An instruction can be skipped. So I put the check in the code, where it runs every time, and then measured how often a good search still points to empty data.
+The first row is one final run on 4,234 questions kept aside, before the file check. The other rows use 40 questions each. Now 182 are suggested and not 200, because some questions had fewer than five datasets with files.
+
+The last two rows are from my test of an AI agent. The search itself calls no AI model, so it has no AI cost.
 
 ## How it works
 
 ```mermaid
 flowchart TD
-  A["Your question,<br/>place and month"] --> B["Search 8,058 datasets<br/>and 17,038 old questions"]
-  B --> C["Ask NASA about<br/>ten datasets at once"]
-  C -->|"files are there"| D["Suggested, with<br/>the number of files"]
-  C -->|"no files"| E["Stopped, with<br/>the reason"]
-  E -->|"fewer than five found:<br/>check the next ten"| C
-  E -.->|"saved as a test"| F["Tests run on<br/>every change"]
-  classDef sea fill:#0a6f94,stroke:#0a6f94,color:#ffffff
-  classDef plain fill:#f2f6f8,stroke:#48606e,color:#0d1c26
-  class D sea
+  A["Question,<br/>place, month"] --> B["Rank 8,058<br/>datasets"]
+  B --> C["Count files at<br/>NASA, ten at once"]
+  C -->|"files"| D["Suggest"]
+  C -->|"no files"| E["Leave out"]
+  E -->|"fewer than five found:<br/>next ten"| C
+  E -.->|"saved as a test"| F["Tests on<br/>every change"]
+  classDef good fill:#3f6d17,stroke:#3f6d17,color:#ffffff
+  classDef plain fill:#f2f8e9,stroke:#3f6d17,color:#1f1f1f
+  class D good
   class A,B,C,E,F plain
 ```
 
-## How I built it, step by step
+The ranking is my own BM25 code, in Python and again in TypeScript, so the page runs fully in the browser. One request to NASA's catalogue counts the files of ten datasets.
 
-### 1. Find the right dataset
+## What went wrong, and what I changed
 
-I started with a normal keyword search, which matches the words of the question with the words in each description. It found only 11.0% of the right datasets. Then I tried something very simple: suggest the same ten popular datasets to everyone, without reading the question. That got 14.9%, better than my search, and half of those ten have no files today.
+**The first search was worse than a fixed list.** It matched the words of the question with each description. Showing the same ten popular datasets to everyone did better, because scientists often go back to the same data. Now the search also learns from 17,038 old research questions.
 
-This told me that scientists return to the same few datasets, so what earlier scientists used is a strong clue. Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which datasets those studies used. That took it to 49.7%.
+<img src="images/search.png" width="560" alt="Share of the right datasets found in the first ten: learning from old questions 49.7%, the same ten for everyone 14.9%, matching words 11.0%.">
 
-Next I tried bigger models, on practice questions, where this search finds 49.1%. A small neural network, trained for a short time on the old questions, found only 11.2%. A second model that sorts the top 20 again was tried on the simpler search without old questions, and took it from 12.9% to 13.1%, which can be chance. Search by meaning, where a language model compares the sense of two texts, added 0.7 points to the 49.1%. I had decided before testing that a step must add at least 1 point, so all three were left out. Without them, the search is small enough to run fully in your browser, with no server to pay for.
+I also tried search by meaning, with a language model. It added 0.7 points on practice questions. I had decided before the test to keep a step only if it adds at least 1 point, so I left it out.
 
-### 2. Check that the files are there
+**Some of the right answers were empty.** The benchmark counts a dataset as right if a research paper once used it, even if it has no files now. I counted the final test again with only the datasets that have files, and the search finds 40.3%. The file check leaves out the empty ones before they are shown.
 
-The right name is not enough if the dataset is empty, so every suggestion is now checked with NASA for your place and month. This was slow at first. I asked NASA about ten datasets one after another, which took 4.4 seconds. Asking four at a time took 1.3 seconds. NASA's catalogue can also answer for many datasets in one request, and that takes 0.8 seconds. I compared the slow and the fast way on 400 checks, and on 399 they agreed on whether there are files. In the other one, the faster way said "not listed" for a dataset that has 32 files, so it was stopped and not suggested.
+<img src="images/check.png" width="560" alt="Without the check, 89 of 200 suggestions had files, 29 were listed but had no files, and 82 did not cover the place or month. With the check, all 182 suggestions had files.">
 
-### 3. Guardrails and feedback loops
+**The AI agent left out the month.** I gave questions to an AI agent, Gemini 3.5 Flash-Lite, with NASA's own tools. It checked the files properly for 82 of the 86 datasets it named. In the others it had left out the month or used the whole year, so my code counts the files again after its answer.
 
-The guardrail, which means a rule that stops a bad answer before it reaches you, is one line of normal code: no confirmed files, no suggestion. If NASA does not answer, the search says "could not check" and never calls it "no files". It checks that files exist for the place and month. Whether the data inside suits your study is for you to judge.
+NASA's tools send long replies. My first version cut them at a fixed length, so the agent saw only three of ten datasets. Now links are dropped and descriptions shortened, and it sees all ten.
 
-There are two feedback loops, where a mistake is used to make the next answer better. While searching, if fewer than five datasets pass, it checks the next ten, up to 30 datasets in all. This was needed in 23 of 40 practice questions, and in 2 it said that nothing was found. After searching, the Python version saves every stopped dataset with its reason, and one command turns it into a test. The page in the browser saves nothing. Ten real ones are in the tests now, including the empty version of MOD13Q1. The code is in [finder.py](src/finder.py) and [blocked_to_test.py](src/blocked_to_test.py).
+Each question was asked once, so I asked ten of them two more times. In 8 of them, every dataset it named had been checked and had files in all three tries.
 
-### 4. Test it once, on new questions
+## Guardrails and feedback loops
 
-I kept 4,234 research questions aside and ran the search on them once, before any file check. It found 49.7% of the right datasets in its first ten suggestions. But 32% of those suggestions had no files at all, for any place or month. So finding the right name is not enough.
+A dataset is suggested only after NASA confirms its files. If NASA does not answer, the search says so. In the agent test, it removed 2 datasets. Both were maps of land height, where an older map can still be useful, so the check was too strict there.
 
-The benchmark counts an empty dataset as right if a paper once used it. When I count only datasets that have files, the search finds 40.3% of the right ones. That is the number a person feels, because an empty dataset is of no use to them.
-
-Is the file check needed, or is it enough to hide the listings that NASA marks as deprecated? I measured that too. Hiding them brings the empty suggestions down from 32% to 6%. It is a good first step, but it knows nothing about your place and month, and it also hides 23 datasets that still have files. The file check handles both.
-
-I tested the check itself with the same search on 40 practice questions, and a script paired each one with a place and a month. Without the check, 89 of its 200 suggestions had files, 29 had none, and 82 were not listed for that place and month. With the check, it gave 182 suggestions, and for 2 questions it said that nothing was found. I counted the files of all 182 again with a second kind of request to NASA's catalogue, and every one had files.
-
-"Right" means a dataset that was used in the research paper behind that question, according to [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench), a public benchmark. [The paper behind it](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method, on the same questions and also without a file check.
-
-A suggestion can also be useful when the paper used something else. Two AI models, working separately, judged the first suggestion for 50 test questions without knowing where it came from, and a third settled the few they disagreed on (they agreed on 94 of 100 labels). 29 suggestions fitted the question directly, 16 were useful as support and 5 did not fit. For the datasets used in the papers themselves, 33 of 50 fitted directly.
-
-The test also showed what to work on next. For datasets that old questions rarely mention, matching the description alone finds more (27.7% against 11.9%).
-
-### 5. From the first version to now
-
-| | First version | Now | Measured on |
-|---|---:|---:|---|
-| Right datasets found in the first ten, before the file check | 11.0% | 49.7% | 4,234 test questions |
-| Time to check ten datasets, average | 4.4 s | 0.8 s | 40 questions |
-| Time to check ten datasets, slowest 5% start at | 4.8 s | 1.2 s | 40 questions |
+When fewer than five datasets pass, the search checks the next ten. This was needed in 23 of 40 practice questions. One command turns a stopped dataset into a test. Ten real ones, including the old MOD13Q1, now run on every change.
 
 ## Run it
-
-The [live page](https://saanviv812.github.io/listed-but-not-there/) needs nothing. To run it on your own computer you need Node.js, and no key or account.
 
 ```
 git clone https://github.com/saanviv812/listed-but-not-there
@@ -90,11 +79,14 @@ cd listed-but-not-there/site
 npm install && npm run dev
 ```
 
-Open http://localhost:5177, choose one of the three examples or write your own question.
+This needs Node.js and no key. Then open http://localhost:5177.
 
-### Use it from your AI assistant
+<details>
+<summary>Use it from an AI assistant (MCP)</summary>
 
-The same search and check also work as a tool for AI assistants that support MCP, a common way to connect tools to them. With [uv](https://docs.astral.sh/uv/) installed, add this to the assistant's MCP settings:
+<a id="use-it-from-your-ai-assistant"></a>
+
+With [uv](https://docs.astral.sh/uv/) installed, add this to the assistant's MCP settings:
 
 ```json
 {
@@ -107,16 +99,66 @@ The same search and check also work as a tool for AI assistants that support MCP
 }
 ```
 
-It gives the assistant two tools: `find_datasets`, which returns only datasets with files for the place and dates, and `check_files`, which counts the files of datasets it already has in mind. No key is needed. The code is in [server.py](src/server.py).
+It has two tools. `find_datasets` returns only datasets with files for the place and dates. `check_files` counts the files of datasets the assistant already has in mind, so it also works on a team's own list. The code is in [server.py](src/server.py). It is made for people who work with satellite data, for example in farming, insurance or climate.
 
-### Python code and tests
+</details>
 
-For the Python code, use Python 3.12. `pip install -r requirements.txt` and then `python src/nasa.py` checks the two versions from the example above, and `python -m pytest` runs the tests. To measure everything again, first run `python src/get_data.py`, which downloads about 55 MB. Each number here has its script in [EVIDENCE.md](EVIDENCE.md), and I wrote [the test plan](TEST_PLAN.md) before the tests.
+<details>
+<summary>Full test results</summary>
 
-## What comes next
+**Search, 4,234 test questions, one run**
 
-NASA's instructions tell an AI agent to check for files. In a first try with 20 questions, the agent did it properly for 41 of the 43 datasets it named, and all 43 had files. So the next test asks what this checking costs in time and money, and if one tool that searches and checks together can bring it down.
+| | Right datasets in the first ten |
+|---|---:|
+| Matching words | 11.0% |
+| Same ten popular datasets for everyone | 14.9% |
+| Learning from old questions, used on the page | 49.7% (95% range 47.7 to 51.7) |
+| The same, counting only datasets with files | 40.3% |
 
-## Data and credits
+[The paper behind the benchmark](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method, on the same questions and also without a file check. For datasets that old questions rarely mention, matching words finds more: 27.7% against 11.9%. That is what I would work on next.
 
-The listings and file counts come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), checked on 27 and 28 December 2026. They change daily. Many empty listings have a normal reason, such as an old version being replaced. The descriptions come from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). The questions come from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0), described in [their paper](https://arxiv.org/abs/2607.02387). The Earth picture is from NASA Visible Earth and the coastlines from Natural Earth. This is an independent student project that uses NASA's public data.
+**Hiding old listings.** In the final test, 32% of the first ten suggestions had no files for any place or month. NASA marks replaced listings as deprecated, and hiding them brings this down to 6%, but it knows nothing about the place and month, and it also hides 23 datasets that still have files.
+
+**File check, 40 practice questions.** Without it, 89 of 200 suggestions had files, 29 had none and 82 were not listed for the place and month, which a script had chosen. With it, all 182 were counted again with a second kind of request and had files, and for 2 questions it said that nothing was found.
+
+**Fit to the question.** Two AI models judged the first suggestion for 50 test questions separately, without knowing its source, and agreed on 94 of 100 labels. A third settled the rest. 29 fitted directly, 16 were useful as support and 5 did not fit. For the datasets used in the papers themselves, 33 of 50 fitted directly.
+
+**AI agent with NASA's tools, 40 questions, 30 December 2026.** It named 86 datasets and checked 82 for the right place and dates. Two checks had no dates and two used the whole year. Two of these four datasets had no files for the month. After the check in code, all 84 that were left had files.
+
+| For one question | Average | p95 |
+|---|---:|---:|
+| Calls to the AI model | 5.1 | |
+| Time | 25.5 s | 43.7 s |
+| Tokens read, 58.5% of them from the prompt cache | 90,871 | |
+| Tokens written | 830 | |
+
+Of the ten questions asked three times, all ten were right at least once and 8 were right every time. Right means that each dataset it named was checked for the place and month, and had files.
+
+</details>
+
+<details>
+<summary>Other things I tried</summary>
+
+- A small neural network, trained for a short time on the old questions, found 11.2% on practice questions, where the search on the page finds 49.1%.
+- Sorting the top 20 again with a second model took the search without old questions from 12.9% to 13.1%. This can be chance, so I left it out.
+- At first I asked NASA about ten datasets one after another, which took 4.4 seconds. Four at a time took 1.3 seconds. One request for all ten takes 0.8 seconds, and it agreed with single requests on 399 of 400 checks. In the other one it said "not listed" for a dataset that has 32 files.
+
+</details>
+
+<details>
+<summary>How it was measured</summary>
+
+I wrote [the test plan](TEST_PLAN.md) before the tests, and every later change is listed in it with its date. [EVIDENCE.md](EVIDENCE.md) has the script and output file behind each number. AI cost is worked out from the tokens at the public paid price, because the tests ran on the free plan. Times are from one laptop.
+
+With Python 3.12, `pip install -r requirements-agent.txt` and `python -m pytest` run the tests. To measure again, first run `python src/get_data.py`, which downloads about 55 MB.
+
+The check counts files for the place and month. It does not judge if the data inside suits a study.
+
+</details>
+
+<details>
+<summary>Data and credits</summary>
+
+Listings, file counts and outlines come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), checked from 27 to 30 December 2026. They change daily, and many empty listings have a normal reason, such as a replaced version. Descriptions are from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). Questions are from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0). Map pictures are from NASA GIBS and NASA Visible Earth, and coastlines from Natural Earth. This is an independent student project that uses NASA's public data.
+
+</details>

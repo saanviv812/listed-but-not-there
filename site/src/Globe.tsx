@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { geoArea } from "d3-geo";
 import type { GlobeMethods } from "react-globe.gl";
 import earth from "./earth.json";
-import { FILES } from "./colours";
+import { ACCENT } from "./colours";
 
 const ThreeGlobe = lazy(() => import("react-globe.gl"));
 type Shape = { type: "Polygon"; coordinates: number[][][] };
@@ -32,7 +32,7 @@ export function Globe({ tiles, label }: { tiles: number[][][]; label: string }) 
   const [size, setSize] = useState(0);
   const [can3d] = useState(() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } });
   const data = useMemo(() => shapes(tiles), [tiles]);
-  const empty = tiles.length === 0;
+  const empty = tiles.length === 0;               // no files, so only the outline is drawn
 
   useEffect(() => {
     const resize = new ResizeObserver(([e]) => setSize(Math.round(e.contentRect.width)));
@@ -54,14 +54,14 @@ export function Globe({ tiles, label }: { tiles: number[][][]; label: string }) 
 
   return (
     <div className="globe" ref={box} role="img" aria-label={label}>
-      {(!can3d || !size) && <Flat empty={empty} />}
-      {can3d && size > 0 && (
-        <Suspense fallback={<Flat empty={empty} />}>
+      {(empty || !can3d || !size) && <Flat empty={empty} />}
+      {!empty && can3d && size > 0 && (
+        <Suspense fallback={<Flat empty={false} />}>
           <ThreeGlobe
             ref={globe} width={size} height={size} backgroundColor="rgba(0,0,0,0)" onGlobeReady={ready}
-            globeImageUrl={empty ? null : "./img/earth.jpg"} showGlobe={!empty} showGraticules={empty} showAtmosphere={false}
-            polygonsData={data} polygonCapColor={() => "rgba(79, 216, 154, 0.32)"} polygonSideColor={() => "rgba(0,0,0,0)"}
-            polygonStrokeColor={() => FILES} polygonAltitude={0.006} polygonsTransitionDuration={0}
+            globeImageUrl="./img/earth.jpg" showAtmosphere={false}
+            polygonsData={data} polygonCapColor={() => "rgba(168, 214, 114, 0.42)"} polygonSideColor={() => "rgba(0,0,0,0)"}
+            polygonStrokeColor={() => ACCENT} polygonAltitude={0.006} polygonsTransitionDuration={0}
           />
         </Suspense>
       )}

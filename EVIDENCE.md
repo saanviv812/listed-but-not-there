@@ -37,3 +37,6 @@
 | Paper's own datasets: 33 of 50 direct | `src/label_sheet.py`, `results/label_check.json` | Labelled by AI models |
 | Agent pilot: 41 of 43 checked properly, 43 of 43 have files, 20 questions chosen to be hard | `src/score_agent.py`, `results/agent_pilot.json` | Pilot |
 | About 55 MB to download | `src/get_data.py`, size of the saved files | 27 December 2026 |
+| Agent main test, 40 questions: 82 of 86 datasets checked for the right place and dates, 4 with no month or the whole year, 2 of these with no files. After the check in code, 84 of 84 have files. 5.1 AI calls, 25.5 s average, 43.7 s p95, 90,871 tokens read, 58.5% from the prompt cache, $14.98 for 1,000 questions with the cache and $29.34 without | `src/score_agent.py run main` and `score main`, `results/agent_main.json` | 30 December 2026, `gemini-3.5-flash-lite`, cost calculated from the paid price |
+| Ten of these questions asked three times: 10 right at least once, 8 right every time | `src/score_agent.py run repeat` and `score repeat`, `results/agent_repeat.json` | 30 December 2026 |
+| Opening answer of the page: MOD13Q1 version 061 has 6 files for Kerala, September 2018, version 006 has 0 | `npm run first-answer`, `results/first_answer.json` | Saved 30 December 2026, live after pressing Search |
