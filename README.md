@@ -14,7 +14,7 @@ Older papers still point to the old version. In the studies I used, about 3 in 1
 
 The problem is described in the instructions of [NASA's tool for AI assistants](https://github.com/nasa/earthdata-mcp). They ask the assistant to confirm that data exists, because datasets "often declare global coverage regardless of gaps".
 
-I tested an AI agent on 40 questions where NASA's first results had an empty dataset. It usually checked, but in 2 of them it still named an empty one. So I put the check in the code.
+I tested an AI agent on 40 questions where NASA's first results had an empty dataset. It usually checked, but in 2 of them it counted the files without giving the month, and named an empty one ([one full run](results/trace.md)). So I put the check in the code.
 
 NASA's own site, Earthdata Search, also counts files. My search starts from a question, and works on a page or inside an assistant.
 
@@ -137,7 +137,7 @@ I also tried search by meaning. It added 0.7 points on practice questions, and m
 
 **AI agent with NASA's tools, 40 questions, 30 December 2026.** The agent is Gemini 3.5 Flash-Lite. I chose questions where at least one of NASA's first five results was empty, and each asked for datasets that have files. NASA's instructions ask for the check, but are not fully clear that it is needed for every dataset. It named 86 datasets and checked 82 for the right place and dates. The other four were two maps of land height, checked without dates, and two yearly land cover maps, checked for the whole year.
 
-The two land height maps had no files for that month, and they are behind 2 of the 38 in the results table. So in 2 of 40 questions (5%, range 1 to 17%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files. The check sent two answers back, which took three more AI calls, and both questions ended with no dataset. [One full run](results/trace.md) shows this step by step.
+The two land height maps had no files for that month, and they are behind 2 of the 38 in the results table. The agent counted files 103 times, and these two were the only times it left out the dates. So in 2 of 40 questions (5%, range 1 to 17%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files. The check sent two answers back, which took three more AI calls, and both questions ended with no dataset.
 
 | For one question | Average | p95 |
 |---|---:|---:|

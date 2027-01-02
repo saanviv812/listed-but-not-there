@@ -38,6 +38,7 @@
 .step p a,footer a{text-decoration:none;border-bottom:1px solid #909090;transition:border-color .3s}.step p a:hover,footer a:hover{border-color:var(--ink)}
 .step h2{font-size:28px;margin-bottom:12px}.step .chart{margin:0}.step tr:hover{background:none}.step td+td{font-variant-numeric:tabular-nums}
 .earths{display:grid;grid-template-columns:1fr 1fr;gap:24px}.earths figure{margin:0;text-align:center}.earths figcaption{font-size:14px;color:var(--text-3);margin-top:8px}.earths b{display:block;font:400 26px/1.3 "Soft Joint Sans","Google Sans Flex Variable",sans-serif;color:var(--ink)}.earths+.note{text-align:center;max-width:none}
+.run{margin-top:24px}.run caption{text-align:left;padding:18px 24px;border-bottom:1px solid var(--line)}.run th:nth-child(2),.run td:nth-child(2){text-align:left;font-variant-numeric:normal}.run td:first-child{white-space:nowrap}.run .check{background:var(--tint)}.step .run .check:hover{background:var(--tint)}
 .globe{width:100%;aspect-ratio:1;position:relative}.globe canvas{cursor:grab}
 .flat{position:absolute;inset:7.7%}.flat circle{fill:#cfe0ea}.flat .land{fill:#8fae7c}.flat.empty circle{fill:none;stroke:#6f6f6f}.grid{fill:none;stroke:#8a8a8a;opacity:.6}
 @media(hover:none){.globe canvas{pointer-events:none}}
@@ -54,4 +55,4 @@ footer .page{padding-top:0;padding-bottom:48px;font-size:14px;color:var(--text-3
 .answer{grid-template-columns:minmax(0,1fr);gap:16px}.chosen{order:-1;top:0;background:#fff;padding:8px 0 10px;z-index:5}}
 @media(max-width:640px){.later{min-height:477px}#check .later{min-height:899px}.page{padding:0 16px}.bar{padding:0 4px 0 16px}.top{padding-top:8px;padding-bottom:48px}.top>p{font-size:16px;margin-bottom:18px}
 .examples{margin-left:12px;line-height:28px}.examples span{display:block;font-size:0}.examples button{font-size:14px;min-height:44px}.ask{grid-template-columns:minmax(0,1fr) 176px;border-radius:24px}.ask label{padding:4px 12px}.ask .button{grid-column:1/-1;margin-top:8px}.count{font-size:18px;line-height:28px;left:12px;top:12px}.chosen figcaption{gap:12px}
-.pair{grid-template-columns:1fr;gap:20px}.earths{gap:10px}thead th,td{padding-left:8px;padding-right:8px}th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}}
+.pair{grid-template-columns:1fr;gap:20px}.earths{gap:10px}thead th,td{padding-left:8px;padding-right:8px}th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}.run caption{padding:16px}}

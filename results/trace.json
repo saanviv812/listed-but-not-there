@@ -1,0 +1,44 @@
+{
+ "question": 2,
+ "subject": "elevation",
+ "place": "Tasmania, Australia",
+ "start": "2023-11-01",
+ "counts": [
+  {
+   "files": 2775,
+   "with_dates": false
+  },
+  {
+   "files": 0,
+   "with_dates": true
+  }
+ ],
+ "first_answer": [
+  {
+   "concept_id": "C3306855744-LPCLOUD",
+   "status": "files exist"
+  }
+ ],
+ "check_in_code": [
+  [
+   [
+    "C3306855744-LPCLOUD",
+    "no files"
+   ]
+  ]
+ ],
+ "last_answer": [
+  {
+   "status": "no files",
+   "concept_id": "C3306855744-LPCLOUD"
+  }
+ ],
+ "all_questions": {
+  "file_counts": 103,
+  "without_dates": 2,
+  "questions_without_dates": [
+   2,
+   33
+  ]
+ }
+}

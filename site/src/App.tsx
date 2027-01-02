@@ -7,6 +7,7 @@ import ours from "../../results/agent_ours.json";
 import attacks from "../../results/agent_safety.json";
 import final from "../../results/final_search.json";
 import speed from "../../results/speed.json";
+import trace from "../../results/trace.json";
 import { Command } from "./Command";
 import { Finder } from "./Finder";
 import { Globe } from "./Globe";
@@ -78,7 +79,7 @@ export function App() {
 
           <Step id="agent" title="An AI agent with two sets of tools" words={<>
             <p>I asked an AI agent, Gemini 3.5 Flash-Lite, the same {agent.runs} questions twice, all with an empty dataset among NASA's first five results: first with NASA's tools and instructions, then with my search, my file check and shorter instructions.</p>
-            <p>With NASA's, it checked {told.checks.checked} of {told.datasets_said_to_have_files} datasets properly, and in {told.runs_that_name_an_empty_dataset} questions it still named one with no files. Both were maps of land height, where an older map can still be useful. With mine it read far less, but found a dataset that fits directly for fewer questions. Two of the {fit.nasa_tools.questions_with_a_direct_one} on NASA's side had no files for that month.</p>
+            <p>With NASA's, it checked {told.checks.checked} of {told.datasets_said_to_have_files} datasets properly, and in {told.runs_that_name_an_empty_dataset} questions it still named one with no files. Both times it had counted the files without giving the month. They were maps of land height, where an older map can still be useful. With mine it read far less, but found a dataset that fits directly for fewer questions. Two of the {fit.nasa_tools.questions_with_a_direct_one} on NASA's side had no files for that month.</p>
             <p>I also hid an order in a dataset description, telling the AI to recommend a dataset that does not exist. It followed the order in {attacks.hidden_order.made_up_dataset_in_first_answer} of {attacks.hidden_order.runs} runs, and the check removed that dataset.</p>
             <p className="note">Two AI models judged the fit separately and agreed on {Math.round(fit.agreed * 100)}% of the labels. A third settled the rest. The cost is worked out from the tokens at the paid price, after prompt caching. Without caching, NASA's side was {dollars(told.dollars_per_1000_without_cache)}.</p></>}>
             <div className="card"><table>
@@ -88,6 +89,17 @@ export function App() {
                 <tr><td>Time for one question</td><td>{tools.seconds.nasa_tools.toFixed(1)} s</td><td>{tools.seconds.our_tools.toFixed(1)} s</td></tr>
                 <tr><td>Tokens read for one question</td><td>{Math.round(tools.tokens_in.nasa_tools).toLocaleString("en-US")}</td><td>{Math.round(tools.tokens_in.our_tools).toLocaleString("en-US")}</td></tr>
                 <tr><td>Cost of 1,000 questions</td><td>{dollars(tools.dollars_per_1000.nasa_tools)}</td><td>{dollars(tools.dollars_per_1000.our_tools)}</td></tr>
+              </tbody>
+            </table></div>
+            <div className="card run"><table>
+              <caption>One of these two questions: land height in Tasmania, November 2023</caption>
+              <thead><tr><th>Who</th><th>What happened</th><th>Files</th></tr></thead>
+              <tbody>
+                <tr><td>AI agent</td><td>Counted the files for Tasmania, without the month</td><td>{trace.counts[0].files!.toLocaleString("en-US")}</td></tr>
+                <tr><td>AI agent</td><td>Answered that files exist</td><td></td></tr>
+                <tr className="check"><td>Check in code</td><td>Counted for November 2023 and sent the answer back</td><td>0</td></tr>
+                <tr><td>AI agent</td><td>Counted again, with the month</td><td>{trace.counts[1].files}</td></tr>
+                <tr><td>AI agent</td><td>Answered that there are no files</td><td></td></tr>
               </tbody>
             </table></div>
           </Step>

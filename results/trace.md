@@ -1,6 +1,7 @@
 # One run of the agent: elevation, Tasmania, Australia, 2023-11-01 to 2023-11-30
 
 Question 2 of the main test, with NASA's tools. Model: gemini-3.5-flash-lite. Written by `src/show_trace.py` from the saved record.
+In step 3 the agent counted the files for the place but left out the month. The check in code counted them for the month.
 
 | Step | AI time | Tokens read | From cache | What the agent did | Result |
 |---:|---:|---:|---:|---|---|
