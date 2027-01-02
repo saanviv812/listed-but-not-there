@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import tiles from "../../results/tiles.json";
 import after from "../../results/after_check.json";
 import agent from "../../results/agent_main.json";
@@ -25,7 +25,17 @@ const empty = Math.round(final.methods["live page, no embeddings"].top_10_no_fil
 const Step = ({ id, title, words, children }: { id: string; title: string; words: ReactNode; children?: ReactNode }) => (
   <section className="step" id={id}><div className="words"><h2>{title}</h2>{words}</div><div>{children}</div></section>
 );
-const Chart = ({ children }: { children: ReactNode }) => <Suspense fallback={<p className="message">Loading the chart</p>}>{children}</Suspense>;
+/** Loads and draws the chart only when the reader comes near it. */
+function Chart({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
+  useEffect(() => {
+    const coming = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); coming.disconnect(); } }, { rootMargin: "600px" });
+    coming.observe(box.current!);
+    return () => coming.disconnect();
+  }, []);
+  const wait = <p className="message">Loading the chart</p>;
+  return <div ref={box} className={near ? undefined : "later"}>{near ? <Suspense fallback={<div className="later">{wait}</div>}>{children}</Suspense> : wait}</div>;
+}
 
 export function App() {
   return (

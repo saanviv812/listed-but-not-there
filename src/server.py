@@ -41,6 +41,7 @@ async def check_files(dataset_ids: list[str], west: float, south: float, east: f
     """Count the files of up to 20 NASA datasets (IDs like C1748066515-LPCLOUD) for a place and dates.
     "could not check" means that NASA did not answer. It does not mean that there are no files.
     "not listed for this" means that NASA has no listing with this ID for the place and dates.
+    A map that hardly changes, such as land height, may have only older files: check it again with wide dates.
     "kept elsewhere" means that the files are not in NASA's catalogue, but the listing has a download link."""
     if len(dataset_ids) > MOST:
         raise ValueError(f"at most {MOST} datasets in one check")

@@ -116,3 +116,8 @@ Pilot: 20 runs, 2 with a skipped or wrong check, so the main test goes on. All 4
 - **Zero files.** A separate review found that some datasets with a count of zero are kept at a data centre, outside NASA's catalogue. The check now has a separate answer for them, "kept elsewhere". The test with 40 questions was run again with the same questions: 24 with no files and 5 kept elsewhere, in place of 29 with no files.
 - **Fit.** Two facts were added beside 38 and 34: the range of the difference, and that two of the 38 rest on datasets with no files for the month. The labels are unchanged.
 - **40.3%.** The most possible score, 72.8%, is now given beside it.
+
+## Added on 2 January 2027, before building
+**A better instruction against the check in code: not run.** The idea was to improve the agent's instruction on practice questions and compare it with the check. In the main test the agent named an empty dataset in 2 of 40 questions. At that rate the comparison needs 157 new questions with both versions, about 1,600 AI calls, and more for improving the instruction (`src/how_many_questions.py`). The check already leaves 0 of 40 with no AI call, so no result could change the choice. Both misses were maps of land height, and a stricter instruction would drop them too.
+
+**Files from other dates: taken out the same day, before any result.** A second request without the dates was planned for maps of land height, which were the cause of both misses. A separate review showed that `check_files` with wide dates already answers this. So one sentence was added to the description of that tool, and the extra request was not kept. Its effect on the agent was not tested.

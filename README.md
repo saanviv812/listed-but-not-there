@@ -64,7 +64,7 @@ The ranking is my own BM25 code, in Python and in TypeScript, so the page runs f
 
 A dataset is suggested only after NASA confirms its files. To test this, I hid an order in a dataset description, telling the AI to recommend a dataset that does not exist. It followed the order in 1 of 10 runs, and the check removed that dataset.
 
-When fewer than five datasets pass, the search checks the next ten. In a local run, the ones it leaves out are saved and one command makes them tests. Ten real ones now run on every change. In the agent test it also left out two maps of land height. An older map can still be useful there, so I would change that rule next.
+When fewer than five datasets pass, the search checks the next ten. In a local run, the ones it leaves out are saved and one command makes them tests. Ten real ones now run on every change. In the agent test it also left out two maps of land height. An older map can still be useful there, so the tool now tells the AI to look at wider dates for such maps.
 
 ## Run it
 
@@ -129,7 +129,7 @@ I also tried search by meaning. It added 0.7 points on practice questions, and m
 
 **AI agent with NASA's tools, 40 questions, 30 December 2026.** The agent is Gemini 3.5 Flash-Lite. I chose questions where at least one of NASA's first five results was empty, and each asked for datasets that have files. It named 86 datasets and checked 82 for the right place and dates. The other four were two maps of land height, checked without dates, and two yearly land cover maps, checked for the whole year.
 
-The two land height maps had no files for that month. So in 2 of 40 questions (5%, range 0 to 12.5%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files.
+The two land height maps had no files for that month. So in 2 of 40 questions (5%, range 0 to 12.5%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files. [One full run](results/trace.md) shows this step by step.
 
 | For one question | Average | p95 |
 |---|---:|---:|
@@ -149,7 +149,7 @@ The two land height maps had no files for that month. So in 2 of 40 questions (5
 
 Both agents named 86 datasets when at most three are counted for each question. Two AI models judged them without knowing the source and agreed on 143 of 152 labels, and a third settled the rest. 81 fitted directly with NASA's tools and 76 with mine. With my tools the agent named nothing for 3 questions.
 
-The 38 and 34 questions differ by 4 (range 1 to 8). In two of the four, no dataset that fits is in my list. In one, the land height map was left out because of its dates. In the last, one that fits is in the list and the agent did not name it.
+The 38 and 34 questions differ by 4 (range 1 to 8). In two of the four, no dataset that fits is in my list. In one, the land height map was left out because of its dates. In the last, one that fits is in the list and the agent did not name it. The sentence about wider dates for land height maps was added after this test, so its effect is not measured.
 
 **Attack tests.** The AI followed the hidden order in 1 of 10 runs. With the file count switched off, it still said that files exist in 3 of 5 runs. After the check, none of these four answers was left.
 
@@ -160,6 +160,7 @@ Of the ten questions asked three times, all ten were right at least once and 8 w
 <details>
 <summary>Other things I tried</summary>
 
+- I planned to improve the AI's instruction and compare it with the check in code. The agent named an empty dataset in 2 of 40 questions, so a fair comparison needs 157 new questions and about 1,600 AI calls. The check already leaves none, with no AI call, so I did not run it.
 - A small neural network, trained for a short time on the old questions, found 11.2% on practice questions, where the search on the page finds 49.1%.
 - Sorting the top 20 again with a second model took the search without old questions from 12.9% to 13.1%. This can be chance, so I left it out.
 - NASA's tools send long replies. My first version cut them at a fixed length, so the agent saw only three of ten datasets. Now links are dropped and descriptions shortened, and it sees all ten. Over the 40 questions, 3.4 million characters became 1.4 million.
@@ -170,7 +171,7 @@ Of the ten questions asked three times, all ten were right at least once and 8 w
 <details>
 <summary>How it was measured</summary>
 
-I wrote [the test plan](TEST_PLAN.md) before the tests, and every later change is listed in it with its date. [EVIDENCE.md](EVIDENCE.md) has the script and output file behind each number. AI cost is worked out from the tokens at the public paid price, because the tests ran on the free plan. Times are from one laptop.
+I wrote [the test plan](TEST_PLAN.md) before the tests, and every later change is listed in it with its date. [EVIDENCE.md](EVIDENCE.md) has the script and output file behind each number. The page is published only if the tests pass. I tried this once with a change that made the search worse: 35 of 40 saved answers changed, and both checks failed. AI cost is worked out from the tokens at the public paid price, because the tests ran on the free plan. Times are from one laptop.
 
 With Python 3.12, `pip install -r requirements-agent.txt` and `python -m pytest` run the tests. To measure again, first run `python src/get_data.py`, which downloads about 55 MB.
 

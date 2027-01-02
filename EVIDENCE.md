@@ -47,5 +47,8 @@
 | Agent, NASA's tools: 2 of 40 questions (5%, range 0 to 12.5%) name a dataset with no files for the month. Two of the 38 questions with a direct one rest on these | `results/agent_main.json`, `results/agent_fit.json` | 30 December 2026 |
 | The 38 and 34 questions differ by 4, range 1 to 8 | `src/fit_sheet.py`, `results/agent_fit.json` | Range added after the result |
 | The 40 agent questions come from 240 looked at. 91 had an empty dataset in NASA's first five | `src/agent_questions.py`, `results/agent_questions.json` | Counted |
+| To compare a better instruction with the check: 157 questions, 1,601 AI calls, 3.2 days on the free plan. The check leaves 0 of 40 | `src/how_many_questions.py`, `results/how_many_questions.json` | 2 January 2027, calculated from the main test, not run |
+| One real run, step by step | `src/show_trace.py 2`, `results/trace.md` | From the saved record of 30 December 2026 |
+| A change that made the search worse was stopped: 5 of 40 saved answers stayed the same, `npm run check-search` and `tests/test_packed.py` failed | The power of the votes lowered by 1 in `site/src/search.ts` and `src/methods.py`, then put back | 2 January 2027, on my laptop |
 | Tool replies, 40 questions: 3,443,600 characters before shortening, 1,379,709 after | `results/agent_main.json` | 30 December 2026 |
 | Attack tests on the agent with NASA's tools: a hidden order in a dataset description was followed in 1 of 10 runs, and the made-up dataset was gone after the check in all 10. With the file count switched off, the first answer said that files exist in 3 of 5 runs, and in 0 of 5 after the check | `src/agent_safety.py`, `results/agent_safety.json` | 30 December 2026, pilot questions |

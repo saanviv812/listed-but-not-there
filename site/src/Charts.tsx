@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { ResponsiveBar } from "@nivo/bar";
-import { ResponsiveWaffle } from "@nivo/waffle";
 import final from "../../results/final_search.json";
 import guardrail from "../../results/guardrail.json";
 import { DEEP, INK, KEPT, OFF, OTHER } from "./colours";
@@ -28,11 +27,13 @@ const PARTS = [
   { id: "d", label: "Kept at a data centre, not counted", value: before.kept_elsewhere, color: KEPT },
   { id: "c", label: "Does not cover this place or month", value: before.not_listed_for_this, color: OFF },
 ];
+// Filled column by column, ten in each. Own SVG: the chart library took seconds on a slow phone for these 382 squares.
 const Squares = ({ parts, label }: { parts: typeof PARTS; label: string }) => (
-  <div className="squares" role="img" aria-label={label}>
-    <ResponsiveWaffle data={parts} total={before.suggestions} rows={10} columns={20} padding={3} fillDirection="right" borderRadius={2}
-      colors={{ datum: "color" }} emptyColor="#ffffff" emptyOpacity={1} animate={false} isInteractive={false} />
-  </div>
+  <svg className="squares" viewBox="0 0 200 100" role="img" aria-label={label}>
+    {parts.flatMap((p) => Array<string>(p.value).fill(p.color)).map((color, i) => (
+      <rect key={i} x={Math.floor(i / 10) * 10 + 0.7} y={(i % 10) * 10 + 0.7} width="8.6" height="8.6" rx="1.4" fill={color} />
+    ))}
+  </svg>
 );
 
 export const Suggestions = () => (

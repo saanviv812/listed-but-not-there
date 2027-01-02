@@ -1,0 +1,12 @@
+{
+ "missed_in_main_test": 0.05,
+ "questions_needed": 157,
+ "questions_needed_if_the_rate_is_at_the_top_of_its_range": 62,
+ "ai_calls_for_the_final_comparison": 1601,
+ "days_on_the_free_plan": 3.2,
+ "the_check_in_code": {
+  "missed": 0,
+  "ai_calls": 0,
+  "seconds_average": 0.8
+ }
+}
