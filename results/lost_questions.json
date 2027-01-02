@@ -1,0 +1,164 @@
+[
+ {
+  "number": 12,
+  "subject": "methane",
+  "place": "Tasmania, Australia",
+  "start": "2025-06-01",
+  "agent_asked": [
+   "methane data",
+   "CH4 methane greenhouse gas atmospheric column mixing ratio OCO-2 OCO-3 TROPOMI AIRS GOSAT",
+   "CH4 TROPOMI Sentinel-5P methane"
+  ],
+  "words": [
+   "methane",
+   "ch4"
+  ],
+  "with_these_words": 30,
+  "with_files": 4,
+  "best": [
+   {
+    "rank": 60,
+    "name": "TRPSYL2CH4AIRSFS",
+    "title": "TROPESS AIRS-Aqua L2 Methane for Forward Stream, Summary Product V1 (TRPSYL2CH4AIRSFS) at ",
+    "files": 30
+   },
+   {
+    "rank": 61,
+    "name": "TRPSYL2CH4CRS1FS",
+    "title": "TROPESS CrIS-JPSS1 L2 Methane for Forward Stream, Summary Product V1 (TRPSYL2CH4CRS1FS) at",
+    "files": 30
+   },
+   {
+    "rank": 62,
+    "name": "TRPSDL2CH4AIRSFS",
+    "title": "TROPESS AIRS-Aqua L2 Methane for Forward Stream, Standard Product V1 (TRPSDL2CH4AIRSFS) at",
+    "files": 30
+   },
+   {
+    "rank": 65,
+    "name": "TRPSDL2CH4CRS1FS",
+    "title": "TROPESS CrIS-JPSS1 L2 Methane for Forward Stream, Standard Product V1 (TRPSDL2CH4CRS1FS) a",
+    "files": 30
+   }
+  ]
+ },
+ {
+  "number": 14,
+  "subject": "biomass",
+  "place": "Sundarbans",
+  "start": "2013-11-01",
+  "agent_asked": [
+   "biomass",
+   "aboveground biomass carbon vegetation biomass"
+  ],
+  "words": [
+   "biomass"
+  ],
+  "with_these_words": 5,
+  "with_files": 4,
+  "best": [
+   {
+    "rank": 81,
+    "name": "TRPSCRECOBM2D",
+    "title": "TROPESS Chemical Reanalysis Surface Biomass Burning CO emissions Monthly 2-dimensional Pro",
+    "files": 1
+   },
+   {
+    "rank": 84,
+    "name": "TRPSCRENOXBM2D",
+    "title": "TROPESS Chemical Reanalysis Surface Biomass Burning NOx emissions Monthly 2-dimensional Pr",
+    "files": 1
+   },
+   {
+    "rank": 160,
+    "name": "FluxSatMGPP_L3_Daily_p5deg",
+    "title": "Daily FluxSat GPP of biomass over Land, Based on MODIS Terra and Aqua adjusted reflectance",
+    "files": 1
+   },
+   {
+    "rank": 161,
+    "name": "FluxSatMGPP_L3_Daily_p05deg",
+    "title": "Daily FluxSat GPP of biomass over Land, Based on MODIS Terra and Aqua adjusted reflectance",
+    "files": 1
+   }
+  ]
+ },
+ {
+  "number": 26,
+  "subject": "carbon monoxide",
+  "place": "Sundarbans",
+  "start": "2014-12-01",
+  "agent_asked": [
+   "carbon monoxide",
+   "carbon monoxide CO MOPITT AIRS MLS"
+  ],
+  "words": [
+   "carbon monoxide"
+  ],
+  "with_these_words": 39,
+  "with_files": 12,
+  "best": [
+   {
+    "rank": 10,
+    "name": "M2TMNXCHM",
+    "title": "MERRA-2 tavgM_2d_chm_Nx: 2d,Monthly mean,Time-Averaged,Single-Level,Assimilation,Carbon Mo",
+    "files": 1
+   },
+   {
+    "rank": 20,
+    "name": "ML2CO",
+    "title": "MLS/Aura Level 2 Carbon Monoxide (CO) Mixing Ratio V005 (ML2CO) at GES DISC",
+    "files": 31
+   },
+   {
+    "rank": 30,
+    "name": "M2I3NVCHM",
+    "title": "MERRA-2 inst3_3d_chm_Nv: 3d,3-Hourly,Instantaneous,Model-Level,Assimilation,Carbon Monoxid",
+    "files": 31
+   },
+   {
+    "rank": 54,
+    "name": "TL2COLN",
+    "title": "TES/Aura L2 Carbon Monoxide Lite Nadir V007",
+    "files": 1
+   },
+   {
+    "rank": 65,
+    "name": "GlobFireCarbon",
+    "title": "Global Fire carbon emissions from CMS-Flux inversions assimilating atmospheric carbon mono",
+    "files": 1
+   }
+  ]
+ },
+ {
+  "number": 33,
+  "subject": "elevation",
+  "place": "Niger, the Sahel",
+  "start": "2017-12-01",
+  "agent_asked": [
+   "elevation topography DEM",
+   "NASADEM SRTM Digital Elevation Model topography"
+  ],
+  "words": [
+   "elevation",
+   "nasadem",
+   "srtm"
+  ],
+  "with_these_words": 67,
+  "with_files": 2,
+  "best": [
+   {
+    "rank": 39,
+    "name": "AST14DEM",
+    "title": "ASTER Digital Elevation Model V004",
+    "files": 45
+   },
+   {
+    "rank": 453,
+    "name": "MOD44W",
+    "title": "MODIS/Terra Land Water Mask Derived from MODIS and SRTM L3 Global 250m SIN Grid V061",
+    "files": 2
+   }
+  ]
+ }
+]

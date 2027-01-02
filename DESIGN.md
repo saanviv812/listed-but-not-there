@@ -33,7 +33,8 @@ The mark is four tiles, three filled and one dashed: listed, but not there.
 ## Pictures and charts
 - Map: NASA GIBS satellite picture, with outlines from NASA's catalogue, drawn in SVG (`PlaceMap.tsx`).
 - Two Earths: `react-globe.gl`. Each tile is one real file (`src/tiles.py`).
-- Squares and bars: Nivo. No hover box on the bars, because the value is already written.
+- Bars: Nivo. Squares: a few lines of SVG, because the library ran its animation code for each of the 382 squares and blocked a slow phone for seconds.
+- No hover box on either, because the values are already written. The charts and the globe load only when the reader comes near.
 
 ## Where I left a rule
 - The place on the map is a dashed box and not the exact border, because the search itself uses a box.

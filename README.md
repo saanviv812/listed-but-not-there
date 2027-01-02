@@ -58,7 +58,7 @@ The ranking is my own BM25 code, in Python and in TypeScript, so the page runs f
 
 <img src="images/check.png" width="560" alt="Without the check, 89 of 200 suggestions had files, 24 were listed but had no files, 5 were kept at a data centre, and 82 did not cover the place or month. With the check, all 182 suggestions had files.">
 
-**The AI agent read too much.** With NASA's tools, prompt caching brought 1,000 questions from $29.34 to $14.98. Then I gave the agent two small tools and short instructions of my own. It read about 95% less, but found a directly fitting dataset for four questions fewer. In two of them, no dataset that fits is in my list, so I would widen the list next.
+**The AI agent read too much.** With NASA's tools, prompt caching brought 1,000 questions from $29.34 to $14.98. Then I gave the agent two small tools and short instructions of my own. It read about 95% less, but found a directly fitting dataset for four questions fewer. For two of them, a dataset with files was in my list but ranked below the 30 that are checked. I would improve the ranking of rarely used datasets next.
 
 ## Guardrails and feedback loops
 
@@ -117,7 +117,7 @@ Everyday words are still a weak point. "How much rain fell?" finds rain data, wh
 
 I also tried search by meaning. It added 0.7 points on practice questions, and my plan asked for at least 1 point, so it is not used.
 
-**Product codes.** The ranking alone put the exact code, such as MOD13Q1, in the first ten for 22 of 100 questions. A direct lookup now finds all 100, and gives no match for 30 codes that do not exist.
+**Product codes.** The ranking alone put the exact code, such as MOD13Q1, in the first ten for 22 of 100 questions. A direct lookup now finds all 100, and gives no match for 30 codes that do not exist. For 17 subjects that NASA has no dataset on, the search still gave suggestions.
 
 [The paper behind the benchmark](https://arxiv.org/abs/2607.02387) reports 42.8% for its best trained method, on the same questions and also without a file check. For datasets that old questions rarely mention, matching words finds more: 27.7% against 11.9%. That is what I would work on next.
 
@@ -125,11 +125,11 @@ I also tried search by meaning. It added 0.7 points on practice questions, and m
 
 **File check, 40 practice questions.** Without it, 89 of 200 suggestions had files, 24 had none, 5 were kept at a data centre and 82 did not come back for the place and month. A script had chosen the place and month, so many of the 82 simply do not cover them, and 9 have an ID that NASA no longer returns. With it, all 182 were counted again with a second kind of request and had files, and for 2 questions it said that nothing was found. The number is below 200 because some questions had fewer than five datasets with files. For 23 questions the first ten were not enough, and the next ten were checked.
 
-**Fit to the question.** Two AI models judged the first suggestion for 50 test questions separately, without knowing its source, and agreed on 94 of 100 labels. A third settled the rest. 29 fitted directly, 16 were useful as support and 5 did not fit. For the datasets used in the papers themselves, 33 of 50 fitted directly.
+**Fit to the question.** Two AI models judged the first suggestion for 50 test questions separately, without knowing its source, and agreed on 94 of 100 labels. A third settled the rest. 29 fitted directly (43 to 72%), 16 were useful as support and 5 did not fit. For the datasets used in the papers themselves, 33 of 50 fitted directly.
 
 **AI agent with NASA's tools, 40 questions, 30 December 2026.** The agent is Gemini 3.5 Flash-Lite. I chose questions where at least one of NASA's first five results was empty, and each asked for datasets that have files. It named 86 datasets and checked 82 for the right place and dates. The other four were two maps of land height, checked without dates, and two yearly land cover maps, checked for the whole year.
 
-The two land height maps had no files for that month. So in 2 of 40 questions (5%, range 0 to 12.5%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files. [One full run](results/trace.md) shows this step by step.
+The two land height maps had no files for that month. So in 2 of 40 questions (5%, range 1 to 17%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files. The check sent two answers back, which took three more AI calls, and both questions ended with no dataset. [One full run](results/trace.md) shows this step by step.
 
 | For one question | Average | p95 |
 |---|---:|---:|
@@ -138,7 +138,7 @@ The two land height maps had no files for that month. So in 2 of 40 questions (5
 | Tokens read, 58.5% of them from the prompt cache | 90,871 | |
 | Tokens written | 830 | |
 
-**The same agent with my two tools.** It got my two tools and five lines of instructions in place of NASA's. The model, questions and limits were the same. NASA's replies were already shortened for this test, and NASA's tools do many more jobs than mine.
+**The same agent with my two tools.** It got my two tools and five lines of instructions in place of NASA's. The model, questions and limits were the same, and both are measured up to the first answer. My tools ran on my laptop, and NASA's on its server. NASA's replies were already shortened for this test, and NASA's tools do many more jobs than mine.
 
 | Average for one question | NASA's tools | My tools | 95% range of the difference |
 |---|---:|---:|---:|
@@ -149,7 +149,7 @@ The two land height maps had no files for that month. So in 2 of 40 questions (5
 
 Both agents named 86 datasets when at most three are counted for each question. Two AI models judged them without knowing the source and agreed on 143 of 152 labels, and a third settled the rest. 81 fitted directly with NASA's tools and 76 with mine. With my tools the agent named nothing for 3 questions.
 
-The 38 and 34 questions differ by 4 (range 1 to 8). In two of the four, no dataset that fits is in my list. In one, the land height map was left out because of its dates. In the last, one that fits is in the list and the agent did not name it. The sentence about wider dates for land height maps was added after this test, so its effect is not measured.
+The 38 and 34 differ by four questions, all in one direction. With 40 questions this can still be chance (exact test, p = 0.125). I looked at [the four](results/lost_questions.json) again. For methane and land height, datasets with files were in my list, but ranked below the first 30. For biomass, none on plant biomass was there. For carbon monoxide, three were in the first 30, and the one the agent chose was not judged a direct fit. The sentence about wider dates for land height maps was added after this test, so its effect is not measured.
 
 **Attack tests.** The AI followed the hidden order in 1 of 10 runs. With the file count switched off, it still said that files exist in 3 of 5 runs. After the check, none of these four answers was left.
 
@@ -160,7 +160,7 @@ Of the ten questions asked three times, all ten were right at least once and 8 w
 <details>
 <summary>Other things I tried</summary>
 
-- I planned to improve the AI's instruction and compare it with the check in code. The agent named an empty dataset in 2 of 40 questions, so a fair comparison needs 157 new questions and about 1,600 AI calls. The check already leaves none, with no AI call, so I did not run it.
+- I planned to improve the AI's instruction and compare it with the check in code. If it names an empty dataset in 5% of questions, as in my test, showing that a perfect instruction helps needs about 157 new questions and 1,600 AI calls. That 5% comes from two cases. I would keep the check in code either way, so I did not run it.
 - A small neural network, trained for a short time on the old questions, found 11.2% on practice questions, where the search on the page finds 49.1%.
 - Sorting the top 20 again with a second model took the search without old questions from 12.9% to 13.1%. This can be chance, so I left it out.
 - NASA's tools send long replies. My first version cut them at a fixed length, so the agent saw only three of ten datasets. Now links are dropped and descriptions shortened, and it sees all ten. Over the 40 questions, 3.4 million characters became 1.4 million.

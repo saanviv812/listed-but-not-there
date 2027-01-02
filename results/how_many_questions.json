@@ -6,7 +6,8 @@
  "days_on_the_free_plan": 3.2,
  "the_check_in_code": {
   "missed": 0,
-  "ai_calls": 0,
+  "ai_calls_of_the_check": 0,
+  "more_ai_calls_after_two_answers_were_sent_back": 3,
   "seconds_average": 0.8
  }
 }

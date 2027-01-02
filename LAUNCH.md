@@ -14,7 +14,7 @@ Two other choices were looked at:
 
 | Choice | Why it was not enough |
 |---|---|
-| Tell the AI to check | It mostly checks well by itself, 82 of 86 datasets in my test. But with an order hidden in a description, or with the file count switched off, 4 of 15 first answers were wrong |
+| Tell the AI to check | It mostly checks well by itself, 82 of 86 datasets in my test. But with an order hidden in a description, it recommended a made-up dataset in 1 of 10 runs. With the file count switched off, it still said that files exist in 3 of 5 |
 | Hide listings marked as replaced | Suggestions with no files anywhere fall from 32% to 6%, but it knows nothing about the place and month |
 
 ## What the person sees
