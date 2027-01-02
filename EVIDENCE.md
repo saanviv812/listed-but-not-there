@@ -53,3 +53,6 @@
 | A change that made the search worse was stopped: 5 of 40 saved answers stayed the same, `npm run check-search` and `tests/test_packed.py` failed | The power of the votes lowered by 1 in `site/src/search.ts` and `src/methods.py`, then put back | 2 January 2027, on my laptop |
 | Tool replies, 40 questions: 3,443,600 characters before shortening, 1,379,709 after | `results/agent_main.json` | 30 December 2026 |
 | Attack tests on the agent with NASA's tools: a hidden order in a dataset description was followed in 1 of 10 runs, and the made-up dataset was gone after the check in all 10. With the file count switched off, the first answer said that files exist in 3 of 5 runs, and in 0 of 5 after the check | `src/agent_safety.py`, `results/agent_safety.json` | 30 December 2026, pilot questions |
+| Three of the four lost questions (12, 26, 33) had no dataset named. In question 33 the direct dataset on NASA's side had no files for the month | `data/agent_ours.jsonl`, `results/agent_main.json`, `results/agent_fit.json` | Looked up on 2 January 2027 |
+| First suggestion fits directly in 29 of 50, exact range 43 to 72% | 29 of 50, exact binomial range | Calculated |
+| Four checks at a time: 1.3 s on average | `results/speed.json` | Measured |

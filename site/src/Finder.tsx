@@ -4,7 +4,7 @@ import data from "../../results/live_check.json";
 import allCountries from "./countries.json";
 import { find, type Found, type Item } from "./find";
 import { Icon } from "./Icon";
-import { matches } from "./match";
+import { matcher } from "./match";
 import { outlines, type Files } from "./nasa";
 import { aroundTheWorld, PlaceMap } from "./PlaceMap";
 import { plain } from "./plain";
@@ -80,7 +80,7 @@ function Chosen({ item, asked }: { item: Item; asked: Asked }) {
   else if (!files) line = "Getting the outlines of the files.";
   else if (files === "no answer") line = "NASA counted the files, but did not send their outlines.";
   else if (!shapes.length) line = "NASA gives no outline for these files.";
-  else if (aroundTheWorld(shapes, asked.box)) line = `Each file covers the whole world${files.days > 1 ? `, and they are from ${files.days} dates` : ""}. Green marks only ${asked.place}.`;
+  else if (aroundTheWorld(shapes, asked.box)) line = `The files${files.days > 1 ? `, from ${files.days} dates,` : ""} cover much more than this map. Green marks only ${asked.place}.`;
   else {
     const first = check.files > files.read ? `The map shows the first ${files.read} files. ` : "";
     line = `${first}Green shows the area of the files${files.days > 1 ? `, from ${files.days} dates` : ""}. The dashed box is ${asked.place}.`;
@@ -104,7 +104,7 @@ function Chosen({ item, asked }: { item: Item; asked: Asked }) {
 function Answer({ found, asked }: { found: Found; asked: Asked }) {
   const { suggestions, blocked, known } = found;
   const empty = blocked.filter((b) => b.check.status === "no files"), silent = blocked.filter((b) => b.check.status === "could not check");
-  const named = (s: Item) => matches(asked.question, `${plain(s.title)} ${s.title} ${s.name}`);
+  const words = matcher(asked.question), named = (s: Item) => words(s.name, s.title) > 0;
   const kept = blocked.filter((b) => b.check.status === "kept elsewhere" && named(b));
   const close = suggestions.filter(named);
   const others = suggestions.filter((s) => !close.includes(s));

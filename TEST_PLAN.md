@@ -125,3 +125,5 @@ Pilot: 20 runs, 2 with a skipped or wrong check, so the main test goes on. All 4
 **Correction, same day.** The README said that for two of the four lost questions no fitting dataset was in the list. That was looked up only for the datasets that the other agent had named. A wider look (`src/lost_questions.py`) shows datasets with files for methane and land height, ranked below the first 30. The text is corrected, and the numbers 38 and 34 are unchanged.
 
 **Words in the name, same day.** On the page, if none of the first ten datasets with files has a word of the question in its name, the next ten are now the best ranked datasets that do. Before, they were simply the next ten in the ranking. A review had found that the single word "rainfall" gave no rain data. The first ten and the final search result are unchanged, and the effect was looked at on 12 typed questions only, without a score.
+
+**Correction, same day.** The reason given for the carbon monoxide question was wrong too. The agent had named no dataset there, and the same is true for methane and land height. The text is corrected.

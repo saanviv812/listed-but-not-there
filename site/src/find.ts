@@ -1,9 +1,8 @@
 // The same steps as find() in ../../src/finder.py. A dataset is suggested only after NASA confirms its files.
 // One step more than in Python: if none of the first ten with files has the visitor's words in its name, the next ten are the
-// best ranked ones that have them. A match is shown first.
+// best ranked ones that have them. The name with most of the words is shown first.
 import { checkTogether, type Check } from "./nasa.ts";
 import { matcher } from "./match.ts";
-import { plain } from "./plain.ts";
 import type { Search } from "./search.ts";
 
 const WANTED = 5, ROUND = 10, MAX_ROUNDS = 3;
@@ -15,8 +14,7 @@ export async function find(search: Search, question: string, box: number[], mont
   let waiting = [...coded, ...search.top(question, search.names.length).filter((i) => !coded.includes(i))];
   const known = waiting.length > 0;
   const suggestions: Item[] = [], blocked: Item[] = [];
-  const fits = matcher(question), named = (name: string, title: string) => fits(`${title} ${name}`) || fits(plain(title));
-  const close = (d: Item) => named(d.name, d.title);
+  const named = matcher(question), close = (d: Item) => named(d.name, d.title);
   let rounds = 0;
   while (waiting.length && (suggestions.length < WANTED || !suggestions.some(close)) && rounds < MAX_ROUNDS) {
     if (rounds && !suggestions.some(close)) {
@@ -30,5 +28,5 @@ export async function find(search: Search, question: string, box: number[], mont
     part.forEach(([id, name, title], i) => (checks[i].status === "files" ? suggestions : blocked).push({ id, name, title, check: checks[i] }));
     if (checks.every((c) => c.status === "could not check")) break;     // NASA is not answering, so stop asking
   }
-  return { suggestions: [...suggestions.filter(close), ...suggestions.filter((d) => !close(d))].slice(0, WANTED), blocked, rounds, known };
+  return { suggestions: suggestions.sort((a, b) => close(b) - close(a)).slice(0, WANTED), blocked, rounds, known };
 }

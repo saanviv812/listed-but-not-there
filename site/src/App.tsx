@@ -65,20 +65,20 @@ export function App() {
           <Step id="first" title="How the search finds a dataset" words={<>
             <p>First I matched the words of the question with the words in each description. Then I showed the same ten popular datasets to everyone, and that did better.</p>
             <p>Now the search also compares your question with 17,038 others from NASA-EO-Bench, and sees which data those studies used. An AI model wrote these questions from the summaries of published papers, and the datasets are the ones that the papers used.</p>
-            <p>Some of the right datasets have no files now. If those are left out, the search finds {share(after.recall_at_10_only_with_files)}, and the most possible is {share(after.most_possible_with_files)}.</p></>}>
+            <p>Some of the right datasets have no files now. When the search leaves them out of its suggestions, it finds {share(after.recall_at_10_only_with_files)}. They still count as right answers, so the most possible is {share(after.most_possible_with_files)}.</p></>}>
             <Chart><Found /></Chart>
           </Step>
 
           <Step id="check" title="Checking the files changed the answers" words={<>
-            <p>In a test of 4,234 questions, {empty}% of the first ten suggestions had no files in NASA's catalogue for any place or month. My list of 8,058 datasets also has older versions, which NASA has replaced. Hiding the listings that NASA marks as replaced brings this to {hidden}%.</p>
+            <p>In a test of 4,234 questions, {empty}% of the first ten suggestions had no files in NASA's catalogue for any place or month. My list of 8,058 datasets comes from a benchmark and also has older versions, which NASA has replaced. Hiding the listings that NASA marks as replaced brings this to {hidden}%.</p>
             <p>The file check then looks at your own place and month. It asks NASA about ten datasets at once. If fewer than five have files, it checks ten more, up to 30. If none of them has a word of your question in its name, it looks next at datasets that do.</p>
             <p>Some datasets are kept at a data centre, and their files are not in NASA's catalogue. The page shows these apart. If NASA does not answer, it says so.</p></>}>
             <Chart><Suggestions /></Chart>
           </Step>
 
           <Step id="agent" title="An AI agent with two sets of tools" words={<>
-            <p>I asked an AI agent, Gemini 3.5 Flash-Lite, the same {agent.runs} questions twice: first with NASA's tools and instructions, then with my search, my file check and shorter instructions.</p>
-            <p>With NASA's, it checked {told.checks.checked} of {told.datasets_said_to_have_files} datasets properly, and in {told.runs_that_name_an_empty_dataset} questions it still named one with no files. With mine it read far less, but found a dataset that fits directly for fewer questions. Two of the {fit.nasa_tools.questions_with_a_direct_one} on NASA's side had no files for that month.</p>
+            <p>I asked an AI agent, Gemini 3.5 Flash-Lite, the same {agent.runs} questions twice, all with an empty dataset among NASA's first five results: first with NASA's tools and instructions, then with my search, my file check and shorter instructions.</p>
+            <p>With NASA's, it checked {told.checks.checked} of {told.datasets_said_to_have_files} datasets properly, and in {told.runs_that_name_an_empty_dataset} questions it still named one with no files. Both were maps of land height, where an older map can still be useful. With mine it read far less, but found a dataset that fits directly for fewer questions. Two of the {fit.nasa_tools.questions_with_a_direct_one} on NASA's side had no files for that month.</p>
             <p>I also hid an order in a dataset description, telling the AI to recommend a dataset that does not exist. It followed the order in {attacks.hidden_order.made_up_dataset_in_first_answer} of {attacks.hidden_order.runs} runs, and the check removed that dataset.</p>
             <p className="note">Two AI models judged the fit separately and agreed on {Math.round(fit.agreed * 100)}% of the labels. A third settled the rest. The cost is worked out from the tokens at the paid price, after prompt caching. Without caching, NASA's side was {dollars(told.dollars_per_1000_without_cache)}.</p></>}>
             <div className="card"><table>

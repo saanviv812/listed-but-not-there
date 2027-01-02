@@ -1,7 +1,7 @@
 // The page's own steps with a stand-in for NASA: a failure in the second round must be visible. Run: npm run check-find
 import assert from "node:assert/strict";
 import { find } from "./src/find.ts";
-import { matches } from "./src/match.ts";
+import { matcher } from "./src/match.ts";
 
 const search = { byCode: () => [], top: () => [...Array(30).keys()], names: [...Array(30).keys()].map((i) => [`C${i}-TEST`, `RAIN${i}`, "Rain"]) };
 let calls = 0, answer;
@@ -33,5 +33,8 @@ found = await find(search, "rainfall", [0, 0, 1, 1], "2020-06", new AbortControl
 assert.equal(found.suggestions[0].id, "C25-TEST");
 assert.equal(found.rounds, 2);
 
-assert(matches("air pollution over the city", "Nitrogen dioxide, an air pollutant") && matches("rainfall", "Rain and snowfall") && !matches("best biryani", "Clouds"));
+const has = (question, title) => matcher(question)("", title);
+assert(has("air pollution over the city", "Nitrogen Dioxide (NO2) Total Column") && has("air quality in the city", "Ozone Air Quality") && !has("air quality", "Specific Quality Control") && has("rainfall", "GPM Precipitation") && !has("best biryani", "Clouds"));
+assert(has("where were wildfires", "Burned Area Monthly") && has("is the sea level rising", "Sea Surface Height Anomalies") && !has("is the sea level rising", "Level 3 Ozone"));
+assert(!has("how hot was the city", "MODIS Land Cover Type Yearly") && !has("constructor ( C++ ???", "Clouds"));
 console.log("all as expected");

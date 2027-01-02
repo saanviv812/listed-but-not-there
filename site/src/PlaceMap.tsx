@@ -13,15 +13,27 @@ function view([west, south, east, north]: number[], shape: number) {
 
 const width = (points: number[][]) => Math.max(...points.map((p) => p[0])) - Math.min(...points.map((p) => p[0]));
 
-/** True if one file reaches around the world and over the whole place. Then green everywhere would show no edge. */
-export const aroundTheWorld = (outlines: Outline[], box: number[]) => outlines.some(({ kind, points }) =>
-  kind === "area" && width(points) > 350 && Math.min(...points.map((p) => p[1])) <= box[1] && Math.max(...points.map((p) => p[1])) >= box[3]);
-
 /** Outlines that cross the date line are drawn in one piece, near the place. */
 function near(points: number[][], middle: number) {
   let last = middle;
   const joined = points.map(([x, y]) => { while (x - last > 180) x -= 360; while (last - x > 180) x += 360; last = x; return [x, y]; });
-  return width(points) > 350 && width(joined) < 5 ? points : joined;      // an outline of the whole world stays as it is
+  if (width(points) > 350 && width(joined) < 5) return points;            // an outline of the whole world stays as it is
+  const first = joined[0][0];
+  if (Math.abs(last - first) < 350) return joined;
+  const pole = joined[0][1] > 0 ? 90 : -90;                               // a ring around a pole also covers the pole
+  return [...joined, [last, pole], [first, pole]];
+}
+
+/** True if the files reach around the world, or around a pole, and over the whole place. Then green everywhere would show no edge. */
+export function aroundTheWorld(outlines: Outline[], box: number[]) {
+  const wide = outlines.filter((o) => o.kind === "area").map((o) => near(o.points, 0)).filter((points) => {
+    const heights = points.map((p) => p[1]), low = Math.min(...heights), high = Math.max(...heights);
+    const pole = high === 90 || low === -90, flat = heights.every((y) => y === low || y === high);      // flat: a box, for example half of the world
+    const ring = heights.slice(0, -2);
+    if (pole && !flat) return high === 90 ? Math.max(...ring) <= box[1] : Math.min(...ring) >= box[3];
+    return flat && width(points) >= 90 && low <= box[1] && high >= box[3];
+  });
+  return wide.reduce((sum, points) => sum + width(points), 0) > 350;
 }
 
 /** A satellite picture of the place, with the outline of every file on it. Without files the picture loses its colour. */

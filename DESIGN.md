@@ -1,7 +1,7 @@
 # Design
 
 **Question the page answers:** does NASA have files for what I want to study, at this place, in this month?
-**Visitor:** a recruiter or an engineer with about a minute and no background in satellite data. In that minute they should see one dataset with files, one without, and try a question of their own.
+**Visitor:** someone who needs satellite data for a place and a month, and may not know NASA's dataset names. In the first minute they should see one dataset with files, one without, and try a question of their own.
 
 ## What I looked at (30 December 2026)
 | Page | What I noticed | Used here |
@@ -12,7 +12,7 @@
 
 ## Three layouts
 A. Question on top, list on the left, map on the right. B. Two Earths on the first screen, search below. C. One row for each dataset and one box for each year.
-A separate designer, who did not know which one I liked, chose A. It states the job, shows files and no files in one view, and the map makes a file something one can see. B pushed the tool down, so its two Earths moved into the story. C needs a legend and does not fit a phone.
+A separate AI review, which did not know which one I liked, chose A. It states the job, shows files and no files in one view, and the map makes a file something one can see. B pushed the tool down, so its two Earths moved into the story. C needs a legend and does not fit a phone.
 
 ## The page
 1. Name, title, one sentence, and the question box with place and month.

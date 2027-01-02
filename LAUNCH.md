@@ -5,7 +5,7 @@ A plan for a team whose AI assistant suggests satellite datasets. The measured n
 ## The problem
 A person asks for data about a place and a month. The assistant finds a dataset whose description fits, and suggests it. The listing says that it covers the whole world, but the catalogue has no files for that place and month. The person finds out only after opening it.
 
-In my test with 40 questions, 24 of the first 200 suggestions were listed but had no files, 5 were kept at a data centre outside the catalogue, and 82 did not cover the place or month. A script had paired the place and month with each question.
+In my test with 40 questions, 24 of the first 200 suggestions were listed but had no files, 5 were kept at a data centre outside the catalogue, and 82 were not listed for the place and month. A script had paired the place and month with each question.
 
 ## The decision
 **A dataset is suggested only after the catalogue confirms files for the place and dates.** This runs in code after every search, so the assistant cannot skip it.
@@ -14,7 +14,7 @@ Two other choices were looked at:
 
 | Choice | Why it was not enough |
 |---|---|
-| Tell the AI to check | It mostly checks well by itself, 82 of 86 datasets in my test. But with an order hidden in a description, it recommended a made-up dataset in 1 of 10 runs. With the file count switched off, it still said that files exist in 3 of 5 |
+| Tell the AI to check | It mostly checks well by itself, 82 of 86 datasets in my test, where every question had an empty dataset among NASA's first five results. But with an order hidden in a description, it recommended a made-up dataset in 1 of 10 runs. With the file count switched off, it still said that files exist in 3 of 5 |
 | Hide listings marked as replaced | Suggestions with no files anywhere fall from 32% to 6%, but it knows nothing about the place and month |
 
 ## What the person sees
