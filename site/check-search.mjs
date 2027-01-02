@@ -20,4 +20,7 @@ const result = { questions: check.length, same_first: first, same_ten_in_order: 
   average_ms: +(times.reduce((a, b) => a + b) / times.length).toFixed(1), p95_ms: +times[Math.floor(times.length * 0.95)].toFixed(1) };
 if (process.argv[2]) writeFileSync("../results/browser_search.json", JSON.stringify(result, null, 1));
 console.log(result);
-if (order < check.length) process.exit(1);
+// Product codes: every version of the dataset, also in small letters, and nothing for a made-up code
+const codes = (text) => search.byCode(text).map((i) => search.names[i][1]);
+const good = codes("Is there mod13q1, for India?");
+if (order < check.length || good.length < 2 || good.some((n) => n !== "MOD13Q1") || codes("XYZ99Q7 for India").length) process.exit(1);

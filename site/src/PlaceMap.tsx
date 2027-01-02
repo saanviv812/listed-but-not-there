@@ -13,6 +13,10 @@ function view([west, south, east, north]: number[], shape: number) {
 
 const width = (points: number[][]) => Math.max(...points.map((p) => p[0])) - Math.min(...points.map((p) => p[0]));
 
+/** True if one file reaches around the world and over the whole place. Then green everywhere would show no edge. */
+export const aroundTheWorld = (outlines: Outline[], box: number[]) => outlines.some(({ kind, points }) =>
+  kind === "area" && width(points) > 350 && Math.min(...points.map((p) => p[1])) <= box[1] && Math.max(...points.map((p) => p[1])) >= box[3]);
+
 /** Outlines that cross the date line are drawn in one piece, near the place. */
 function near(points: number[][], middle: number) {
   let last = middle;
@@ -27,8 +31,12 @@ export function PlaceMap({ box, outlines, empty, label }: { box: number[]; outli
   const pixels = shape > 1.5 ? 800 : 1080, height = Math.round(pixels / shape);
   const parts = [-360, 0, 360].map((k) => [Math.max(v.x, k - 180), Math.min(v.x + v.wide, k + 180), k]).filter(([a, b]) => b - a > 0.01);
   // The map can pass the date line, so each outline is also drawn one turn to the left and to the right
-  const drawn = outlines.flatMap((o) => { const points = near(o.points, middle); return [-360, 0, 360].map((k) => ({ kind: o.kind, at: points.map(([x, y]) => `${x + k},${-y}`) })); });
+  const all = aroundTheWorld(outlines, box);
+  const drawn = all ? [] : outlines.flatMap((o) => { const points = near(o.points, middle); return [-360, 0, 360].map((k) => ({ kind: o.kind, at: points.map(([x, y]) => `${x + k},${-y}`) })); });
   const few = outlines.length <= 12;            // with many files the lines would hide the map
+  // A very small place still gets a box that can be seen
+  const wide = Math.max(v.right - box[0], v.wide * 0.04), high = Math.max(box[3] - box[1], v.high * 0.05);
+  const place = { x: (box[0] + v.right - wide) / 2, y: -(box[1] + box[3] + high) / 2, width: wide, height: high };
   return (
     <svg className={empty ? "place empty" : "place"} viewBox={`${v.x} ${-v.top} ${v.wide} ${v.high}`} style={{ aspectRatio: shape }} role="img" aria-label={label}>
       <g className="ground">
@@ -38,14 +46,14 @@ export function PlaceMap({ box, outlines, empty, label }: { box: number[]; outli
         ))}
       </g>
       <g className="files">
-        <g className="fill">{drawn.map((o, i) => o.kind === "area" && <polygon key={i} points={o.at.join(" ")} />)}</g>
+        <g className="fill">{all && <rect {...place} />}{drawn.map((o, i) => o.kind === "area" && <polygon key={i} points={o.at.join(" ")} />)}</g>
         {drawn.map((o, i) => {
           if (o.kind === "area") return few && <polygon key={i} points={o.at.join(" ")} />;
           if (o.kind === "line") return <polyline key={i} points={o.at.join(" ")} />;
           return <path key={i} d={`M${o.at[0]}h0`} />;
         })}
       </g>
-      {["asked under", "asked"].map((name) => <rect key={name} className={name} x={box[0]} y={-box[3]} width={v.right - box[0]} height={box[3] - box[1]} />)}
+      {["asked under", "asked"].map((name) => <rect key={name} className={name} {...place} />)}
     </svg>
   );
 }

@@ -83,17 +83,21 @@ def data_link(listing):
     """The listing's own download link, if none of its files are in the catalogue. NASA's search pages do not count as one."""
     if listing.get("has_granules"):
         return None
-    links = [x["href"] for x in listing.get("links", []) if x.get("rel", "").endswith("/data#")]
+    links = [x["href"] for x in listing.get("links") or [] if (x.get("rel") or "").endswith("/data#") and x.get("href")]
     return next((x for x in links if x.startswith("http") and not x.startswith(("https://search.earthdata", "https://appeears"))), None)
 
 
 def read_listing(dataset_id, listing):
     if listing is None:
         return FileCheck(dataset_id=dataset_id, status="not listed for this")
-    files = int(listing["granule_count"])
+    try:
+        files = int(listing["granule_count"])
+    except (KeyError, TypeError, ValueError):
+        return FileCheck(dataset_id=dataset_id, status="could not check", reason="NASA's reply had no file count for this dataset")
     link = None if files else data_link(listing)
+    recent = "near real-time data, which the data centre keeps only for recent days" if link and "-LANCE" in dataset_id else None
     return FileCheck(dataset_id=dataset_id, status="files" if files else "kept elsewhere" if link else "no files",
-                     files=None if link else files, data_link=link)
+                     files=None if link else files, data_link=link, reason=recent)
 
 
 def listings_in(reply):

@@ -4,13 +4,13 @@ A search that finds NASA satellite data for a question, and checks that the file
 
 [Live page](https://saanviv812.github.io/listed-but-not-there/) · [Results](#results) · [How it works](#how-it-works) · [Run it](#run-it) [![Status of the tests](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml/badge.svg)](https://github.com/saanviv812/listed-but-not-there/actions/workflows/tests.yml)
 
-[<img src="images/demo.gif" width="860" alt="The search page for plants in Kerala, September 2018. The new version of the dataset shows 6 files, drawn as green areas on a satellite map. The old version shows no files, and the map is grey and empty.">](https://saanviv812.github.io/listed-but-not-there/)
+[<img src="images/demo.gif" width="860" alt="The search page for plants in Kerala, September 2018. The new version of the dataset shows 6 files, drawn as green areas on a satellite map. The old version shows no files, and the map is grey and empty. A third search, for dry soil in India, shows 31 files.">](https://saanviv812.github.io/listed-but-not-there/)
 
 ## The problem
 
-Say a scientist wants to see how green Kerala was after the 2018 floods. NASA lists two versions of a plant dataset, MOD13Q1, and both claim the whole world. For Kerala in September 2018, the new version has 6 files and the old one has 0, because it was replaced. NASA's normal search hides the old one now, but older papers and lists still point to it.
+Say a scientist wants to see how green Kerala was after the 2018 floods. NASA lists two versions of a plant dataset, MOD13Q1, and both claim the whole world. For Kerala in September 2018, the new version has 6 files and the old one has 0, because NASA replaced it. Older papers still point to the old one. In the studies I used, about 3 in 10 dataset links go to a listing with no files in the catalogue today.
 
-I found this while reading the instructions of [NASA's tool for AI assistants](https://github.com/nasa/earthdata-mcp), which lets an assistant search the catalogue for a person. They ask it to confirm that data exists, because datasets "often declare global coverage regardless of gaps". An assistant may skip this, so I put the check in the code.
+The problem is described in the instructions of [NASA's tool for AI assistants](https://github.com/nasa/earthdata-mcp). They ask the assistant to confirm that data exists, because datasets "often declare global coverage regardless of gaps". In my test the AI usually did this, but in 2 of 40 questions it still named a dataset with no files. So I put the check in the code.
 
 NASA's own site, Earthdata Search, also counts files. My search starts from a research question, and works on a page or inside an assistant.
 
@@ -22,13 +22,14 @@ NASA's own site, Earthdata Search, also counts files. My search starts from a re
 | Suggestions with files for the place and month | 89 of 200 | 182 of 182 |
 | Time to check ten datasets, average | 4.4 s | 0.8 s |
 | Time to check ten datasets, p95 | 4.8 s | 1.2 s |
-| AI agent, NASA's tools and then mine: tokens read for one question | 90,871 | 4,361 |
+| AI agent, with NASA's tools and then mine: tokens read for one question | 90,871 | 4,361 |
+| The same agent: time for one question | 25.5 s | 12.6 s |
 | The same agent: cost of 1,000 questions | $14.98 | $1.85 |
 | The same agent: questions with a dataset that fits directly | 38 of 40 | 34 of 40 |
 
-The first row is one final run on 4,234 questions kept aside, before the file check. A fixed list of ten popular datasets finds 14.9%.
+The first row is one final run on 4,234 questions kept aside, before the file check. An AI model wrote these questions from the summaries of published papers, and the right datasets are the ones that the papers used.
 
-The other rows use 40 questions each. The second row is full by design, because a dataset without files is never suggested. Two of the 38 rest on datasets with no files for that month.
+The other rows use 40 questions each. In the second row a script chose the place and month, so 82 of the 200 do not cover them, and 24 were listed with no files. Now it is full by design.
 
 ## How it works
 
@@ -38,7 +39,7 @@ flowchart TD
   B --> C["Count files at<br/>NASA, ten at once"]
   C -->|"files"| D["Suggest"]
   C -->|"no files or<br/>not counted"| E["Leave out"]
-  E -->|"fewer than five found:<br/>next ten"| C
+  E -->|"too few found:<br/>next ten"| C
   E -.->|"saved, then made<br/>a test by command"| F["Tests on<br/>every change"]
   classDef good fill:#3f6d17,stroke:#3f6d17,color:#ffffff
   classDef plain fill:#f2f8e9,stroke:#3f6d17,color:#1f1f1f
@@ -50,21 +51,21 @@ The ranking is my own BM25 code, in Python and in TypeScript, so the page runs f
 
 ## What went wrong, and what I changed
 
-**Matching words did worse than a fixed list.** Showing the same ten popular datasets to everyone found more, because scientists often use the same data again. Now the search also looks at old research questions and the data their papers used.
+**Matching words did worse than a fixed list.** Showing the same ten popular datasets to everyone found more, because scientists often use the same data. Now the search also looks at similar questions and the data that those papers used.
 
 <img src="images/search.png" width="560" alt="Share of the right datasets found in the first ten: learning from old questions 49.7%, the same ten for everyone 14.9%, matching words 11.0%.">
 
-**A count of zero had two meanings.** I first read it as "nothing to download". But some datasets are kept at a data centre and their files are not in NASA's catalogue. The search now shows these apart, with the link, and says that it cannot count them.
+**A count of zero had two meanings.** I first read it as "nothing to download". But some datasets are kept at a data centre, outside NASA's catalogue. The search now shows these apart, with a link.
 
 <img src="images/check.png" width="560" alt="Without the check, 89 of 200 suggestions had files, 24 were listed but had no files, 5 were kept at a data centre, and 82 did not cover the place or month. With the check, all 182 suggestions had files.">
 
-**The AI agent read too much.** With NASA's tools, prompt caching brought 1,000 questions from $29.34 to $14.98. Then I gave the agent two small tools and short instructions of my own. It read about 95% less, but found a directly fitting dataset for four questions fewer. For two of them, a dataset with files was in my list but ranked below the 30 that are checked. I would improve the ranking of rarely used datasets next.
+**The AI agent read too much.** With NASA's tools, Google's automatic prompt caching already cut 1,000 questions from $29.34 to $14.98. Then I gave the agent two small tools and short instructions of my own. It read about 95% less, but found a directly fitting dataset for four questions fewer. For two of them, one was in my list but ranked too low to be checked, so I would improve that ranking next.
 
 ## Guardrails and feedback loops
 
 A dataset is suggested only after NASA confirms its files. To test this, I hid an order in a dataset description, telling the AI to recommend a dataset that does not exist. It followed the order in 1 of 10 runs, and the check removed that dataset.
 
-When fewer than five datasets pass, the search checks the next ten. In a local run, the ones it leaves out are saved and one command makes them tests. Ten real ones now run on every change. In the agent test it also left out two maps of land height. An older map can still be useful there, so the tool now tells the AI to look at wider dates for such maps.
+When fewer than five datasets pass, the search checks the next ten. In a local run, the ones it leaves out are saved and one command makes them tests. Ten real ones now run on every change. The check also left out two maps of land height in the agent test. An older map can still be useful, so the tool now tells the AI to try wider dates for these.
 
 ## Run it
 
@@ -113,7 +114,7 @@ It has two tools. `find_datasets` returns only datasets with files for the place
 
 The benchmark counts a dataset as right if a paper once used it, even if it has no files now. So with empty ones left out, 72.8% is the most that any search can reach.
 
-Everyday words are still a weak point. "How much rain fell?" finds rain data, while the single word "rainfall" may not.
+Everyday words are still a weak point. The ranking finds rain data for "How much rain fell?", but not for the single word "rainfall". So if no suggestion has a word of the question in its name, the page looks next at datasets that do. This step is not part of the 49.7%.
 
 I also tried search by meaning. It added 0.7 points on practice questions, and my plan asked for at least 1 point, so it is not used.
 
@@ -129,7 +130,7 @@ I also tried search by meaning. It added 0.7 points on practice questions, and m
 
 **AI agent with NASA's tools, 40 questions, 30 December 2026.** The agent is Gemini 3.5 Flash-Lite. I chose questions where at least one of NASA's first five results was empty, and each asked for datasets that have files. It named 86 datasets and checked 82 for the right place and dates. The other four were two maps of land height, checked without dates, and two yearly land cover maps, checked for the whole year.
 
-The two land height maps had no files for that month. So in 2 of 40 questions (5%, range 1 to 17%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files. The check sent two answers back, which took three more AI calls, and both questions ended with no dataset. [One full run](results/trace.md) shows this step by step.
+The two land height maps had no files for that month, and they are behind 2 of the 38 in the results table. So in 2 of 40 questions (5%, range 1 to 17%) the person was told that files exist when there were none. After the check in code, all 84 that were left had files. The check sent two answers back, which took three more AI calls, and both questions ended with no dataset. [One full run](results/trace.md) shows this step by step.
 
 | For one question | Average | p95 |
 |---|---:|---:|
@@ -171,17 +172,17 @@ Of the ten questions asked three times, all ten were right at least once and 8 w
 <details>
 <summary>How it was measured</summary>
 
-I wrote [the test plan](TEST_PLAN.md) before the tests, and every later change is listed in it with its date. [EVIDENCE.md](EVIDENCE.md) has the script and output file behind each number. The page is published only if the tests pass. I tried this once with a change that made the search worse: 35 of 40 saved answers changed, and both checks failed. AI cost is worked out from the tokens at the public paid price, because the tests ran on the free plan. Times are from one laptop.
+I wrote [the test plan](TEST_PLAN.md) before the tests, and every later change is listed in it with its date. [EVIDENCE.md](EVIDENCE.md) has the script and output file behind each number. The page is published only if the tests pass. I tried this on my laptop with a change that made the search worse: 35 of 40 saved answers changed, and both checks failed. AI cost is worked out from the tokens at the public paid price, because the tests ran on the free plan. Times are from one laptop.
 
 With Python 3.12, `pip install -r requirements-agent.txt` and `python -m pytest` run the tests. To measure again, first run `python src/get_data.py`, which downloads about 55 MB.
 
-The check counts the files in NASA's catalogue for the place and month. It does not know files kept only at a data centre, and it does not judge if the data inside suits a study.
+The check counts the files in NASA's catalogue for the place and month. It does not know files kept only at a data centre, and it does not judge if the data inside suits a study. My list is a copy from NASA's knowledge graph. On 27 December 2026 NASA returned 6,625 of its 8,058 datasets, and for some others it has a newer version that my list does not have.
 
 </details>
 
 <details>
 <summary>Data and credits</summary>
 
-Listings, file counts and outlines come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), checked from 27 to 30 December 2026. They change daily, and many empty listings have a normal reason, such as a replaced version. Descriptions are from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). Questions are from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0). Map pictures are from NASA GIBS and NASA Visible Earth, and coastlines from Natural Earth. This is an independent student project that uses NASA's public data.
+Listings, file counts and outlines come from NASA's [Common Metadata Repository](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html), checked from 27 to 30 December 2026. They change daily, and many empty listings have a normal reason, such as a replaced version. Descriptions are from the [NASA Earth Observation Knowledge Graph](https://huggingface.co/datasets/nasa-gesdisc/nasa-eo-knowledge-graph) (Apache 2.0). Questions are from [NASA-EO-Bench](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) by Yu, Sun, Yi, Wen and Yang (CC BY 4.0), where GPT-5.4 wrote two for each paper from its abstract. Map pictures are from NASA GIBS and NASA Visible Earth, and coastlines from Natural Earth. This project is not affiliated with NASA.
 
 </details>

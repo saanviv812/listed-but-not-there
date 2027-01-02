@@ -45,7 +45,7 @@ Teams that build search or assistants over satellite data, for example in farmin
 - Suggestions opened that had no files
 - Questions with no suggestion
 - Time of the check, average and p95. It was 0.8 and 1.2 seconds in my test, from one laptop
-- Datasets left out, with the reason. Each wrong one becomes a test with one command (`src/blocked_to_test.py`)
+- Datasets left out, with the reason. Empty ones become tests with one command (`src/blocked_to_test.py`), so they stay out. Wrong ones are looked at by a person, and the rule is changed
 
 ## Not covered
 Files that exist but are damaged, cloudy or not suitable for the study, mistakes in the catalogue's own count, and files kept only at a data centre.

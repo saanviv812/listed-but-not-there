@@ -81,6 +81,8 @@ def listing(files, has=False, link=None):
     (listing(0, False, "https://daacdata.apps.nsidc.org/pub/x/"), "kept elsewhere"),
     (listing(0, False, "https://search.earthdata.nasa.gov/search"), "no files"),
     (listing(0), "no files"),
+    (listing(None, False, "https://daacdata.apps.nsidc.org/pub/x/"), "could not check"),
+    ({"id": "C1-LPCLOUD", "granule_count": 0, "links": None}, "no files"),
     (None, "not listed for this")])
 def test_zero_in_the_catalogue_is_not_always_no_files(entry, status):
     check = read_listing("C1-LPCLOUD", entry)
@@ -114,5 +116,11 @@ def test_a_wrong_id_does_not_lose_the_other_counts(monkeypatch):
         asked.extend(ids)
         return [read_listing(i, listing(6, True)) for i in ids]
     monkeypatch.setattr(server, "check_together", fake)
-    rows = asyncio.run(server.check_files(["C1-LPCLOUD", "MOD13Q1"], *KERALA.box, KERALA.start, KERALA.end))
-    assert [r["status"] for r in rows] == ["files", "not a dataset ID"] and asked == ["C1-LPCLOUD"]
+    rows = asyncio.run(server.check_files(["C1-LPCLOUD", "MOD13Q1", "C2-LPCLOUD\n"], *KERALA.box, KERALA.start, KERALA.end))
+    assert [r["status"] for r in rows] == ["files", "not a dataset ID", "not a dataset ID"] and asked == ["C1-LPCLOUD"]
+
+
+def test_near_real_time_data_says_that_it_is_kept_only_for_recent_days():
+    listing = {"granule_count": 0, "links": [{"rel": "http://esipfed.org/ns/fedsearch/1.1/data#", "href": "https://nrt3.modaps.eosdis.nasa.gov/"}]}
+    assert "recent days" in read_listing("C1-LANCEMODIS", listing).reason
+    assert read_listing("C1-LPDAAC_ECS", listing).reason is None

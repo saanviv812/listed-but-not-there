@@ -47,7 +47,7 @@ async def check_files(dataset_ids: list[str], west: float, south: float, east: f
         raise ValueError(f"at most {MOST} datasets in one check")
     want = Request(box=(west, south, east, north), start=first_day, end=last_day)
     async with httpx.AsyncClient() as client:
-        good = [i for i in dataset_ids if re.match(ID, i)]
+        good = [i for i in dataset_ids if re.fullmatch(ID, i)]
         rows = {c.dataset_id: c.model_dump() for c in (await check_together(client, good, want) if good else [])}
     return [rows.get(i) or {"dataset_id": i, "status": "not a dataset ID"} for i in dataset_ids]
 

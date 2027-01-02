@@ -7,9 +7,9 @@ export type Check =
 
 const COLLECTIONS = "https://cmr.earthdata.nasa.gov/search/collections.json";
 
-type Listing = { id: string; granule_count: number; has_granules?: boolean; links?: { rel?: string; href: string }[] };
+type Listing = { id: string; granule_count?: number | null; has_granules?: boolean; links?: { rel?: string; href?: string }[] | null };
 /** The listing's own download link, if none of its files are in the catalogue. NASA's search pages do not count as one. */
-const dataLink = (e: Listing) => (e.has_granules ? undefined : e.links?.find((l) => l.rel?.endsWith("/data#") && /^https?:\/\/(?!search\.earthdata|appeears)/.test(l.href))?.href);
+const dataLink = (e: Listing) => (e.has_granules ? undefined : e.links?.find((l) => l.rel?.endsWith("/data#") && /^https?:\/\/(?!search\.earthdata|appeears)/.test(l.href ?? ""))?.href);
 
 export async function checkTogether(ids: string[], box: number[], month: string, signal: AbortSignal, tries = 2): Promise<Check[]> {
   const [year, m] = month.split("-").map(Number);
@@ -26,7 +26,8 @@ export async function checkTogether(ids: string[], box: number[], month: string,
     return ids.map((id) => {
       const listing = listings.get(id);
       if (!listing) return { status: "not listed for this" };
-      const files = Number(listing.granule_count), link = files ? undefined : dataLink(listing);
+      if (typeof listing.granule_count !== "number") return { status: "could not check" };      // a missing count is not zero
+      const files = listing.granule_count, link = files ? undefined : dataLink(listing);
       return link ? { status: "kept elsewhere", data_link: link } : { status: files ? "files" : "no files", files };
     });
   } catch (error) {

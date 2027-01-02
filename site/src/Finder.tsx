@@ -6,7 +6,7 @@ import { find, type Found, type Item } from "./find";
 import { Icon } from "./Icon";
 import { matches } from "./match";
 import { outlines, type Files } from "./nasa";
-import { PlaceMap } from "./PlaceMap";
+import { aroundTheWorld, PlaceMap } from "./PlaceMap";
 import { plain } from "./plain";
 import { loadSearch } from "./search";
 
@@ -19,7 +19,7 @@ type Asked = { question: string; box: number[]; month: string; place: string; wh
 const EXAMPLES: (Ask & { short: string })[] = [
   { short: "plants after the Kerala floods", question: "How green were the plants after the Kerala floods?", place: place("Kerala, India"), month: "2018-09" },
   { short: "smoke over Punjab", question: "Is there more smoke in the air when farmers burn crop stubble?", place: place("Punjab, India"), month: "2023-11" },
-  { short: "ice loss in Greenland", question: "How much ice did Greenland lose?", place: place("West Greenland"), month: "2012-07" },
+  { short: "dry soil in India", question: "How dry is the soil for crops?", place: place("India"), month: "2023-08" },
 ];
 const words = (month: string) => { const [y, m] = month.split("-").map(Number); return new Date(y, m - 1).toLocaleString("en-US", { month: "long", year: "numeric" }); };
 // The page opens with this saved answer, so that nobody waits. Pressing Search asks NASA again.
@@ -74,11 +74,13 @@ function Chosen({ item, asked }: { item: Item; asked: Asked }) {
   const where = `${asked.place}, ${asked.when}`;
   let line = "";
   if (check.status === "no files") line = `NASA lists this dataset for ${where}, but its catalogue has no files for it.`;
+  else if (check.status === "kept elsewhere" && item.id.includes("-LANCE")) line = "This is near real-time data. Its files are not in NASA's catalogue, and the data centre keeps them only for recent days.";
   else if (check.status === "kept elsewhere") line = "NASA's catalogue does not hold the files of this dataset, so I cannot count them. The listing has a link to a data centre, where you can look for them.";
   else if (!has) line = "NASA did not answer, so I cannot say if the files exist.";
   else if (!files) line = "Getting the outlines of the files.";
   else if (files === "no answer") line = "NASA counted the files, but did not send their outlines.";
   else if (!shapes.length) line = "NASA gives no outline for these files.";
+  else if (aroundTheWorld(shapes, asked.box)) line = `Each file covers the whole world${files.days > 1 ? `, and they are from ${files.days} dates` : ""}. Green marks only ${asked.place}.`;
   else {
     const first = check.files > files.read ? `The map shows the first ${files.read} files. ` : "";
     line = `${first}Green shows the area of the files${files.days > 1 ? `, from ${files.days} dates` : ""}. The dashed box is ${asked.place}.`;
@@ -102,10 +104,11 @@ function Chosen({ item, asked }: { item: Item; asked: Asked }) {
 function Answer({ found, asked }: { found: Found; asked: Asked }) {
   const { suggestions, blocked, known } = found;
   const empty = blocked.filter((b) => b.check.status === "no files"), silent = blocked.filter((b) => b.check.status === "could not check");
-  const kept = blocked.filter((b) => b.check.status === "kept elsewhere");
-  const close = suggestions.filter((s) => matches(asked.question, `${plain(s.title)} ${s.title} ${s.name}`));
+  const named = (s: Item) => matches(asked.question, `${plain(s.title)} ${s.title} ${s.name}`);
+  const kept = blocked.filter((b) => b.check.status === "kept elsewhere" && named(b));
+  const close = suggestions.filter(named);
   const others = suggestions.filter((s) => !close.includes(s));
-  const outside = blocked.length - empty.length - silent.length - kept.length;
+  const outside = blocked.filter((b) => b.check.status === "not listed for this").length;
   const [chosen, setChosen] = useState<Item | undefined>(close[0] ?? others[0] ?? kept[0] ?? empty[0]);
   const list = { chosen: chosen?.id, choose: setChosen };
   if (!known) return <p className="message">None of these words are in NASA's dataset descriptions. Try words like rain, forest, ice or temperature.</p>;
@@ -116,11 +119,12 @@ function Answer({ found, asked }: { found: Found; asked: Asked }) {
       <div>
         {!suggestions.length && <p>I checked {blocked.length} datasets. NASA's catalogue has no files for {asked.place} in {asked.when}.</p>}
         {silent.length > 0 && <p className="partly">NASA did not answer for {many(silent.length, "dataset")}, so this list is not complete. Press Search to try again.</p>}
+        {suggestions.length > 0 && !close.length && <p>No dataset with your words in its name has files here. Similar studies used these, so they may not answer your question.</p>}
         <List title="Has files" items={close} show={3} {...list} />
         <List title={close.length ? "Also used in similar studies" : "Used in similar studies"} items={others} show={close.length ? 1 : 3} {...list} />
         <List title="Listed, but no files" items={empty} show={2} {...list} />
         <List title="Kept at a data centre, not counted" items={kept} show={1} {...list} />
-        {outside > 0 && <p className="note">{many(outside, "other dataset")} {outside === 1 ? "does" : "do"} not cover this place and month.</p>}
+        {outside > 0 && <p className="note">{many(outside, "other dataset")} {outside === 1 ? "is" : "are"} not listed by NASA for this place and month.</p>}
         {asked.saved && <p className="note">Saved answer from {SAVED_ON}. Press Search to count again.</p>}
       </div>
       <Chosen item={chosen} asked={asked} />

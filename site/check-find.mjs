@@ -22,5 +22,16 @@ assert.equal(found.suggestions.length, 0);
 assert.equal(found.blocked[0].check.status, "kept elsewhere");
 assert.equal(found.blocked[1].check.status, "no files");
 
+answer = (ids) => reply(ids.map((id, i) => ({ id, granule_count: i ? 3 : null, links: null })));
+found = await ask();
+assert.equal(found.blocked[0].check.status, "could not check");       // a missing count is not zero
+
+// The ranking puts a dataset with the visitor's word far down, and the second round must reach it
+search.names = search.names.map(([id], i) => [id, `X${i}`, i === 25 ? "Precipitation" : "Roads"]);
+answer = (ids) => reply(ids.map((id) => ({ id, granule_count: 1 })));
+found = await find(search, "rainfall", [0, 0, 1, 1], "2020-06", new AbortController().signal);
+assert.equal(found.suggestions[0].id, "C25-TEST");
+assert.equal(found.rounds, 2);
+
 assert(matches("air pollution over the city", "Nitrogen dioxide, an air pollutant") && matches("rainfall", "Rain and snowfall") && !matches("best biryani", "Clouds"));
 console.log("all as expected");

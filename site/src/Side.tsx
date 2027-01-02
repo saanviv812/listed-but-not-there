@@ -16,6 +16,7 @@ const PARTS = [
 export function Side() {
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState("top");
+  const button = useRef<HTMLButtonElement>(null);
   const pressed = useRef("");           // the last parts are short, so a pressed one stays marked until the reader scrolls
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export function Side() {
       setNow(pressed.current || at);
     };
     const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(look); };
-    const key = (e: KeyboardEvent) => { pressed.current = ""; if (e.key === "Escape") setOpen(false); };
+    const key = (e: KeyboardEvent) => { pressed.current = ""; if (e.key !== "Escape") return; setOpen(false); if (document.activeElement?.closest(".side")) button.current?.focus(); };
     const free = () => { pressed.current = ""; };
     const moves = ["wheel", "touchmove", "pointerdown"] as const;
     moves.forEach((m) => addEventListener(m, free, { passive: true }));
@@ -41,7 +42,7 @@ export function Side() {
   const name = <><svg className="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 3h12v12H3zM17 3h12v12H17zM3 17h12v12H3z" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.5" /><path d="M17 17h12v12H17z" fill="none" stroke="var(--ink)" strokeWidth="1.5" strokeDasharray="3 2.4" /></svg>Listed but not there</>;
   return (
     <>
-      <div className="bar"><a className="name" href="#top">{name}</a><button type="button" className="round" aria-label="Menu" aria-expanded={open} aria-controls="side" onClick={() => setOpen(!open)}><Icon name="menu" /></button></div>
+      <div className="bar"><a className="name" href="#top">{name}</a><button ref={button} type="button" className="round" aria-label="Menu" aria-expanded={open} aria-controls="side" onClick={() => setOpen(!open)}><Icon name="menu" /></button></div>
       <div className={open ? "side open" : "side"} id="side" onBlur={(e) => e.relatedTarget && !(e.relatedTarget as Element).closest(".side,.bar") && setOpen(false)}>
         <a className="name" href="#top">{name}</a>
         <nav aria-label="On this page">
@@ -49,7 +50,6 @@ export function Side() {
           <hr />
           <a href={CODE}><Icon name="open_in_new" />Code on GitHub</a>
         </nav>
-        <p className="note">Independent student project</p>
       </div>
     </>
   );

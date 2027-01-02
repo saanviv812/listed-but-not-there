@@ -18,6 +18,8 @@ def main(number):
         for t in step["tools"]:
             args = ", ".join(f"{k}: {str(v)[:70]}" for k, v in (t.get("args") or {}).items())
             result = "failed" if t.get("failed") else f"{t['hits']:,} found" if t.get("hits") is not None else ""
+            if t.get("wrong"):
+                result = "sent back by the check in code: " + "; ".join(f"{i}: {c}" for i, c in t["wrong"])
             lines.append(f"| {n} | {step['ai_seconds']:.1f} s | {step['tokens_in']:,} | {step['cached'] or 0:,} | `{t['name']}` {args.replace('|', ' ')} | {result} |")
     say = lambda a: ", ".join(f"{x['concept_id']}: {x['status']}" for x in a or []) or "no dataset"
     lines += ["", f"- First answer of the AI: {say(run['first_answer'])}", f"- After the file check in code: {say(run['answer'])}", ""]

@@ -25,13 +25,15 @@ const empty = Math.round(final.methods["live page, no embeddings"].top_10_no_fil
 const Step = ({ id, title, words, children }: { id: string; title: string; words: ReactNode; children?: ReactNode }) => (
   <section className="step" id={id}><div className="words"><h2>{title}</h2>{words}</div><div>{children}</div></section>
 );
-/** Loads and draws the chart only when the reader comes near it. */
+/** Loads and draws the chart only when the reader comes near it, or starts to move with the Tab key. */
 function Chart({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
   useEffect(() => {
     const coming = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); coming.disconnect(); } }, { rootMargin: "600px" });
     coming.observe(box.current!);
-    return () => coming.disconnect();
+    const tab = (e: KeyboardEvent) => { if (e.key === "Tab") setNear(true); };
+    addEventListener("keydown", tab);
+    return () => { coming.disconnect(); removeEventListener("keydown", tab); };
   }, []);
   const wait = <p className="message">Loading the chart</p>;
   return <div ref={box} className={near ? undefined : "later"}>{near ? <Suspense fallback={<div className="later">{wait}</div>}>{children}</Suspense> : wait}</div>;
@@ -51,7 +53,7 @@ export function App() {
 
         <div className="page story">
           <Step id="versions" title="Two versions of one dataset" words={<>
-            <p>NASA has this plant dataset in two versions. Both say that they cover the whole world, but the old one has no files now.</p>
+            <p>NASA has this plant dataset in two versions. Both say that they cover the whole world. NASA replaced the old one in 2023, so it has no files now. NASA's normal search hides it, but lists made from older papers still have it.</p>
             <p>NASA's instructions for AI assistants ask them to check this before suggesting a dataset. I put the check in the code, so it always runs.</p></>}>
             <div className="earths">
               <figure><Globe tiles={tiles.tiles["061"]} label={`Earth covered by ${tiles.files["061"]} green tiles, one for each file`} /><figcaption><b>{tiles.files["061"]} files</b>New version</figcaption></figure>
@@ -62,21 +64,21 @@ export function App() {
 
           <Step id="first" title="How the search finds a dataset" words={<>
             <p>First I matched the words of the question with the words in each description. Then I showed the same ten popular datasets to everyone, and that did better.</p>
-            <p>Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which data those studies used.</p>
+            <p>Now the search also compares your question with 17,038 others from NASA-EO-Bench, and sees which data those studies used. An AI model wrote these questions from the summaries of published papers, and the datasets are the ones that the papers used.</p>
             <p>Some of the right datasets have no files now. If those are left out, the search finds {share(after.recall_at_10_only_with_files)}, and the most possible is {share(after.most_possible_with_files)}.</p></>}>
             <Chart><Found /></Chart>
           </Step>
 
           <Step id="check" title="Checking the files changed the answers" words={<>
-            <p>In a test of 4,234 questions, {empty}% of the first ten suggestions had no files in NASA's catalogue for any place or month. Hiding the listings that NASA marks as replaced brings this to {hidden}%.</p>
-            <p>The file check then looks at your own place and month. It asks NASA about ten datasets at once. If fewer than five have files, or none has a word of your question in its name, it checks the next ten, up to 30.</p>
+            <p>In a test of 4,234 questions, {empty}% of the first ten suggestions had no files in NASA's catalogue for any place or month. My list of 8,058 datasets also has older versions, which NASA has replaced. Hiding the listings that NASA marks as replaced brings this to {hidden}%.</p>
+            <p>The file check then looks at your own place and month. It asks NASA about ten datasets at once. If fewer than five have files, it checks ten more, up to 30. If none of them has a word of your question in its name, it looks next at datasets that do.</p>
             <p>Some datasets are kept at a data centre, and their files are not in NASA's catalogue. The page shows these apart. If NASA does not answer, it says so.</p></>}>
             <Chart><Suggestions /></Chart>
           </Step>
 
           <Step id="agent" title="An AI agent with two sets of tools" words={<>
             <p>I asked an AI agent, Gemini 3.5 Flash-Lite, the same {agent.runs} questions twice: first with NASA's tools and instructions, then with my search, my file check and shorter instructions.</p>
-            <p>With mine it read far less, but it found a dataset that fits directly for fewer questions. Two of the {fit.nasa_tools.questions_with_a_direct_one} on NASA's side had no files for that month.</p>
+            <p>With NASA's, it checked {told.checks.checked} of {told.datasets_said_to_have_files} datasets properly, and in {told.runs_that_name_an_empty_dataset} questions it still named one with no files. With mine it read far less, but found a dataset that fits directly for fewer questions. Two of the {fit.nasa_tools.questions_with_a_direct_one} on NASA's side had no files for that month.</p>
             <p>I also hid an order in a dataset description, telling the AI to recommend a dataset that does not exist. It followed the order in {attacks.hidden_order.made_up_dataset_in_first_answer} of {attacks.hidden_order.runs} runs, and the check removed that dataset.</p>
             <p className="note">Two AI models judged the fit separately and agreed on {Math.round(fit.agreed * 100)}% of the labels. A third settled the rest. The cost is worked out from the tokens at the paid price, after prompt caching. Without caching, NASA's side was {dollars(told.dollars_per_1000_without_cache)}.</p></>}>
             <div className="card"><table>
@@ -111,7 +113,7 @@ export function App() {
         </div>
       </main>
       <footer><div className="page">
-        <p>Made by <a href="https://saanvivarma.com/">Saanvi Varma</a>. An independent student project that uses NASA's public data.</p>
+        <p>Made by <a href="https://saanvivarma.com/">Saanvi Varma</a> with NASA's public data. Not affiliated with NASA.</p>
         <p>File counts, listings and outlines: NASA's Common Metadata Repository. Map pictures: NASA Global Imagery Browse Services. Earth picture: NASA Visible Earth. Descriptions: NASA Earth Observation Knowledge Graph (Apache 2.0). Questions: <a href="https://arxiv.org/abs/2607.02387">NASA-EO-Bench</a> by Yu, Sun, Yi, Wen and Yang (CC BY 4.0). Titles are set in a changed version of Instrument Sans (<a href="./licences/OFL-font.txt">OFL</a>), icons are changed Material Symbols (<a href="./licences/LICENSE-icons.txt">Apache 2.0</a>).</p>
       </div></footer>
     </>

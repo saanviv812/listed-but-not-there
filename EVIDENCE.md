@@ -7,7 +7,8 @@
 | 22,219 of 77,191 listings that claim a place and month, and have files somewhere, had none for it (29%) | `src/census.py`, `results/census.json`, 24 cases | First count, 27 December 2026 |
 | 17,298 of those 22,219 had no files that month anywhere in the world | same | First count, 27 December 2026 |
 | 865 of 8,058 benchmark datasets have no files today, 1,433 IDs are not returned | `src/files_today.py`, `results/files_today.json` | First count, 27 December 2026 |
-| 11,224 of 38,078 training answers point to a listing with no files today | `src/files_today.py` | First count, 27 December 2026 |
+| 11,224 of 38,078 training answers (29%) point to a listing with no files in the catalogue today | `src/files_today.py` | First count, 27 December 2026 |
+| MOD13Q1 version 006: its listing says that it was decommissioned on 31 July 2023, and NASA's normal search by name returns only version 061 | NASA's catalogue | Checked live, 2 January 2027 |
 | MOD13Q1 for Kerala, June 2020: version 006 has 0 files, version 061 has 6 | `python src/nasa.py`, 27 December 2026 | Checked live |
 | 207 of 515, 114 of 497 and 6 of 52 empty in six first searches | `reference/check_listings.py` | Reproduced |
 | MOD13Q1 version 061 has 179,230 files in the world, version 006 has 0. Both listings claim the whole world | `src/hero_data.py`, `results/hero.json`, 28 December 2026 | Checked live |
@@ -16,7 +17,7 @@
 | With the check, 182 suggestions, all 182 confirmed again through NASA's file service. 23 of 40 needed more than one round, 2 found nothing | same | Measured |
 | One request and one by one agree on 399 of 400 checks | same | Measured |
 | Recall@10 on 3,408 practice questions: keywords 0.0918, ten popular datasets 0.1386, live version 0.4908. Search by meaning adds 0.0072 | `src/choose.py`, `results/choices.json` | Practice, used to choose settings |
-| 17,038 old questions and 8,058 datasets in the search | `src/get_data.py`, `src/browser_index.py` | Counted |
+| 17,038 old questions and 8,058 datasets in the search. GPT-5.4 wrote the questions, two for each paper, from its abstract. The right datasets are those that the paper cites | `src/get_data.py`, `src/browser_index.py`, [benchmark card](https://huggingface.co/datasets/HamiltonMYu/NASA-EO-Bench) | Counted, card read on 2 January 2027 |
 | The browser search gives the same ten datasets in the same order as Python on 200 of 200 questions, 24 ms on average in Node on one laptop | `npm run check-search`, `results/browser_search.json` | Measured |
 | Ten real stopped listings are tests now | `src/blocked_to_test.py`, `tests/blocked_cases.json` | Counted |
 | 294 files of MOD13Q1 version 061 and 0 of version 006 for 9 to 24 June 2020, drawn as tiles on the globes | `src/tiles.py`, `results/tiles.json`, 28 December 2026 | Checked live |

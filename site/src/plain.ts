@@ -28,7 +28,7 @@ const MEANING: [RegExp, string][] = [
   [/sea ice motion/i, "How sea ice moves"],
   [/sea ice age/i, "Age of sea ice"],
   [/sea ice/i, "Sea ice"],
-  [/ice (sheet )?velocity/i, "How fast the ice sheet moves"],
+  [/ice (sheet )?(surface )?velocit/i, "How fast the ice sheet moves"],
   [/ice thickness/i, "Thickness of the ice"],
   [/bedmachine|land ice height|ice sheet/i, "Shape and state of the ice sheet"],
   [/basal thermal/i, "Whether the bottom of the ice sheet is frozen"],
