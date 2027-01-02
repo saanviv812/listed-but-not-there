@@ -15,7 +15,7 @@ import numpy as np
 import corpus
 from census import PLACES, cases, dates
 from finder import Finder
-from nasa import Request, check_together, count_files
+from nasa import COLLECTIONS, Request, ask, check_together, count_files
 from popular import split_training
 
 OUT = Path(__file__).parents[1] / "results" / "guardrail.json"
@@ -49,16 +49,22 @@ async def main(n):
                     differ.append({"dataset": a.dataset_id, "place": place, "from": start, "to": end,
                                    "one_request": a.status, "one_request_files": a.files, "one_by_one_files": b.files})
             first = [c.status for c in together[:5]]
-            runs.append({"first_five": first, "suggested": len(r["suggestions"]), "rounds": r["rounds"], "answer": r["answer"],
+            runs.append({"first_five": first, "not_listed": [c.dataset_id for c in together[:5] if c.status == "not listed for this"], "suggested": len(r["suggestions"]), "rounds": r["rounds"], "answer": r["answer"],
                          "recount": [c.status for c in again]})
         asks = asyncio.Semaphore(2)
         await asyncio.gather(*(one(k, q) for k, q in enumerate(picked)))
+        left_out = [i for r in runs for i in r["not_listed"]]
+        reply, reason = await ask(client, COLLECTIONS, [("concept_id[]", i) for i in sorted(set(left_out))] + [("page_size", 200)], lambda r: "cmr-hits" in r.headers, 1.0)
+        if reply is None:
+            raise RuntimeError(reason)
+        known = {e["id"] for e in reply.json()["feed"]["entry"]}
 
     def count(key, status):
         return sum(r[key].count(status) for r in runs)
     out = {"measured": datetime.now(timezone.utc).isoformat(timespec="minutes"), "questions": n,
            "without_guardrail": {"suggestions": 5 * n, **{s.replace(" ", "_"): count("first_five", s)
-                                 for s in ("files", "no files", "not listed for this", "could not check")}},
+                                 for s in ("files", "no files", "kept elsewhere", "not listed for this", "could not check")},
+                                 "of_these_no_longer_in_the_catalogue": sum(i not in known for i in left_out)},
            "with_guardrail": {"suggestions": sum(r["suggested"] for r in runs),
                               "recounted_with_files": count("recount", "files"), "recounted_no_files": count("recount", "no files"),
                               "recount_failed": count("recount", "could not check"),

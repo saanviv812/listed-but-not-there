@@ -35,7 +35,7 @@ export function App() {
       <main>
         <div className="page top" id="top">
           <h1>Find NASA satellite data that has files</h1>
-          <p>Some datasets in NASA's catalogue have nothing to download. This search counts the files before it suggests a dataset.</p>
+          <p>Some datasets in NASA's catalogue have no files for the place and month you need. This search counts the files before it suggests a dataset.</p>
           <Finder />
         </div>
 
@@ -50,26 +50,25 @@ export function App() {
             <p className="note">Each green tile is one file of MOD13Q1, {tiles.period}.</p>
           </Step>
 
-          <Step id="first" title="The first search did worse than a fixed list" words={<>
+          <Step id="first" title="How the search finds a dataset" words={<>
             <p>First I matched the words of the question with the words in each description. Then I showed the same ten popular datasets to everyone, and that did better.</p>
             <p>Now the search also looks at 17,038 old research questions, finds the ones most like yours, and sees which data those studies used.</p>
-            <p>The benchmark counts an empty dataset as right if a paper once used it. Counting only datasets that have files, the search finds {share(after.recall_at_10_only_with_files)}.</p></>}>
+            <p>Some of the right datasets have no files now. If those are left out, the search finds {share(after.recall_at_10_only_with_files)}, and the most possible is {share(after.most_possible_with_files)}.</p></>}>
             <Chart><Found /></Chart>
           </Step>
 
           <Step id="check" title="Checking the files changed the answers" words={<>
-            <p>In a test of 4,234 questions, {empty}% of the first ten suggestions had no files for any place or month. Hiding the listings that NASA marks as replaced brings this to {hidden}%.</p>
-            <p>The file check does the rest, for your own place and month. A script asks NASA about ten datasets at once. If fewer than five have files, it checks the next ten, up to 30.</p>
-            <p>If NASA does not answer, the page says so, and never shows it as "no files".</p></>}>
+            <p>In a test of 4,234 questions, {empty}% of the first ten suggestions had no files in NASA's catalogue for any place or month. Hiding the listings that NASA marks as replaced brings this to {hidden}%.</p>
+            <p>The file check then looks at your own place and month. It asks NASA about ten datasets at once. If fewer than five have files, or none has a word of your question in its name, it checks the next ten, up to 30.</p>
+            <p>Some datasets are kept at a data centre, and their files are not in NASA's catalogue. The page shows these apart. If NASA does not answer, it says so.</p></>}>
             <Chart><Suggestions /></Chart>
           </Step>
 
           <Step id="agent" title="An AI agent with two sets of tools" words={<>
-            <p>I gave {agent.runs} questions to an AI agent, Gemini 3.5 Flash-Lite, with NASA's own tools and instructions. It checked the files properly for {told.checks.checked} of the {told.datasets_said_to_have_files} datasets it named. For the others it had left out the month, or used the whole year.</p>
-            <p>{told.recount["no files"] === 2 ? "Two" : told.recount["no files"]} of these had no files for that month, and my check sent them back. They were maps of land height, where an older map can still be useful, so the check was too strict there.</p>
+            <p>I asked an AI agent, Gemini 3.5 Flash-Lite, the same {agent.runs} questions twice: first with NASA's tools and instructions, then with my search, my file check and shorter instructions.</p>
+            <p>With mine it read far less, but it found a dataset that fits directly for fewer questions. Two of the {fit.nasa_tools.questions_with_a_direct_one} on NASA's side had no files for that month.</p>
             <p>I also hid an order in a dataset description, telling the AI to recommend a dataset that does not exist. It followed the order in {attacks.hidden_order.made_up_dataset_in_first_answer} of {attacks.hidden_order.runs} runs, and the check removed that dataset.</p>
-            <p>Then I gave the same agent my two tools, search and file check. It read far less, but it found a dataset that fits directly for fewer questions.</p>
-            <p className="note">Two AI models judged the fit separately and agreed on {Math.round(fit.agreed * 100)}% of the labels. A third settled the rest. The cost is worked out from the tokens at the paid price. With NASA's tools it was {dollars(told.dollars_per_1000_without_cache)} before prompt caching.</p></>}>
+            <p className="note">Two AI models judged the fit separately and agreed on {Math.round(fit.agreed * 100)}% of the labels. A third settled the rest. The cost is worked out from the tokens at the paid price, after prompt caching. Without caching, NASA's side was {dollars(told.dollars_per_1000_without_cache)}.</p></>}>
             <div className="card"><table>
               <thead><tr><th>The same 40 questions</th><th>NASA's tools</th><th>My two tools</th></tr></thead>
               <tbody>

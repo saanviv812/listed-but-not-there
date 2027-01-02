@@ -37,16 +37,23 @@ class Finder:
                                                self.neighbours, self.power)
         return measure.top(methods.mix(votes, self.words.scores([question]), self.share), k)[0].tolist()
 
+    def by_code(self, question):
+        """Datasets whose exact product code, such as MOD13Q1, is written in the question. All versions, at most ten."""
+        said = {w.strip("?!.,;:()\"'").upper() for w in question.split()}
+        said = {w for w in said if any(c.isdigit() or c == "_" for c in w)}
+        return [i for i, d in enumerate(self.rows) if d["shortName"].upper() in said][:ROUND] if said else []
+
     async def find(self, question, want, client=None):
         question = question.strip()
         if not 3 <= len(question) <= LONGEST_QUESTION:
             raise ValueError(f"The question must have 3 to {LONGEST_QUESTION} characters")
-        if not self.words.scores([question]).any():     # no word of it is in any description, so a ranking would be random
-            return {"suggestions": [], "blocked": [], "rounds": 0, "answer": "no known words", "search_ms": 0.0, "check_ms": 0.0}
+        coded = self.by_code(question)
+        if not coded and not self.words.scores([question]).any():     # no word of it is in any description, so a ranking would be random
+            return {"suggestions": [], "blocked": [], "rounds": 0, "answer": "no known words", "not_answered": 0, "search_ms": 0.0, "check_ms": 0.0}
         own = client is None
         client = client or httpx.AsyncClient()
         start = time.perf_counter()
-        ranked = self.search(question)
+        ranked = (coded + [i for i in self.search(question) if i not in coded])[:ROUND * MAX_ROUNDS]
         searched = time.perf_counter()
         good, blocked, rounds = [], [], 0
         try:
@@ -65,8 +72,8 @@ class Finder:
             if own:
                 await client.aclose()
         self.save(question, want, blocked)
-        failed = any(b["status"] == "could not check" for b in blocked)
-        return {"suggestions": good[:WANTED], "blocked": blocked, "rounds": rounds,
+        failed = sum(b["status"] == "could not check" for b in blocked)
+        return {"suggestions": good[:WANTED], "blocked": blocked, "rounds": rounds, "not_answered": failed,
                 "answer": "found" if good else "could not check" if failed else "nothing found",
                 "search_ms": round((searched - start) * 1000, 1), "check_ms": round((time.perf_counter() - searched) * 1000, 1)}
 

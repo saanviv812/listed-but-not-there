@@ -3,9 +3,9 @@
 A plan for a team whose AI assistant suggests satellite datasets. The measured numbers are in [EVIDENCE.md](EVIDENCE.md). The stages and limits are proposals and have not been tried with users.
 
 ## The problem
-A person asks for data about a place and a month. The assistant finds a dataset whose description fits, and suggests it. The listing says that it covers the whole world, but for that place and month there is nothing to download. The person finds out only after opening it.
+A person asks for data about a place and a month. The assistant finds a dataset whose description fits, and suggests it. The listing says that it covers the whole world, but the catalogue has no files for that place and month. The person finds out only after opening it.
 
-In my test with 40 questions, 29 of the first 200 suggestions were listed but had no files, and 82 did not cover the place or month.
+In my test with 40 questions, 24 of the first 200 suggestions were listed but had no files, 5 were kept at a data centre outside the catalogue, and 82 did not cover the place or month. A script had paired the place and month with each question.
 
 ## The decision
 **A dataset is suggested only after the catalogue confirms files for the place and dates.** This runs in code after every search, so the assistant cannot skip it.
@@ -14,7 +14,7 @@ Two other choices were looked at:
 
 | Choice | Why it was not enough |
 |---|---|
-| Tell the AI to check | It checked 82 of 86 datasets properly. For the other four it left out the month or used the whole year |
+| Tell the AI to check | It mostly checks well by itself, 82 of 86 datasets in my test. But with an order hidden in a description, or with the file count switched off, 4 of 15 first answers were wrong |
 | Hide listings marked as replaced | Suggestions with no files anywhere fall from 32% to 6%, but it knows nothing about the place and month |
 
 ## What the person sees
@@ -22,7 +22,9 @@ Two other choices were looked at:
 |---|---|
 | Files are there | The dataset, the number of files, and a link to check it at NASA |
 | Listed, but no files | Shown apart, with the words "No files" |
-| The catalogue does not answer | "I cannot say if the files exist". It is never shown as "no files" |
+| Kept at a data centre | Shown apart, with the words "Not counted" and a link to the data centre |
+| Not listed for this place and month | Only the number of such datasets is shown |
+| The catalogue does not answer | "I cannot say if the files exist", and nothing is suggested as confirmed |
 | Nothing passes after 30 datasets | "None covers this place and month", with a hint to try another month or place |
 
 ## Who would use it
@@ -31,13 +33,13 @@ Teams that build search or assistants over satellite data, for example in farmin
 ## Stages
 | Stage | What happens | Move on when |
 |---|---|---|
-| 1. Beside the old search | The check runs on real questions for two weeks. Users see nothing new | A person agrees with at least 95 of 100 datasets that the check left out |
+| 1. Beside the old search | The check runs on real questions for two weeks. Users see nothing new | Each week a person looks at 100 left-out datasets, drawn at random. At most 5 were useful |
 | 2. One team | The team sees file counts, with a button "this is wrong" | Two weeks with no "no files" for a dataset that has them |
 | 3. Everyone | The check is on for all suggestions | The limits below hold |
 
 ## When it is switched off or changed
-- The catalogue does not answer for more than 1 in 20 questions in a day: suggestions are shown with "not checked".
-- More than 2 of 100 left-out datasets were useful: the rule for that kind of dataset is changed. Maps of land height are the known case. They hardly change, so an older one can still be used, and the check left out two of them in my test.
+- The catalogue does not answer for more than 1 in 20 questions in a day: the old search is shown again, with the words "not checked", until the catalogue is back.
+- More than 5 of the 100 were useful: the rule for that kind of dataset is changed. Maps of land height are the known case. They hardly change, so an older one can still be used, and the check left out two of them in my test. Maps of population or land cover, made once in some years, can have the same problem.
 
 ## What is measured every week
 - Suggestions opened that had no files
@@ -46,4 +48,4 @@ Teams that build search or assistants over satellite data, for example in farmin
 - Datasets left out, with the reason. Each wrong one becomes a test with one command (`src/blocked_to_test.py`)
 
 ## Not covered
-Files that exist but are damaged, cloudy or not suitable for the study, and mistakes in the catalogue's own count.
+Files that exist but are damaged, cloudy or not suitable for the study, mistakes in the catalogue's own count, and files kept only at a data centre.

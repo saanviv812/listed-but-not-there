@@ -12,7 +12,10 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm, cache-dependency-path: site/package-lock.json }
-      - run: npm ci && npm run check-search && npm run build
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-agent.txt && python -m pytest -q
+      - run: npm ci && npm run check-search && npm run check-find && npm run build
         working-directory: site
       - uses: actions/upload-pages-artifact@v4
         with: { path: site/dist }

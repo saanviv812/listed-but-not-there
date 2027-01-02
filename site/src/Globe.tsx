@@ -15,6 +15,8 @@ function shapes(tiles: number[][][]) {
   });
 }
 
+const can3d = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
+
 /** Shown while the globe loads, and instead of it when the browser has no 3D drawing. */
 function Flat({ empty }: { empty: boolean }) {
   return (
@@ -30,17 +32,19 @@ export function Globe({ tiles, label }: { tiles: number[][][]; label: string }) 
   const box = useRef<HTMLDivElement>(null);
   const globe = useRef<GlobeMethods>(undefined);
   const [size, setSize] = useState(0);
-  const [can3d] = useState(() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } });
+  const [show3d, setShow3d] = useState(false);     // the 3D part is 2 MB, so it is tried and loaded only when the reader comes near
   const data = useMemo(() => shapes(tiles), [tiles]);
   const empty = tiles.length === 0;               // no files, so only the outline is drawn
 
   useEffect(() => {
     const resize = new ResizeObserver(([e]) => setSize(Math.round(e.contentRect.width)));
     const seen = new IntersectionObserver(([e]) => (e.isIntersecting ? globe.current?.resumeAnimation() : globe.current?.pauseAnimation()));
+    const coming = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShow3d(!empty && can3d()); coming.disconnect(); } }, { rootMargin: "500px" });
     resize.observe(box.current!);
+    coming.observe(box.current!);
     seen.observe(box.current!);
-    return () => { resize.disconnect(); seen.disconnect(); };
-  }, []);
+    return () => { resize.disconnect(); seen.disconnect(); coming.disconnect(); };
+  }, [empty]);
 
   function ready() {
     const g = globe.current;
@@ -54,8 +58,8 @@ export function Globe({ tiles, label }: { tiles: number[][][]; label: string }) 
 
   return (
     <div className="globe" ref={box} role="img" aria-label={label}>
-      {(empty || !can3d || !size) && <Flat empty={empty} />}
-      {!empty && can3d && size > 0 && (
+      {(!show3d || !size) && <Flat empty={empty} />}
+      {show3d && size > 0 && (
         <Suspense fallback={<Flat empty={false} />}>
           <ThreeGlobe
             ref={globe} width={size} height={size} backgroundColor="rgba(0,0,0,0)" onGlobeReady={ready}

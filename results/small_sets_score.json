@@ -1,0 +1,18 @@
+{
+ "codes": 100,
+ "in_first_ten": 22,
+ "first": 1,
+ "with_lookup_first": 100,
+ "no_answer": {
+  "code that does not exist": {
+   "questions": 30,
+   "said_no_known_words": 0,
+   "wrong_code_found": 0
+  },
+  "subject not in the catalogue": {
+   "questions": 17,
+   "said_no_known_words": 0,
+   "wrong_code_found": 0
+  }
+ }
+}

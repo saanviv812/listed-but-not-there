@@ -1,6 +1,7 @@
 """The file check: asks NASA's public catalogue how many files exist for a place and dates.
 
-Three outcomes, never mixed: a count, zero, or "could not check". A failed call is never read as zero.
+A failed call is never read as zero. Some datasets are kept at a data centre and their files are not in the catalogue.
+Their count is zero too, so they get their own answer, "kept elsewhere", with the download link of the listing.
 """
 import asyncio
 from datetime import date
@@ -11,6 +12,8 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 GRANULES = "https://cmr.earthdata.nasa.gov/search/granules.json"
 COLLECTIONS = "https://cmr.earthdata.nasa.gov/search/collections.json"
 TRIES, TIME_LIMIT = 3, 15.0
+MOST_WAITING = 25.0         # seconds for one group of datasets, with all tries
+ID = r"^C\d+-[A-Z0-9_]+$"
 HEADERS = {"Client-Id": "dataset-file-check"}
 
 
@@ -36,9 +39,10 @@ class Request(BaseModel):
 
 
 class FileCheck(BaseModel):
-    dataset_id: str = Field(pattern=r"^C\d+-[A-Z0-9_]+$")
-    status: str                 # "files", "no files", "not listed for this" or "could not check"
+    dataset_id: str = Field(pattern=ID)
+    status: str                 # "files", "no files", "kept elsewhere", "not listed for this" or "could not check"
     files: int | None = None
+    data_link: str | None = None
     reason: str | None = None
 
 
@@ -75,17 +79,43 @@ async def count_files(client, dataset_id, want, wait=1.0):
     return FileCheck(dataset_id=dataset_id, status="files" if files else "no files", files=files)
 
 
-async def check_together(client, dataset_ids, want, wait=1.0):
+def data_link(listing):
+    """The listing's own download link, if none of its files are in the catalogue. NASA's search pages do not count as one."""
+    if listing.get("has_granules"):
+        return None
+    links = [x["href"] for x in listing.get("links", []) if x.get("rel", "").endswith("/data#")]
+    return next((x for x in links if x.startswith("http") and not x.startswith(("https://search.earthdata", "https://appeears"))), None)
+
+
+def read_listing(dataset_id, listing):
+    if listing is None:
+        return FileCheck(dataset_id=dataset_id, status="not listed for this")
+    files = int(listing["granule_count"])
+    link = None if files else data_link(listing)
+    return FileCheck(dataset_id=dataset_id, status="files" if files else "kept elsewhere" if link else "no files",
+                     files=None if link else files, data_link=link)
+
+
+def listings_in(reply):
+    """The listings in NASA's reply, or None if the reply cannot be read."""
+    try:
+        return {e["id"]: e for e in reply.json()["feed"]["entry"]}
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+async def check_together(client, dataset_ids, want, wait=1.0, limit=MOST_WAITING):
     """The file counts of up to 100 datasets in one request. NASA leaves out a dataset
     whose listing does not claim the place and dates, or whose ID it no longer returns."""
-    params = [("concept_id[]", i) for i in dataset_ids] + [("include_granule_counts", "true"), ("page_size", 100)]
-    reply, reason = await ask(client, COLLECTIONS, params + place_and_dates(want), lambda r: "cmr-hits" in r.headers, wait)
+    params = [("concept_id[]", i) for i in dataset_ids] + [("include_granule_counts", "true"), ("include_has_granules", "true"), ("page_size", 100)]
+    try:
+        reply, reason = await asyncio.wait_for(ask(client, COLLECTIONS, params + place_and_dates(want), lambda r: listings_in(r) is not None, wait), limit)
+    except TimeoutError:
+        reply, reason = None, f"NASA's service did not answer in {limit:g} seconds"
     if reply is None:
         return [FileCheck(dataset_id=i, status="could not check", reason=reason) for i in dataset_ids]
-    counts = {e["id"]: int(e["granule_count"]) for e in reply.json()["feed"]["entry"]}
-    return [FileCheck(dataset_id=i, files=counts.get(i),
-                      status="not listed for this" if i not in counts else "files" if counts[i] else "no files")
-            for i in dataset_ids]
+    listings = listings_in(reply)
+    return [read_listing(i, listings.get(i)) for i in dataset_ids]
 
 
 async def check_all(dataset_ids, want, at_once=4, transport=None, wait=1.0):
@@ -98,7 +128,7 @@ async def check_all(dataset_ids, want, at_once=4, transport=None, wait=1.0):
 
 
 if __name__ == "__main__":
-    # The example in the README: two versions of one plant greenness dataset, for Kerala in June 2020
+    # An example: two versions of one plant greenness dataset, for Kerala in June 2020
     kerala = Request(box=(74.8, 8.2, 77.5, 12.8), start="2020-06-01", end="2020-06-30")
     versions = {"MOD13Q1 version 006": "C2763298064-LPCLOUD", "MOD13Q1 version 061": "C1748066515-LPCLOUD"}
     for name, result in zip(versions, asyncio.run(check_all(versions.values(), kerala))):

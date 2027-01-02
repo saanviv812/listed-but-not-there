@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
-from nasa import Request, check_all
+from nasa import Request, check_all, check_together, read_listing
 
 KERALA = Request(box=(74.8, 8.2, 77.5, 12.8), start="2020-06-01", end="2020-06-30")
 
@@ -68,3 +68,51 @@ def test_place_and_dates_are_sent():
 def test_wrong_place_or_dates_are_refused(box, start, end):
     with pytest.raises(ValidationError):
         Request(box=box, start=start, end=end)
+
+
+def listing(files, has=False, link=None):
+    links = [{"rel": "http://esipfed.org/ns/fedsearch/1.1/data#", "href": link}] if link else []
+    return {"id": "C1-LPCLOUD", "granule_count": files, "has_granules": has, "links": links}
+
+
+@pytest.mark.parametrize("entry, status", [
+    (listing(4, True), "files"),
+    (listing(0, True, "https://e4ftl01.cr.usgs.gov/x/"), "no files"),               # its files are in the catalogue, but not for this place
+    (listing(0, False, "https://daacdata.apps.nsidc.org/pub/x/"), "kept elsewhere"),
+    (listing(0, False, "https://search.earthdata.nasa.gov/search"), "no files"),
+    (listing(0), "no files"),
+    (None, "not listed for this")])
+def test_zero_in_the_catalogue_is_not_always_no_files(entry, status):
+    check = read_listing("C1-LPCLOUD", entry)
+    assert check.status == status and (check.data_link is None) == (status != "kept elsewhere")
+
+
+def together(handler, limit=25.0):
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await check_together(client, ["C1-LPCLOUD", "C2-LPCLOUD"], KERALA, wait=0, limit=limit)
+    return asyncio.run(go())
+
+
+def test_a_reply_that_cannot_be_read_is_not_zero():
+    page = lambda r: httpx.Response(200, headers={"cmr-hits": "2"}, text="<html>busy</html>")
+    assert {c.status for c in together(page)} == {"could not check"}
+
+
+def test_a_slow_service_is_given_up():
+    async def slow(request):
+        await asyncio.sleep(5)
+    checks = together(slow, limit=0.1)
+    assert {c.status for c in checks} == {"could not check"} and "0.1 seconds" in checks[0].reason
+
+
+def test_a_wrong_id_does_not_lose_the_other_counts(monkeypatch):
+    server = pytest.importorskip("server")
+    asked = []
+
+    async def fake(client, ids, want):
+        asked.extend(ids)
+        return [read_listing(i, listing(6, True)) for i in ids]
+    monkeypatch.setattr(server, "check_together", fake)
+    rows = asyncio.run(server.check_files(["C1-LPCLOUD", "MOD13Q1"], *KERALA.box, KERALA.start, KERALA.end))
+    assert [r["status"] for r in rows] == ["files", "not a dataset ID"] and asked == ["C1-LPCLOUD"]

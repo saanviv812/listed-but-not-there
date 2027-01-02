@@ -56,6 +56,12 @@ export class Search {
     return out;
   }
 
+  // Datasets whose exact product code, such as MOD13Q1, is written in the question. The same as by_code() in finder.py.
+  byCode(question: string): number[] {
+    const said = new Set(question.split(/\s+/).map((w) => w.replace(/^[?!.,;:()"']+|[?!.,;:()"']+$/g, "").toUpperCase()).filter((w) => /[\d_]/.test(w)));
+    return said.size ? [...this.names.keys()].filter((i) => said.has(this.names[i][1].toUpperCase())).slice(0, 10) : [];
+  }
+
   // Votes from the most similar old questions, mixed with the keyword score. Empty if no word is known.
   top(question: string, k: number): number[] {
     const { neighbours, power, share } = this.info;

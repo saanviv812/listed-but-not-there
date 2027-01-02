@@ -2,10 +2,12 @@
  "questions": 4234,
  "recall_at_10_before_the_check": 0.4968,
  "recall_at_10_only_with_files": 0.4026,
+ "most_possible_with_files": 0.7278,
  "first_ten": {
   "places": 42340,
   "files": 27376,
   "no_files": 13503,
+  "of_these_kept_elsewhere": 2452,
   "not_returned": 1461
  },
  "first_ten_no_files_and_deprecated": 11422,
@@ -13,8 +15,11 @@
   "places": 42340,
   "files": 37893,
   "no_files": 2576,
+  "of_these_kept_elsewhere": 2575,
   "not_returned": 1871
  },
+ "datasets_with_no_files": 865,
+ "of_these_kept_elsewhere": 420,
  "deprecated_datasets": 489,
  "deprecated_datasets_that_have_files": 23
 }

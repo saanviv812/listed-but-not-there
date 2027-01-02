@@ -33,7 +33,7 @@ export function PlaceMap({ box, outlines, empty, label }: { box: number[]; outli
     <svg className={empty ? "place empty" : "place"} viewBox={`${v.x} ${-v.top} ${v.wide} ${v.high}`} style={{ aspectRatio: shape }} role="img" aria-label={label}>
       <g className="ground">
         {parts.map(([a, b, k]) => (
-          <image key={`${a} ${b} ${v.top}`} x={a} y={-v.top} width={b - a} height={v.high} preserveAspectRatio="none"
+          <image key={`${a} ${b} ${v.top}`} x={a} y={-v.top} width={b - a + (b < v.x + v.wide ? v.wide / 300 : 0)} height={v.high} preserveAspectRatio="none"
             href={`${PICTURES}&WIDTH=${Math.max(1, Math.round((pixels * (b - a)) / v.wide))}&HEIGHT=${height}&BBOX=${[a - k, v.top - v.high, b - k, v.top].map((n) => n.toFixed(3)).join(",")}`} />
         ))}
       </g>

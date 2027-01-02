@@ -1,31 +1,40 @@
 // The same check as src/nasa.py, asked from the visitor's browser. A failed call is never read as "no files".
 export type Check =
   | { status: "files" | "no files"; files: number }
+  | { status: "kept elsewhere"; data_link: string }          // its files are at a data centre and not in the catalogue
   | { status: "not listed for this" }
   | { status: "could not check" };
 
 const COLLECTIONS = "https://cmr.earthdata.nasa.gov/search/collections.json";
 
-export async function checkTogether(ids: string[], box: number[], month: string, signal: AbortSignal): Promise<Check[]> {
+type Listing = { id: string; granule_count: number; has_granules?: boolean; links?: { rel?: string; href: string }[] };
+/** The listing's own download link, if none of its files are in the catalogue. NASA's search pages do not count as one. */
+const dataLink = (e: Listing) => (e.has_granules ? undefined : e.links?.find((l) => l.rel?.endsWith("/data#") && /^https?:\/\/(?!search\.earthdata|appeears)/.test(l.href))?.href);
+
+export async function checkTogether(ids: string[], box: number[], month: string, signal: AbortSignal, tries = 2): Promise<Check[]> {
   const [year, m] = month.split("-").map(Number);
   const last = new Date(Date.UTC(year, m, 0)).getUTCDate();
   const ask = new URLSearchParams({
-    include_granule_counts: "true", page_size: "100", bounding_box: box.join(","),
+    include_granule_counts: "true", include_has_granules: "true", page_size: "100", bounding_box: box.join(","),
     temporal: `${month}-01T00:00:00Z,${month}-${last}T23:59:59Z`,
   });
   ids.forEach((id) => ask.append("concept_id[]", id));
   try {
-    const reply = await fetch(`${COLLECTIONS}?${ask}`, { signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]) });
+    const reply = await fetch(`${COLLECTIONS}?${ask}`, { signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]) });
     if (!reply.ok) throw new Error(String(reply.status));
-    const found: { id: string; granule_count: number }[] = (await reply.json()).feed.entry;
-    const counts = new Map(found.map((e) => [e.id, Number(e.granule_count)]));
+    const listings = new Map(((await reply.json()).feed.entry as Listing[]).map((e) => [e.id, e]));
     return ids.map((id) => {
-      const files = counts.get(id);
-      if (files === undefined) return { status: "not listed for this" };
-      return { status: files ? "files" : "no files", files };
+      const listing = listings.get(id);
+      if (!listing) return { status: "not listed for this" };
+      const files = Number(listing.granule_count), link = files ? undefined : dataLink(listing);
+      return link ? { status: "kept elsewhere", data_link: link } : { status: files ? "files" : "no files", files };
     });
   } catch (error) {
     if (signal.aborted) throw error;
+    if (tries > 1) {
+      await new Promise((done) => setTimeout(done, 700));
+      return checkTogether(ids, box, month, signal, tries - 1);
+    }
     return ids.map(() => ({ status: "could not check" }));
   }
 }

@@ -13,7 +13,7 @@ jobs:
       - run: python -m pytest -q
       - run: npm ci
         working-directory: site
-      - run: npm run check-search
+      - run: npm run check-search && npm run check-find
         working-directory: site
       - run: npm run build
         working-directory: site

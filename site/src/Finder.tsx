@@ -26,7 +26,7 @@ const words = (month: string) => { const [y, m] = month.split("-").map(Number); 
 const OPENING: Asked = { question: saved.question, box: PLACES[EXAMPLES[0].place].box, month: saved.month, place: PLACES[EXAMPLES[0].place].name, when: words(saved.month), saved: saved.files as unknown as Record<string, Files> };
 const SAVED_ON = new Date(saved.checked).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const many = (n: number, one: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : `${one}s`}`;
-const says = ({ check }: Item) => (check.status === "files" ? many(check.files, "file") : check.status === "no files" ? "No files" : "No answer");
+const says = ({ check }: Item) => (check.status === "files" ? many(check.files, "file") : check.status === "no files" ? "No files" : check.status === "kept elsewhere" ? "Not counted" : "No answer");
 
 // NASA's own search page for the same dataset, place and month, so that anyone can check the count
 function atNasa(id: string, { box, month }: Asked) {
@@ -47,7 +47,7 @@ function List({ title, items, show, chosen, choose }: Group) {
           const name = plain(item.title);
           return (
             <li key={item.id}>
-              <button type="button" className={item.check.status === "files" ? "" : "none"} aria-pressed={item.id === chosen} onClick={() => choose(item)}>
+              <button type="button" className={{ files: "", "kept elsewhere": "none kept" }[item.check.status as string] ?? "none"} aria-pressed={item.id === chosen} onClick={() => choose(item)}>
                 <b>{says(item)}</b><span>{name}{name !== item.title && <small>{item.title}</small>}</span>
               </button>
             </li>
@@ -73,7 +73,8 @@ function Chosen({ item, asked }: { item: Item; asked: Asked }) {
   const shapes = typeof files === "object" ? files.outlines : [];
   const where = `${asked.place}, ${asked.when}`;
   let line = "";
-  if (check.status === "no files") line = `NASA lists this dataset for ${where}, but it has no files to download.`;
+  if (check.status === "no files") line = `NASA lists this dataset for ${where}, but its catalogue has no files for it.`;
+  else if (check.status === "kept elsewhere") line = "NASA's catalogue does not hold the files of this dataset, so I cannot count them. The listing has a link to a data centre, where you can look for them.";
   else if (!has) line = "NASA did not answer, so I cannot say if the files exist.";
   else if (!files) line = "Getting the outlines of the files.";
   else if (files === "no answer") line = "NASA counted the files, but did not send their outlines.";
@@ -90,7 +91,9 @@ function Chosen({ item, asked }: { item: Item; asked: Asked }) {
       </div>
       <figcaption>
         <p>{line}</p>
-        <a href={atNasa(item.id, asked)} target="_blank" rel="noreferrer">{has ? "Open at NASA" : "Check at NASA"}</a>
+        {check.status === "kept elsewhere"
+          ? <a href={check.data_link} target="_blank" rel="noreferrer">Open the data centre</a>
+          : <a href={atNasa(item.id, asked)} target="_blank" rel="noreferrer">{has ? "Open at NASA" : "Check at NASA"}</a>}
       </figcaption>
     </figure>
   );
@@ -99,10 +102,11 @@ function Chosen({ item, asked }: { item: Item; asked: Asked }) {
 function Answer({ found, asked }: { found: Found; asked: Asked }) {
   const { suggestions, blocked, known } = found;
   const empty = blocked.filter((b) => b.check.status === "no files"), silent = blocked.filter((b) => b.check.status === "could not check");
-  const close = suggestions.filter((s) => matches(asked.question, `${plain(s.title)} ${s.title}`));
+  const kept = blocked.filter((b) => b.check.status === "kept elsewhere");
+  const close = suggestions.filter((s) => matches(asked.question, `${plain(s.title)} ${s.title} ${s.name}`));
   const others = suggestions.filter((s) => !close.includes(s));
-  const elsewhere = blocked.length - empty.length - silent.length;
-  const [chosen, setChosen] = useState<Item | undefined>(close[0] ?? others[0] ?? empty[0]);
+  const outside = blocked.length - empty.length - silent.length - kept.length;
+  const [chosen, setChosen] = useState<Item | undefined>(close[0] ?? others[0] ?? kept[0] ?? empty[0]);
   const list = { chosen: chosen?.id, choose: setChosen };
   if (!known) return <p className="message">None of these words are in NASA's dataset descriptions. Try words like rain, forest, ice or temperature.</p>;
   if (!suggestions.length && silent.length) return <p className="message">NASA's catalogue did not answer, so I cannot say if the files exist. Please try again in a minute.</p>;
@@ -110,11 +114,13 @@ function Answer({ found, asked }: { found: Found; asked: Asked }) {
   return (
     <div className="answer">
       <div>
-        {!suggestions.length && <p>I checked {blocked.length} datasets. None has files for {asked.place} in {asked.when}.</p>}
+        {!suggestions.length && <p>I checked {blocked.length} datasets. NASA's catalogue has no files for {asked.place} in {asked.when}.</p>}
+        {silent.length > 0 && <p className="partly">NASA did not answer for {many(silent.length, "dataset")}, so this list is not complete. Press Search to try again.</p>}
         <List title="Has files" items={close} show={3} {...list} />
-        <List title={close.length ? "Also used in similar studies" : "No name matches your words, but similar studies used these"} items={others} show={close.length ? 1 : 3} {...list} />
+        <List title={close.length ? "Also used in similar studies" : "Used in similar studies"} items={others} show={close.length ? 1 : 3} {...list} />
         <List title="Listed, but no files" items={empty} show={2} {...list} />
-        {elsewhere > 0 && <p className="note">{many(elsewhere, "other dataset")} {elsewhere === 1 ? "does" : "do"} not cover this place and month.</p>}
+        <List title="Kept at a data centre, not counted" items={kept} show={1} {...list} />
+        {outside > 0 && <p className="note">{many(outside, "other dataset")} {outside === 1 ? "does" : "do"} not cover this place and month.</p>}
         {asked.saved && <p className="note">Saved answer from {SAVED_ON}. Press Search to count again.</p>}
       </div>
       <Chosen item={chosen} asked={asked} />
@@ -153,13 +159,14 @@ export function Finder() {
     if (!stop.signal.aborted) setBusy(false);
   }
 
-  // The search files load after the page is shown, so that the first search is quick
-  useEffect(() => { loadSearch().catch(() => {}); return () => running.current?.abort(); }, []);
+  useEffect(() => () => running.current?.abort(), []);
+  // The search files are 5 MB, so they load when the visitor comes to the form
+  const prepare = () => { loadSearch().catch(() => {}); };
 
   const edited = ask.question.trim() !== asked.question || PLACES[ask.place].name !== asked.place || words(ask.month || FIRST) !== asked.when;
   function submit(e: FormEvent) { e.preventDefault(); run(ask); }
   return (
-    <div id="search">
+    <div id="search" onPointerEnter={prepare} onFocus={prepare}>
       <form className="ask" role="search" noValidate onSubmit={submit}>
         <label>What do you want to study?
           <input type="text" maxLength={LONGEST} value={ask.question} placeholder="How much rain fell?" onChange={(e) => setAsk({ ...ask, question: e.target.value })} />

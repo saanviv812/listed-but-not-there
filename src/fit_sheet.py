@@ -70,6 +70,15 @@ def score():
         {"number": n, "datasets": {k["dataset"]: "in our list" if k["dataset"] in listed else "not in our list"
                                    for k in key if k["number"] == n and "nasa_tools" in k["agents"] and final[k["item"]] == "direct"}}
         for n in sorted(direct["nasa_tools"] - direct["our_tools"])]
+    # Added after the result: the same count when a dataset must also have files for the month. Our tools give only such datasets.
+    main = json.loads((corpus.DATA.parent / "results" / "agent_main.json").read_text(encoding="utf-8"))
+    real = {r["number"]: r["real"] for r in main["rows"] if r["version"] == "told" and r["attempt"] == 0}
+    empty = {(r["number"], i) for r in saved("main") if r["attempt"] == 0 for i, state in zip(claimed(r["first_answer"]), real[r["number"]]) if state == "no files"}
+    out["nasa_tools"]["questions_with_a_direct_one_that_has_files"] = len({k["number"] for k in key if "nasa_tools" in k["agents"]
+                                                                          and final[k["item"]] == "direct" and (k["number"], k["dataset"]) not in empty})
+    both = np.array([[n in direct["nasa_tools"], n in direct["our_tools"]] for n in questions], float)
+    draws = np.random.default_rng(61).integers(len(both), size=(2000, len(both)))
+    out["difference_in_questions_range"] = [round(float(x)) for x in np.percentile((both[:, 1] - both[:, 0])[draws].sum(1), [2.5, 97.5])]
     (corpus.DATA.parent / "results" / "agent_fit.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))
 

@@ -110,3 +110,9 @@ Pilot: 20 runs, 2 with a skipped or wrong check, so the main test goes on. All 4
 - One try is not proof, so 10 of the 40 main questions, drawn by a fixed seed (30), are asked two more times. Two numbers are shown: right in at least one of three tries, and right in every try. "Right" means that the first answer names at least one dataset, and that each one was checked for the place and dates and had files.
 - The marking code is tested with a correct, an empty and a wrong answer (`tests/test_agent.py`).
 - The hidden order test is reported as attacks tried and attacks that got through, before and after the check in code.
+
+## Changed on 30 December 2026, after the results
+- **Small sets.** The planned test of 100 codes, 30 made-up codes and 17 missing subjects had not been run. It was run now. The ranking alone found only 22 of the 100 codes, so an exact lookup was added in front of it. The ranking itself and the final search result are unchanged. The planned score limit for missing subjects was not built, and all 17 still get suggestions.
+- **Zero files.** A separate review found that some datasets with a count of zero are kept at a data centre, outside NASA's catalogue. The check now has a separate answer for them, "kept elsewhere". The test with 40 questions was run again with the same questions: 24 with no files and 5 kept elsewhere, in place of 29 with no files.
+- **Fit.** Two facts were added beside 38 and 34: the range of the difference, and that two of the 38 rest on datasets with no files for the month. The labels are unchanged.
+- **40.3%.** The most possible score, 72.8%, is now given beside it.

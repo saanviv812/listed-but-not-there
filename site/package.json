@@ -9,6 +9,7 @@
     "preview": "vite preview --port 5178",
     "earth": "node make-earth.mjs",
     "first-answer": "node --experimental-strip-types --no-warnings make-first.mjs",
+    "check-find": "node --experimental-strip-types --no-warnings check-find.mjs",
     "check-search": "node --experimental-strip-types --no-warnings check-search.mjs"
   },
   "dependencies": {

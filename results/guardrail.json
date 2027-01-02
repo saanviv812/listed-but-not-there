@@ -1,12 +1,14 @@
 {
- "measured": "2026-12-28T04:11+00:00",
+ "measured": "2026-12-30T13:21+00:00",
  "questions": 40,
  "without_guardrail": {
   "suggestions": 200,
   "files": 89,
-  "no_files": 29,
+  "no_files": 24,
+  "kept_elsewhere": 5,
   "not_listed_for_this": 82,
-  "could_not_check": 0
+  "could_not_check": 0,
+  "of_these_no_longer_in_the_catalogue": 9
  },
  "with_guardrail": {
   "suggestions": 182,
